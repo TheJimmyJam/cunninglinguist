@@ -2813,6 +2813,11 @@ ${t('trans_hear')}
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+// Copy for the AI guard's refusals (/api/translate and /api/converse; talk.js uses it too).
+const AI_GUARD_MSG = {
+  slow_down: 'Slow down a moment.',
+  suspended: 'This account is paused. Email help@cannoncodeconnect.com.'
+};
 async function doTranslate() {
   const inp = document.getElementById('translate-input');
   const text = (inp?.value || '').trim();
@@ -2840,6 +2845,7 @@ async function doTranslate() {
     if (!r.ok) {
       const err = await r.json().catch(() => ({}));
       if (r.status === 401) translatorState.needAuth = true;
+      if (AI_GUARD_MSG[err.code]) throw Object.assign(new Error(AI_GUARD_MSG[err.code]), { plain: true });
       throw new Error(err.error || `HTTP ${r.status}`);
     }
     const data = await r.json();
@@ -2853,7 +2859,7 @@ async function doTranslate() {
     ].slice(0, 12);
     saveRecent();
   } catch (e) {
-    translatorState.error = `${t('trans_error')} ${e.message}.`;
+    translatorState.error = e.plain ? e.message : `${t('trans_error')} ${e.message}.`;
   } finally {
     translatorState.loading = false;
     renderTranslatorView();

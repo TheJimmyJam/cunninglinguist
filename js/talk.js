@@ -159,7 +159,7 @@ async function talkPost(body) {
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token },
     body: JSON.stringify(body)
   });
-  if (!r.ok) { const e = new Error('http'); e.status = r.status; throw e; }
+  if (!r.ok) { const e = new Error('http'); e.status = r.status; e.code = (await r.json().catch(() => ({}))).code; throw e; }
   return r.json();
 }
 
@@ -189,7 +189,7 @@ async function talkSayAi(said) {
     if (talk !== t) return;
     t.busy = false;
     t.error = e && e.status === 429 ? 'cap' : e && e.status === 401 ? 'auth' : 'down';
-    showToast(t.error === 'cap' ? 'AI partner: daily limit reached' : t.error === 'auth' ? 'Sign in for the AI partner' : 'AI partner unavailable');
+    showToast(AI_GUARD_MSG[e && e.code] || (t.error === 'cap' ? 'AI partner: daily limit reached' : t.error === 'auth' ? 'Sign in for the AI partner' : 'AI partner unavailable'));
     renderTalkView();
   }
 }

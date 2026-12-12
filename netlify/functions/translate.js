@@ -6,8 +6,9 @@
 //              learner's language. sourceLang/lang stay the pair's own codes.
 // Returns { word, meaning, ipa, phonetic, gender, literal, example, exampleEn, dir, left }
 // where `word` is always in the language being learned and `meaning` in the
-// learner's language. Session + daily cap + cost log: netlify/lib/ai-guard.js.
-import { guard, takeQuota, callClaude, logCost, json, clip } from '../lib/ai-guard.js';
+// learner's language. Session, suspension, rapid-call guard, daily cap,
+// spend + notices, cost log: netlify/lib/ai-guard.js.
+import { guard, takeQuota, recordSpend, callClaude, logCost, json, clip } from '../lib/ai-guard.js';
 
 export const MODEL = 'claude-haiku-5-5';
 
@@ -57,7 +58,7 @@ export function buildPrompt(dir, learner, target) {
   ].concat(common).join('\n');
 }
 
-export default async (req) => {
+export default async (req, context) => {
   const env = process.env;
   const g = await guard(req, env);
   if (g.res) return g.res;
@@ -73,7 +74,7 @@ export default async (req) => {
   const learner = LANG_NAMES[sourceLang] || 'English';
   const target = LANG_NAMES[lang] || 'French';
 
-  const q = await takeQuota(g.user, 'translate', env);
+  const q = await takeQuota(g.user, 'translate', env, context);
   if (q.res) return q.res;
 
   try {
@@ -83,6 +84,7 @@ export default async (req) => {
       messages: [{ role: 'user', content: '<input>\n' + text + '\n</input>' }]
     }, env);
     logCost('translate.' + dir, r.model, r.usage, g.user.id, { left: q.left });
+    await recordSpend(g.user, r.model, r.usage, env, context);
     const d = r.data || {};
     const word = clip(d.word, 200);
     if (!word) return json(502, { error: 'Could not translate', code: 'empty' });
@@ -99,8 +101,10 @@ export default async (req) => {
       left: q.left
     });
   } catch (e) {
-    if (e && e.usage) logCost('translate.' + dir, e.model || MODEL, e.usage, g.user.id, { error: e.code });
-    else console.log('[cll-ai] ' + JSON.stringify({ fn: 'translate.' + dir, error: (e && e.code) || 'error', user: String(g.user.id).slice(0, 8) }));
+    if (e && e.usage) {
+      logCost('translate.' + dir, e.model || MODEL, e.usage, g.user.id, { error: e.code });
+      await recordSpend(g.user, e.model || MODEL, e.usage, env, context);
+    } else console.log('[cll-ai] ' + JSON.stringify({ fn: 'translate.' + dir, error: (e && e.code) || 'error', user: String(g.user.id).slice(0, 8) }));
     return json(e && e.status === 503 ? 503 : 502, { error: 'Could not translate', code: (e && e.code) || 'error' });
   }
 };
