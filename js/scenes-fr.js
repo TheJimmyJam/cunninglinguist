@@ -43,8 +43,8 @@
           { kw: [['cafe', 'express', 'creme', 'the']], next: 'here', ex: ["Et un café, s'il vous plaît."], en: 'And a coffee, please.' },
           { kw: [['c est tout', 'ca sera tout', 'rien', 'non merci', 'ca ira']], next: 'here', ex: ["C'est tout, merci."], en: "That's all, thanks." }
         ] },
-        nocroissant: { only: 'soldOut', npc: ["Désolé, il n'y a plus de croissants. Un pain au chocolat ?", 'Sorry, there are no croissants left. A pain au chocolat?'], intents: [
-          { kw: YES.concat([]), alt: [['pain au chocolat']], next: 'here', ex: ["Oui, un pain au chocolat, s'il vous plaît."], en: 'Yes, a pain au chocolat, please.' },
+        nocroissant: { only: 'soldOut', npc: ["Désolé, il n'y a plus de croissants. Un pain au chocolat ?", "Sorry, we're out of croissants. How about a chocolate pastry?"], intents: [
+          { kw: YES.concat([]), alt: [['pain au chocolat']], next: 'here', ex: ["Oui, un pain au chocolat, s'il vous plaît."], en: 'Yes, a chocolate pastry, please.' },
           { kw: [['non']], next: 'here', ex: ['Non merci, juste le café.'], en: 'No thanks, just the coffee.' }
         ] },
         here: { npc: ['Sur place ou à emporter ?', 'For here or to go?'], intents: [
@@ -66,37 +66,37 @@
     },
     {
       id: 'boulangerie', title: 'Boulangerie', icon: '🥖', role: 'the person at the counter of a Paris boulangerie',
-      goal: 'Buy a baguette tradition and two croissants, then pay.',
+      goal: 'Buy a traditional baguette and two croissants, then pay.',
       vars: [
         { price: 'quatre euros', priceEn: '€4.00', ai: 'A tradition is one euro quarante, a croissant one euro trente. Card is fine.' },
         { price: 'quatre euros', priceEn: '€4.00', soldOut: true, ai: 'Traditions are sold out: offer a regular baguette. Card is fine.', note: 'This time the traditions were sold out.' },
-        { price: 'quatre euros', priceEn: '€4.00', cardMin: true, ai: 'Card only from five euros: if the customer wants to pay by card, say so; cash is fine, or they can add something (then the total is five euros soixante).', note: 'This time card was only from €5: pay cash or add something.' }
+        { price: 'quatre euros', priceEn: '€4.00', cardMin: true, ai: 'Card only from five euros: if the customer wants to pay by card, say so; cash is fine, or they can add something (then the total is five euros soixante).', note: 'There was a €5 minimum for card payments. You could pay cash or add something.' }
       ],
       start: 'hello',
       nodes: {
         hello: { npc: ['Bonjour ! Vous désirez ?', 'Hello! What would you like?'], intents: [
           { kw: [['tradition', 'baguette'], ['croissant']], next: function (v) { return v.soldOut ? 'notrad' : 'total'; },
-            ex: ["Une tradition et deux croissants, s'il vous plaît."], en: 'A baguette tradition and two croissants, please.' },
+            ex: ["Une tradition et deux croissants, s'il vous plaît."], en: 'A traditional baguette and two croissants, please.' },
           { kw: [['tradition', 'baguette']], next: function (v) { return v.soldOut ? 'notrad' : 'more'; },
-            ex: ["Une tradition, s'il vous plaît."], en: 'A baguette tradition, please.' },
+            ex: ["Une tradition, s'il vous plaît."], en: 'A traditional baguette, please.' },
           { kw: [['croissant']], next: 'more', ex: ["Deux croissants, s'il vous plaît."], en: 'Two croissants, please.' }
         ] },
-        notrad: { only: 'soldOut', npc: ["Désolé, il n'y a plus de tradition. Une baguette classique, ça va ?", "Sorry, there are no traditions left. A regular baguette, is that OK?"], intents: [
+        notrad: { only: 'soldOut', npc: ["Désolé, il n'y a plus de tradition. Une baguette classique, ça va ?", "Sorry, we're out of traditional baguettes. Is a regular baguette OK?"], intents: [
           { kw: YES, next: 'more', ex: ["Oui, une baguette classique, s'il vous plaît."], en: 'Yes, a regular baguette, please.' },
           { kw: [['non']], next: 'more', ex: ['Non merci.'], en: 'No thanks.' }
         ] },
         more: { npc: ['Et avec ceci ?', 'Anything else?'], intents: [
           { kw: [['croissant']], next: 'total', ex: ["Deux croissants, s'il vous plaît."], en: 'Two croissants, please.' },
-          { kw: [['tradition', 'baguette']], next: 'total', ex: ["Et une tradition, s'il vous plaît."], en: 'And a baguette tradition, please.' },
+          { kw: [['tradition', 'baguette']], next: 'total', ex: ["Et une tradition, s'il vous plaît."], en: 'And a traditional baguette, please.' },
           { kw: [['c est tout', 'ca sera tout', 'rien', 'non merci', 'ca ira']], next: 'total', ex: ["C'est tout, merci."], en: "That's all, thanks." }
         ] },
         total: { npc: ['Ça fait {price}. Carte ou espèces ?', "That's {priceEn}. Card or cash?"], intents: [
           { kw: [['carte', 'sans contact']], next: function (v) { return v.cardMin ? 'cardmin' : 'bye'; }, ex: ["Par carte, s'il vous plaît."], en: 'By card, please.' },
           { kw: [['espece', 'liquide', 'voila', 'monnaie', 'tenez', 'cash']], next: 'bye', ex: ['En espèces. Voilà.'], en: 'Cash. Here you go.' }
         ] },
-        cardmin: { only: 'cardMin', npc: ["Désolé, la carte, c'est à partir de cinq euros.", 'Sorry, card is only from five euros.'], intents: [
+        cardmin: { only: 'cardMin', npc: ["Désolé, la carte, c'est à partir de cinq euros.", 'Sorry, the minimum for card payments is five euros.'], intents: [
           { catches: true, kw: [['espece', 'liquide', 'voila', 'monnaie', 'tenez', 'cash']], next: 'bye', ex: ['Ah, d\'accord. En espèces, alors.'], en: 'Ah, OK. Cash, then.' },
-          { catches: true, kw: [['croissant', 'pain', 'chocolat', 'autre', 'aussi', 'encore', 'ajout', 'tarte', 'eclair']], next: 'total2', ex: ["Alors, un pain au chocolat aussi, s'il vous plaît."], en: 'Then a pain au chocolat too, please.' }
+          { catches: true, kw: [['croissant', 'pain', 'chocolat', 'autre', 'aussi', 'encore', 'ajout', 'tarte', 'eclair']], next: 'total2', ex: ["Alors, un pain au chocolat aussi, s'il vous plaît."], en: 'Then a chocolate pastry too, please.' }
         ] },
         total2: { only: 'cardMin', npc: ["D'accord. Alors, ça fait cinq euros soixante.", "OK. So that's €5.60."], intents: [
           { kw: PAY, next: 'bye', ex: ['Par carte. Voilà.'], en: 'By card. Here you go.' }
@@ -111,7 +111,7 @@
       goal: 'Get a table for two, order the dish of the day, ask for the bill and pay.',
       vars: [
         { dish: 'le bœuf bourguignon', dishEn: 'beef bourguignon', bill: 'trente-deux euros', billEn: '€32', ai: 'The dish of the day is le bœuf bourguignon. The bill is trente-deux euros.' },
-        { dish: 'le bœuf bourguignon', dishEn: 'beef bourguignon', bill: 'trente-deux euros', billEn: '€32', soldOut: true, ai: 'The dish of the day (le bœuf bourguignon) is finished: offer le poulet rôti instead. The bill is trente-deux euros.', note: 'This time the dish of the day was finished.' },
+        { dish: 'le bœuf bourguignon', dishEn: 'beef bourguignon', bill: 'trente-deux euros', billEn: '€32', soldOut: true, ai: 'The dish of the day (le bœuf bourguignon) is finished: offer le poulet rôti instead. The bill is trente-deux euros.', note: 'This time the dish of the day was sold out.' },
         { dish: 'le bœuf bourguignon', dishEn: 'beef bourguignon', bill: 'cinquante-deux euros', billEn: '€52', overcharge: true, ai: 'You bring a bill of cinquante-deux euros by mistake; if the customer questions it, apologise: it is trente-deux euros.', note: 'The bill said cinquante-deux euros (€52), not trente-deux (€32).' }
       ],
       start: 'hello',
@@ -180,7 +180,7 @@
           { kw: PAY, next: 'more', ex: ['Voilà, par carte.'], en: 'Here you go, by card.' }
         ] },
         more: { npc: ['Voilà votre passe. Autre chose ?', "Here's your pass. Anything else?"], intents: [
-          { kw: [['louvre', 'quelle ligne', 'comment aller', 'pour aller', 'direction', 'musee']], next: 'line', ex: ['Quelle ligne pour aller au Louvre ?'], en: 'Which line to get to the Louvre?' },
+          { kw: [['louvre', 'quelle ligne', 'comment aller', 'pour aller', 'direction', 'musee']], next: 'line', ex: ['Quelle ligne pour aller au Louvre ?'], en: 'Which line takes me to the Louvre?' },
           { kw: [['non', 'c est tout', 'rien']], next: 'sure', ex: ['Non, merci.'], en: 'No, thanks.' }
         ] },
         sure: { npc: ['Vous allez où ?', 'Where are you going?'], intents: [
@@ -232,7 +232,7 @@
         dose2: { npc: ['{dose}', '{doseEn}'], intents: [
           { kw: PAY.concat([]), alt: THANKS, next: 'bye', ex: ["D'accord, merci. Voilà."], en: 'OK, thanks. Here you go.' }
         ] },
-        bye: { final: true, npc: ['Soignez-vous bien. Bonne journée !', 'Take care. Have a good day!'], intents: [
+        bye: { final: true, npc: ['Soignez-vous bien. Bonne journée !', 'Get well soon. Have a good day!'], intents: [
           { kw: THANKS, next: null, ex: ['Merci, au revoir !'], en: 'Thanks, goodbye!' }
         ] }
       }
@@ -270,16 +270,16 @@
       id: 'taxi', title: 'Taxi', icon: '🚕', role: 'a Paris taxi driver',
       goal: 'Get to the Gare de Lyon and pay.',
       vars: [
-        { time: 'vingt minutes', fare: 'vingt-deux euros', fareEn: '€22', ai: 'Twenty minutes because of traffic; the fare is vingt-deux euros; card is fine.' },
-        { time: 'quarante minutes', fare: 'trente-huit euros', fareEn: '€38', ai: 'Heavy traffic: forty minutes; the fare is trente-huit euros; card is fine.', note: 'This time the ride took forty minutes (€38).' },
-        { time: 'vingt minutes', fare: 'vingt-deux euros', fareEn: '€22', noCard: true, ai: "Twenty minutes; the fare is vingt-deux euros; your card machine doesn't work today, so cash only.", note: "This time the card machine didn't work: cash only. Paris taxis must take cards; you can insist." }
+        { time: 'vingt minutes', timeEn: 'twenty minutes', fare: 'vingt-deux euros', fareEn: '€22', ai: 'Twenty minutes because of traffic; the fare is vingt-deux euros; card is fine.' },
+        { time: 'quarante minutes', timeEn: 'forty minutes', fare: 'trente-huit euros', fareEn: '€38', ai: 'Heavy traffic: forty minutes; the fare is trente-huit euros; card is fine.', note: 'This time the ride took forty minutes (€38).' },
+        { time: 'vingt minutes', timeEn: 'twenty minutes', fare: 'vingt-deux euros', fareEn: '€22', noCard: true, ai: "Twenty minutes; the fare is vingt-deux euros; your card machine doesn't work today, so cash only.", note: "This time the card machine didn't work: cash only. Paris taxis must take cards; you can insist." }
       ],
       start: 'hello',
       nodes: {
         hello: { npc: ['Bonjour ! Vous allez où ?', 'Hello! Where to?'], intents: [
           { kw: [['gare de lyon', 'gare', 'lyon']], next: 'ok', ex: ["À la gare de Lyon, s'il vous plaît."], en: 'To the Gare de Lyon, please.' }
         ] },
-        ok: { npc: ['Il y a des bouchons, il faut compter {time}.', "There's traffic, allow {time}."], intents: [
+        ok: { npc: ['Il y a des bouchons, il faut compter {time}.', "With traffic, it'll take about {timeEn}."], intents: [
           { kw: [['carte']], next: function (v) { return v.noCard ? 'nocard' : 'cardok'; }, ex: ['Je peux payer par carte ?'], en: 'Can I pay by card?' },
           { kw: [YES[0].concat(['pas de probleme', 'pas grave'])], next: 'arrive', ex: ["D'accord, pas de problème."], en: 'OK, no problem.' }
         ] },
@@ -334,8 +334,8 @@
   ];
 
   var MISS = ["Pardon ? Je n'ai pas compris.", "Sorry? I didn't understand."];
-  var HELLO_BACK = ['Bonjour ! Je vous écoute.', "Hello! I'm listening."];
-  var HELLO_BACK_EVENING = ['Bonsoir ! Je vous écoute.', "Good evening! I'm listening."];
+  var HELLO_BACK = ['Bonjour ! Je vous écoute.', "Hello! How can I help you?"];
+  var HELLO_BACK_EVENING = ['Bonsoir ! Je vous écoute.', "Good evening! How can I help you?"];
   // The reply to a bare greeting: Bonsoir for the evening scenes (greet: 'Bonsoir').
   function helloBack(sc) {
     var h = sc && sc.greet === 'Bonsoir' ? HELLO_BACK_EVENING : HELLO_BACK;

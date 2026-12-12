@@ -1,3 +1,4 @@
+// Requires puppeteer-core 24 and Chrome.
 // Stage 4 browser check: static audio + Listen drill, muted headless Chrome at 390px.
 // 1. node tests/audio-fixture.mjs <dir> --ffmpeg <path>     (mock MP3s, test manifest; not in the repo)
 // 2. python3 -m http.server 8774 --bind 127.0.0.1 --directory <dir>
@@ -5,7 +6,7 @@
 // HTMLMediaElement.play is wrapped to record each call (src, inside a click
 // handler or not) and then runs the real play() with --mute-audio. Web Speech
 // is a recording stub. No sound plays.
-const puppeteer = require('/Users/cccmacmini/Desktop/Projects/Archived Projects/SmallHours/node_modules/puppeteer-core');
+const puppeteer = require('puppeteer-core');
 const A = require('../js/audio.js');
 const ORIGIN = 'http://127.0.0.1:8774';
 const BASE = ORIGIN + '/cunninglinguist/learn.html';

@@ -260,3 +260,10 @@ Independent check (the five node tests, `browser-stage5.cjs`, stage 3/4 browser 
 - **Decided:** the 5th strike's call returns 403 `suspended` (not 429). The in-memory ban set holds only when the Blobs ban read fails or this instance's ban write failed; a successful read with no ban clears it, so a lift works at once on warm instances. `slow_down` in the role-play still drops to "Continue scripted" (existing error state), with the new toast.
 - **Tests:** `node tests/ai-functions.mjs` → 60 passed, 0 failed (26 new, ~7 s: one waits out the 3 s Resend timeout). Existing tests use a fake clock stepping 3.5 s per read. `srs-sim` 15/15, `content-fr` 18/18, `scenes-fr` 17/17; `audio-fr` 9/10, same failure on main (pre-existing). Browser suites not run (puppeteer path missing).
 - **Next step (lead):** independent check, then push/PR/merge. After deploy, confirm `CL_RESEND_API_KEY` is set on the site (it already is for request-invite).
+
+## Translation and course flow, 2026-12-12
+
+- Translator opens directly from the landing page and remembers its language pair separately from the current course. The 21-language picker offers 420 distinct directions. The course picker lists 277 populated courses. Twelve additional pairs with only a syllabus still expose their dialogues through Translator.
+- The lesson loader normalizes the course export formats. Filled 450 missing source translations across de-pt, pt-fr and pt-it, revised French travel material and added accepted answers. All 849 French audio entries retain both recordings.
+- Saved cards preserve both languages. Sign-in restores progress in place after the auth callback returns, and a failed cloud read blocks progress writes until a successful sync. Removing a card stays local. Older cards whose two copies both lost the original text cannot be reconstructed.
+- Local checks passed for all 420 language directions, all first lessons and 2,254 dialogues. Tests include the three browser stages, browser-translation-flow, seven Node suites and the offline French audio check. Auth, model, sync, notices and playback used fixtures. No paid translation requests or live sign-ins. No database migrations.

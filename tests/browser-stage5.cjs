@@ -1,3 +1,4 @@
+// Requires puppeteer-core 24 and Chrome.
 // Stage 5 browser check: Talk (role-play) offline + AI mode against a mocked
 // /api/converse, and the translator fixes. Muted headless Chrome at 390px.
 // Serve the repo under /cunninglinguist (mirrors _redirects):
@@ -7,7 +8,7 @@
 // Web Speech is a recording stub; every request off the local origin is
 // blocked; /api/* is answered by the interceptor from fixtures. No sound, no
 // network, no paid call.
-const puppeteer = require('/Users/cccmacmini/Desktop/Projects/Archived Projects/SmallHours/node_modules/puppeteer-core');
+const puppeteer = require('puppeteer-core');
 const ORIGIN = 'http://127.0.0.1:' + (process.env.PORT || 8775);
 const BASE = ORIGIN + '/cunninglinguist/learn.html';
 const SHOTS = process.env.SHOTS || require('os').tmpdir();
@@ -36,6 +37,8 @@ const apiReqs = [];
   await page.setRequestInterception(true);
   page.on('request', r => {
     const u = r.url();
+    // This suite records Web Speech. The static audio path has its own Stage 4 suite.
+    if (u.endsWith('/audio/fr/manifest.json')) return r.respond({ status:200, contentType:'application/json', body:'{}' });
     if (u.includes('/api/')) {
       const rec = { url: u.replace(ORIGIN, ''), auth: r.headers().authorization || '', body: (() => { try { return JSON.parse(r.postData() || 'null'); } catch (e) { return null; } })() };
       apiReqs.push(rec);
@@ -231,9 +234,9 @@ const apiReqs = [];
   const heard = await page.evaluate(() => ({ big: document.querySelector('.french-word')?.innerText, small: document.querySelector('.heard-word')?.innerText }));
   ok('FR→EN toggle sends dir "heard"; meaning large, French below', tr.body.dir === 'heard' && heard.big === 'a croissant' && heard.small === 'un croissant', JSON.stringify({ tr, heard }));
   const cover = await page.evaluate(() => { const q = document.getElementById('save-card-btn').getBoundingClientRect(); const el = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return el && el.id !== 'save-card-btn' ? el.className || el.tagName : ''; });
-  await page.evaluate(() => document.getElementById('save-card-btn').click()); // fixed bottom bar can cover it at this scroll position: 
+  ok('result actions visible above bottom bar', !cover, cover);
+  await page.click('#save-card-btn');
   await sleep(100);
-  if (cover) console.log('note: save button covered by', cover);
   const saved = await page.evaluate(() => { const v = state.savedVocab.find(x => x.word === 'un croissant'); const k = v && studyKey(v); return v && { en: v.en, card: !!srs.cards[k] }; });
   ok('saving a heard result: {word: French, en: meaning} and into review now', saved && saved.en === 'a croissant' && saved.card, JSON.stringify(saved) + ' ' + JSON.stringify(await page.evaluate(() => ({ btn: !!document.getElementById('save-card-btn'), sv: state.savedVocab.slice(0, 3).map(v => v.word + '|' + v.en + '|' + v.source) }))));
   const n = apiReqs.length;

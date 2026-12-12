@@ -3,7 +3,8 @@
 // listening items and typed answers, and the generator's dry run / cap gate.
 // Run: node tests/audio-fr.mjs   (no network, no paid calls)
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -59,7 +60,8 @@ check('hash is pinned (changing it orphans generated files)', () => {
 check('one module: the script and the app both hash with js/audio.js', () => {
   assert.match(scriptSrc, /require\(join\(root, 'js\/audio\.js'\)\)/);
   assert.match(sliceFn('getStaticAudioUrl'), /CLAUDIO\.audioUrl\(m, text, !!o\.slow, AUDIO_BASE\[lang\]\)/);
-  const order = learnSrc.match(/\['course-' \+ course, ([^\]]+)\]/)[1];
+  const order = learnSrc.match(/\bconst\s+files\s*=\s*\[([^\]]+)\]/)?.[1];
+  assert.ok(order, 'learn.html must define the script loading order');
   assert.ok(order.indexOf("'audio'") > -1 && order.indexOf("'audio'") < order.indexOf("'app'"), 'audio.js loads before app.js: ' + order);
 });
 check('parity: every text the app speaks for en-fr is found by the app with the script\'s keys', () => {
@@ -136,17 +138,34 @@ check('distractors: same kind, different answer, nearest first', () => {
   });
 });
 check('generator: dry run is the default and offline; --run needs a cap and refuses over it', () => {
-  const run = args => spawnSync(process.execPath, [join(root, 'scripts/gen-fr-audio.mjs'), ...args], { encoding: 'utf8', env: { ...process.env, OPENAI_API_KEY: '', ELEVENLABS_API_KEY: '' } });
-  const dry = run([]);
-  assert.equal(dry.status, 0, dry.stderr);
-  assert.match(dry.stdout, /Unique French texts: \d+/);
-  assert.match(dry.stdout, /estimated cost \$\d+\.\d\d/);
-  assert.match(dry.stdout, /Dry run: nothing was called/);
-  const noCap = run(['--run']);
-  assert.equal(noCap.status, 2);
-  const over = run(['--run', '--max-usd', '0.01']);
-  assert.equal(over.status, 3);
-  assert.match(over.stderr, /Refusing: estimate/);
+  // Omit shipped recordings so the estimate stays positive even on a complete checkout.
+  // Run with a clean home, no inherited keys and no fetch, even if the cap check regresses.
+  const fixture = mkdtempSync(join(realpathSync(tmpdir()), 'cl-audio-'));
+  try {
+    const script = 'scripts/gen-fr-audio.mjs';
+    for (const file of [script, 'js/audio.js', 'js/srs.js', 'js/course-en-fr.js', 'js/scenes-fr.js']) {
+      const dest = join(fixture, file);
+      mkdirSync(dirname(dest), { recursive: true });
+      copyFileSync(join(root, file), dest);
+    }
+    const run = args => spawnSync(process.execPath, [
+      '--import', 'data:text/javascript,globalThis.fetch=undefined', script, ...args
+    ], { cwd: fixture, encoding: 'utf8', env: { HOME: fixture, USERPROFILE: fixture } });
+    const dry = run([]);
+    assert.equal(dry.status, 0, dry.stderr);
+    assert.match(dry.stdout, /Unique French texts: \d+/);
+    assert.match(dry.stdout, /Files to make: [1-9]\d*/);
+    assert.match(dry.stdout, /estimated cost \$\d+\.\d\d/);
+    assert.match(dry.stdout, /Dry run: nothing was called/);
+    const noCap = run(['--run']);
+    assert.equal(noCap.status, 2, noCap.stderr);
+    assert.match(noCap.stderr, /--run needs --max-usd/);
+    const over = run(['--run', '--max-usd', '0.01']);
+    assert.equal(over.status, 3, over.stderr);
+    assert.match(over.stderr, /Refusing: estimate/);
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
 });
 
 console.log(`\n${passes} passed, ${failures} failed`);

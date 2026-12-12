@@ -361,6 +361,8 @@ await check('translate: Haiku 5.5, adaptive, effort low, json_schema, no fallbac
   assert.ok(!('fallbacks' in b));
   assert.ok(!c.headers['anthropic-beta']);
   assert.equal(r.headers.get('cache-control'), 'no-store');
+  assert.match(b.system, /Paris.*vous.*tu/);
+  assert.match(b.system, /idioms by intent/);
 });
 await check('translate: structured output parsed; heard direction passed through', async () => {
   anthropicReply = () => msg(TRANS_OUT, { model: 'claude-haiku-5-5' });
@@ -372,6 +374,67 @@ await check('translate: structured output parsed; heard direction passed through
   assert.equal(d.left, 99);
   const b = JSON.parse(anthropicCalls()[0].init.body);
   assert.match(b.system, /French/);
+  assert.match(b.system, /original wording and register/);
+  assert.doesNotMatch(b.system, /Prefer vous/);
+});
+await check('translate: every shipped course routes the correct languages in both directions', async () => {
+  const { readdirSync } = await import('node:fs');
+  const pairs = readdirSync(new URL('../js/', import.meta.url))
+    .flatMap(f => f.match(/^course-([a-z]{2}-[a-z]{2})\.js$/)?.slice(1) || []);
+  const names = {
+    ar:'Arabic', de:'German', el:'Greek', en:'English', es:'Spanish', fr:'French', hi:'Hindi', id:'Indonesian',
+    it:'Italian', ja:'Japanese', ko:'Korean', nl:'Dutch', pl:'Polish', pt:'Portuguese (Brazilian)', ru:'Russian',
+    sq:'Albanian', sw:'Swahili', th:'Thai', tr:'Turkish', vi:'Vietnamese', zh:'Chinese (Mandarin)'
+  };
+  assert.ok(pairs.length > 0);
+  anthropicReply = () => msg(TRANS_OUT, { model: 'claude-haiku-5-5' });
+  for (const pair of pairs) {
+    const [sourceLang, lang] = pair.split('-');
+    for (const dir of ['to', 'heard']) {
+      calls = []; G.resetMemUsage(); G.setUsageStore(memStore());
+      const r = await translate(req('/api/translate', { text: 'test', sourceLang, lang, dir }));
+      assert.equal(r.status, 200, pair);
+      assert.equal((await r.json()).dir, dir);
+      const { system } = JSON.parse(anthropicCalls().at(-1).init.body);
+      assert.ok(system.includes(dir === 'heard' ? 'heard ' + names[lang] : 'from ' + names[sourceLang] + ' to everyday spoken ' + names[lang]), pair);
+      assert.ok(system.includes('natural ' + names[sourceLang] + ' translation'), pair);
+      assert.ok(system.includes('speakable ' + names[lang] + ' rendering'), pair);
+      if (lang === 'zh') assert.match(system, /Pinyin with tone marks/);
+      if (lang === 'ja') assert.match(system, /Hepburn romaji/);
+    }
+  }
+});
+await check('translate: heard Thai gives a Polish meaning and keeps the Thai phrase for speech', async () => {
+  const out = { word: 'ขอบคุณ', meaning: 'Dziękuję', ipa: '', phonetic: '', gender: '', literal: '', example: '', exampleEn: '' };
+  anthropicReply = () => msg({ ...out, gender: 'f' }, { model: 'claude-haiku-5-5' });
+  const r = await translate(req('/api/translate', { text: out.word, dir: 'heard', lang: 'th', sourceLang: 'pl' }));
+  assert.deepEqual(await r.json(), { ...out, dir: 'heard', left: 99 });
+  const { system } = JSON.parse(anthropicCalls()[0].init.body);
+  assert.match(system, /heard Thai.*natural Polish/);
+  assert.match(system, /Polish note/);
+});
+await check('translate: bad pairs, bad direction and overlong input use no quota or model call', async () => {
+  const st = memStore(); G.setUsageStore(st);
+  for (const fields of [{ lang: 'xx' }, { sourceLang: 'constructor' }, { lang: 'en' }, { dir: 'back' },
+    { text: 'x'.repeat(201) }, { text: ['test'] }]) {
+    const r = await translate(req('/api/translate', { text: 'test', ...fields }));
+    assert.equal(r.status, 400);
+  }
+  assert.equal(anthropicCalls().length, 0);
+  assert.equal(st.m.size, 0);
+});
+await check('translate: full-length results stay intact and partial example pairs are suppressed', async () => {
+  const out = { ...TRANS_OUT, word: 'une phrase '.repeat(25) + 'fin.', meaning: 'a phrase '.repeat(25) + 'end.',
+    ipa: '/' + 'yn fʁaz '.repeat(25) + 'fɛ̃/', phonetic: 'ewn frahz '.repeat(25) + 'fehn', exampleEn: '' };
+  anthropicReply = () => msg(out, { model: 'claude-haiku-5-5' });
+  const r = await translate(req('/api/translate', { text: 'x'.repeat(200) }));
+  assert.deepEqual(await r.json(), { ...out, example: '', dir: 'to', left: 99 });
+});
+await check('translate: missing meaning cannot produce a blank or reversed card', async () => {
+  anthropicReply = () => msg({ ...TRANS_OUT, meaning: ' ' }, { model: 'claude-haiku-5-5' });
+  const r = await translate(req('/api/translate', { text: 'bonjour', dir: 'heard' }));
+  assert.equal(r.status, 502);
+  assert.equal((await r.json()).code, 'empty');
 });
 await check('translate: empty word → 502; missing text → 400', async () => {
   anthropicReply = () => msg({ ...TRANS_OUT, word: '' }, { model: 'claude-haiku-5-5' });

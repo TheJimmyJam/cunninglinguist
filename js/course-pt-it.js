@@ -15,11 +15,11 @@ vocab: [
 { pt: "desculpe", it: "scusi", ipa: "SCÚ-zi" }
 ],
 phrases: [
-"Ciao, come stai?",
-"Buongiorno, signora.",
-"Grazie mille.",
-"Per favore, mi aiuti.",
-"A presto!"
+{ pt: "Oi, como vai?", it: "Ciao, come stai?" },
+{ pt: "Bom dia, senhora.", it: "Buongiorno, signora." },
+{ pt: "Muito obrigado.", it: "Grazie mille." },
+{ pt: "Por favor, me ajude.", it: "Per favore, mi aiuti." },
+{ pt: "Até logo!", it: "A presto!" }
 ],
 grammar: "Em italiano, muitas saudações mudam conforme o momento do dia. 'Ciao' é informal e serve para chegar ou sair. 'Buongiorno' e 'buonasera' são mais formais.",
 practice: "Pratique cumprimentar três pessoas de forma diferente: um amigo, um atendente e uma pessoa mais velha. Escreva cinco frases usando 'grazie' e 'per favore'."
@@ -40,11 +40,11 @@ vocab: [
 { pt: "português", it: "portoghese", ipa: "por-to-GUÊ-ze" }
 ],
 phrases: [
-"Mi chiamo Ana.",
-"Come ti chiami?",
-"Sono brasiliano.",
-"Lei è italiana?",
-"Piacere di conoscerti."
+{ pt: "Meu nome é Ana.", it: "Mi chiamo Ana." },
+{ pt: "Como você se chama?", it: "Come ti chiami?" },
+{ pt: "Sou brasileiro.", it: "Sono brasiliano." },
+{ pt: "A senhora é italiana?", it: "Lei è italiana?" },
+{ pt: "Prazer em conhecer você.", it: "Piacere di conoscerti." }
 ],
 grammar: "Para dizer seu nome, use 'Mi chiamo...' literalmente 'eu me chamo'. Para situações formais, use 'Lei' em vez de 'tu'.",
 practice: "Escreva uma apresentação curta com nome, nacionalidade e uma saudação. Depois transforme a apresentação em uma pergunta para outra pessoa."
@@ -65,11 +65,11 @@ vocab: [
 { pt: "estudante", it: "studente", ipa: "stu-DÊN-te" }
 ],
 phrases: [
-"Io sono studente.",
-"Lei è italiana.",
-"Siamo felici.",
-"Sono un po' stanco.",
-"Tu sei portoghese?"
+{ pt: "Sou estudante.", it: "Sono uno studente." },
+{ pt: "Ela é italiana.", it: "Lei è italiana." },
+{ pt: "Estamos felizes.", it: "Siamo felici." },
+{ pt: "Estou um pouco cansado.", it: "Sono un po' stanco." },
+{ pt: "Você é português?", it: "Tu sei portoghese?" }
 ],
 grammar: "O verbo 'essere' corresponde a 'ser' e 'estar' em português. A forma muda conforme a pessoa: io sono, tu sei, lui/lei è, noi siamo.",
 practice: "Faça seis frases com 'sono', 'sei' e 'è'. Inclua nacionalidade, profissão ou estado físico."
@@ -90,13 +90,13 @@ vocab: [
 { pt: "vinte", it: "venti", ipa: "VÊN-ti" }
 ],
 phrases: [
-"Ho venti anni.",
-"Uno, due, tre.",
-"Quanto costa?",
-"Sono dieci euro.",
-"Il numero è cinque."
+{ pt: "Tenho vinte anos.", it: "Ho vent'anni." },
+{ pt: "Um, dois, três.", it: "Uno, due, tre." },
+{ pt: "Quanto custa?", it: "Quanto costa?" },
+{ pt: "São dez euros.", it: "Sono dieci euro." },
+{ pt: "O número é cinco.", it: "Il numero è cinque." }
 ],
-grammar: "Para idade, o italiano usa o verbo 'avere': 'Ho venti anni' significa literalmente 'tenho vinte anos'.",
+grammar: "Para dizer a idade, use o verbo avere, assim como usamos ter em português. Em Ho vent'anni (tenho vinte anos), o i de venti dá lugar ao apóstrofo antes de anni.",
 practice: "Conte de 0 a 20 em voz alta. Escreva sua idade, dois preços imaginários e três números de telefone curtos."
 },
 {
@@ -115,11 +115,11 @@ vocab: [
 { pt: "amigo", it: "amico", ipa: "a-MÍ-co" }
 ],
 phrases: [
-"Il libro è qui.",
-"La casa è grande.",
-"I ragazzi sono italiani.",
-"Le strade sono belle.",
-"Dov'è l'amico?"
+{ pt: "O livro está aqui.", it: "Il libro è qui." },
+{ pt: "A casa é grande.", it: "La casa è grande." },
+{ pt: "Os rapazes são italianos.", it: "I ragazzi sono italiani." },
+{ pt: "As ruas são bonitas.", it: "Le strade sono belle." },
+{ pt: "Onde está o amigo?", it: "Dov'è l'amico?" }
 ],
 grammar: "Italiano usa artigos diferentes conforme gênero e número. 'Il' é masculino singular comum, 'la' é feminino singular, 'i' masculino plural e 'le' feminino plural.",
 practice: "Classifique dez palavras como masculinas ou femininas. Depois escreva frases curtas com 'il', 'la', 'i' e 'le'."
@@ -140,11 +140,11 @@ vocab: [
 { pt: "qual", it: "quale", ipa: "CUÁ-le" }
 ],
 phrases: [
-"Dove sei?",
-"Come stai?",
-"Quanto costa?",
-"Chi è lui?",
-"Perché sei qui?"
+{ pt: "Onde você está?", it: "Dove sei?" },
+{ pt: "Como você está?", it: "Come stai?" },
+{ pt: "Quanto custa?", it: "Quanto costa?" },
+{ pt: "Quem é ele?", it: "Chi è lui?" },
+{ pt: "Por que você está aqui?", it: "Perché sei qui?" }
 ],
 grammar: "Em italiano, a entonação muitas vezes marca a pergunta. As palavras interrogativas geralmente aparecem no começo da frase.",
 practice: "Crie oito perguntas usando as palavras do vocabulário. Responda a pelo menos quatro delas em italiano simples."
@@ -165,11 +165,11 @@ vocab: [
 { pt: "difícil", it: "difficile", ipa: "dif-FÍ-tchi-le" }
 ],
 phrases: [
-"Facciamo un ripasso.",
-"Questa parola è facile.",
-"La domanda è difficile.",
-"Rispondi in italiano.",
-"Ripeti la frase."
+{ pt: "Vamos fazer uma revisão.", it: "Facciamo un ripasso." },
+{ pt: "Esta palavra é fácil.", it: "Questa parola è facile." },
+{ pt: "A pergunta é difícil.", it: "La domanda è difficile." },
+{ pt: "Responda em italiano.", it: "Rispondi in italiano." },
+{ pt: "Repita a frase.", it: "Ripeti la frase." }
 ],
 grammar: "Revisar é essencial para automatizar estruturas. Foque em padrões: 'Mi chiamo', 'Sono', 'Dove', 'Quanto costa' e artigos.",
 practice: "Monte um mini diálogo de oito falas usando pelo menos cinco conteúdos da semana. Leia em voz alta duas vezes."
@@ -190,11 +190,11 @@ vocab: [
 { pt: "cerveja", it: "birra", ipa: "BÍR-ra" }
 ],
 phrases: [
-"Vorrei un caffè.",
-"Prendo un'acqua naturale.",
-"Avete pane?",
-"Il tè è caldo.",
-"Un bicchiere di vino, per favore."
+{ pt: "Eu gostaria de um café.", it: "Vorrei un caffè." },
+{ pt: "Vou querer uma água sem gás.", it: "Prendo un'acqua naturale." },
+{ pt: "Vocês têm pão?", it: "Avete pane?" },
+{ pt: "O chá está quente.", it: "Il tè è caldo." },
+{ pt: "Uma taça de vinho, por favor.", it: "Un bicchiere di vino, per favore." }
 ],
 grammar: "'Vorrei' é uma forma educada de pedir, equivalente a 'eu gostaria'. 'Prendo' também é comum ao fazer pedidos: 'vou querer'.",
 practice: "Escreva um pedido de café da manhã com três itens. Depois transforme o pedido em uma fala educada usando 'vorrei'."
@@ -215,11 +215,11 @@ vocab: [
 { pt: "frio", it: "freddo", ipa: "FRÊD-do" }
 ],
 phrases: [
-"Un tavolo per due, per favore.",
-"Posso vedere il menù?",
-"Vorrei un cappuccino.",
-"Senza zucchero, grazie.",
-"Il conto, per favore."
+{ pt: "Uma mesa para dois, por favor.", it: "Un tavolo per due, per favore." },
+{ pt: "Posso ver o cardápio?", it: "Posso vedere il menù?" },
+{ pt: "Eu gostaria de um cappuccino.", it: "Vorrei un cappuccino." },
+{ pt: "Sem açúcar, obrigado.", it: "Senza zucchero, grazie." },
+{ pt: "A conta, por favor.", it: "Il conto, per favore." }
 ],
 grammar: "Em cafés italianos, pedidos curtos são naturais. 'Un caffè, per favore' é completo e educado. 'Posso...' significa 'posso...?'",
 practice: "Crie um diálogo de café com pedido, preferência e pagamento. Use 'per favore' e 'grazie'."
@@ -240,11 +240,11 @@ vocab: [
 { pt: "pouco", it: "poco", ipa: "PÔ-co" }
 ],
 phrases: [
-"Mi piace il caffè.",
-"Non mi piace il latte.",
-"Preferisco il tè.",
-"È molto buono.",
-"Mi piace la cucina italiana."
+{ pt: "Gosto de café.", it: "Mi piace il caffè." },
+{ pt: "Não gosto de leite.", it: "Non mi piace il latte." },
+{ pt: "Prefiro chá.", it: "Preferisco il tè." },
+{ pt: "Está muito bom.", it: "È molto buono." },
+{ pt: "Gosto da culinária italiana.", it: "Mi piace la cucina italiana." }
 ],
 grammar: "'Mi piace' funciona como 'agrada-me'. Para singular use 'mi piace'; para plural use 'mi piacciono', como em 'mi piacciono le pizze'.",
 practice: "Liste cinco coisas de que você gosta e três de que não gosta. Faça duas frases com 'preferisco'."
@@ -265,11 +265,11 @@ vocab: [
 { pt: "colher", it: "cucchiaio", ipa: "cu-QUIÁ-io" }
 ],
 phrases: [
-"Ho una prenotazione.",
-"Vorrei ordinare.",
-"Che cosa consiglia?",
-"Il piatto è delizioso.",
-"Possiamo avere il conto?"
+{ pt: "Tenho uma reserva.", it: "Ho una prenotazione." },
+{ pt: "Eu gostaria de fazer o pedido.", it: "Vorrei ordinare." },
+{ pt: "O que você recomenda?", it: "Che cosa consiglia?" },
+{ pt: "O prato está delicioso.", it: "Il piatto è delizioso." },
+{ pt: "Pode trazer a conta para nós?", it: "Possiamo avere il conto?" }
 ],
 grammar: "'Ho una prenotazione' usa 'avere' para posse. Para pedir recomendação, 'Che cosa consiglia?' é educado e útil.",
 practice: "Simule uma reserva para duas pessoas e um pedido completo com entrada, prato principal e sobremesa."
@@ -290,11 +290,11 @@ vocab: [
 { pt: "barato", it: "economico", ipa: "e-co-NÔ-mi-co" }
 ],
 phrases: [
-"Quanto costa un chilo?",
-"Vorrei due mele.",
-"È troppo caro.",
-"Avete formaggio fresco?",
-"Prendo questo, grazie."
+{ pt: "Quanto custa o quilo?", it: "Quanto costa un chilo?" },
+{ pt: "Eu gostaria de duas maçãs.", it: "Vorrei due mele." },
+{ pt: "É caro demais.", it: "È troppo caro." },
+{ pt: "Vocês têm queijo fresco?", it: "Avete formaggio fresco?" },
+{ pt: "Vou levar este, obrigado.", it: "Prendo questo, grazie." }
 ],
 grammar: "Para quantidades, combine número e item: 'due mele', 'un chilo di frutta'. O adjetivo pode mudar com gênero e número.",
 practice: "Crie uma lista de compras com oito itens em italiano. Depois escreva três perguntas de preço."
@@ -315,11 +315,11 @@ vocab: [
 { pt: "amigo", it: "amico", ipa: "a-MÍ-co" }
 ],
 phrases: [
-"Questa è mia madre.",
-"Ho un fratello.",
-"La mia famiglia è grande.",
-"Lui è un mio amico.",
-"Hai figli?"
+{ pt: "Esta é minha mãe.", it: "Questa è mia madre." },
+{ pt: "Tenho um irmão.", it: "Ho un fratello." },
+{ pt: "Minha família é grande.", it: "La mia famiglia è grande." },
+{ pt: "Ele é meu amigo.", it: "Lui è un mio amico." },
+{ pt: "Você tem filhos?", it: "Hai figli?" }
 ],
 grammar: "Possessivos em italiano geralmente usam artigo: 'la mia famiglia', 'il mio amico'. Com alguns parentes singulares, o artigo pode cair: 'mia madre'.",
 practice: "Descreva sua família real ou imaginária em cinco frases. Use pelo menos três possessivos."
@@ -340,11 +340,11 @@ vocab: [
 { pt: "fresco", it: "fresco", ipa: "FRÉS-co" }
 ],
 phrases: [
-"Vorrei fare un ordine.",
-"Preferisco qualcosa di fresco.",
-"La mia famiglia ama la pasta.",
-"Quanto devo pagare?",
-"È davvero delizioso."
+{ pt: "Eu gostaria de fazer um pedido.", it: "Vorrei fare un ordine." },
+{ pt: "Prefiro algo fresco.", it: "Preferisco qualcosa di fresco." },
+{ pt: "Minha família adora massas.", it: "La mia famiglia ama la pasta." },
+{ pt: "Quanto tenho que pagar?", it: "Quanto devo pagare?" },
+{ pt: "Está uma delícia mesmo.", it: "È davvero delizioso." }
 ],
 grammar: "Nesta revisão, observe como verbos úteis se repetem: 'vorrei', 'prendo', 'ho', 'mi piace' e 'preferisco'. Eles resolvem muitas situações reais.",
 practice: "Escreva um diálogo no mercado e outro em restaurante. Inclua família ou preferências alimentares em pelo menos uma fala."
@@ -365,11 +365,11 @@ vocab: [
 { pt: "chegada", it: "arrivo", ipa: "ar-RÍ-vo" }
 ],
 phrases: [
-"Dov'è la stazione?",
-"Vorrei un biglietto per Roma.",
-"A che ora parte il treno?",
-"Questo autobus va in centro?",
-"La metropolitana è vicina."
+{ pt: "Onde fica a estação?", it: "Dov'è la stazione?" },
+{ pt: "Eu gostaria de uma passagem para Roma.", it: "Vorrei un biglietto per Roma." },
+{ pt: "A que horas o trem parte?", it: "A che ora parte il treno?" },
+{ pt: "Este ônibus vai para o centro?", it: "Questo autobus va in centro?" },
+{ pt: "O metrô fica perto.", it: "La metropolitana è vicina." }
 ],
 grammar: "'Per' indica destino em bilhetes: 'un biglietto per Roma'. Para horários, use 'A che ora...?'",
 practice: "Escreva três perguntas para a estação e compre um bilhete em italiano. Inclua destino e horário."
@@ -390,11 +390,11 @@ vocab: [
 { pt: "centro", it: "centro", ipa: "TCHÊN-tro" }
 ],
 phrases: [
-"Giri a destra.",
-"Vada sempre dritto.",
-"È vicino alla piazza.",
-"La via è a sinistra.",
-"Il centro è lontano?"
+{ pt: "Vire à direita.", it: "Giri a destra." },
+{ pt: "Siga sempre em frente.", it: "Vada sempre dritto." },
+{ pt: "Fica perto da praça.", it: "È vicino alla piazza." },
+{ pt: "A rua fica à esquerda.", it: "La via è a sinistra." },
+{ pt: "O centro fica longe?", it: "Il centro è lontano?" }
 ],
 grammar: "Para instruções formais, use 'vada' e 'giri'. Em contexto informal, você pode ouvir 'vai' e 'gira'.",
 practice: "Descreva o caminho de sua casa até um lugar próximo usando direita, esquerda e em frente."
@@ -415,11 +415,11 @@ vocab: [
 { pt: "recepção", it: "reception", ipa: "re-CHÉP-shon" }
 ],
 phrases: [
-"Ho una prenotazione a nome Silva.",
-"Posso avere la chiave?",
-"La camera è pronta?",
-"C'è un problema con il bagno.",
-"A che ora è il check-out?"
+{ pt: "Tenho uma reserva em nome de Silva.", it: "Ho una prenotazione a nome Silva." },
+{ pt: "Pode me dar a chave?", it: "Posso avere la chiave?" },
+{ pt: "O quarto está pronto?", it: "La camera è pronta?" },
+{ pt: "Há um problema com o banheiro.", it: "C'è un problema con il bagno." },
+{ pt: "A que horas é o check-out?", it: "A che ora è il check-out?" }
 ],
 grammar: "'C'è' significa 'há/existe' no singular. Para plural, use 'ci sono'. É muito útil para perguntar sobre serviços e problemas.",
 practice: "Escreva uma conversa de check-in com nome, reserva, passaporte e pergunta sobre o horário de saída."
@@ -440,11 +440,11 @@ vocab: [
 { pt: "neve", it: "neve", ipa: "NÉ-ve" }
 ],
 phrases: [
-"Fa caldo oggi.",
-"Fa freddo stasera.",
-"C'è il sole.",
-"Sta piovendo.",
-"Domani sarà nuvoloso."
+{ pt: "Hoje está calor.", it: "Fa caldo oggi." },
+{ pt: "Hoje à noite está frio.", it: "Fa freddo stasera." },
+{ pt: "Está fazendo sol.", it: "C'è il sole." },
+{ pt: "Está chovendo.", it: "Sta piovendo." },
+{ pt: "Amanhã o tempo vai ficar nublado.", it: "Domani sarà nuvoloso." }
 ],
 grammar: "Para clima, o italiano usa 'fa': 'fa caldo', 'fa freddo'. Para fenômenos, use 'c'è' ou formas verbais como 'sta piovendo'.",
 practice: "Descreva o clima de hoje e de amanhã em italiano. Inclua temperatura, sol ou chuva."
@@ -465,11 +465,11 @@ vocab: [
 { pt: "minuto", it: "minuto", ipa: "mi-NÚ-to" }
 ],
 phrases: [
-"Che giorno è oggi?",
-"Oggi è lunedì.",
-"A che ora ci vediamo?",
-"Ci vediamo domani.",
-"Sono le tre."
+{ pt: "Que dia é hoje?", it: "Che giorno è oggi?" },
+{ pt: "Hoje é segunda-feira.", it: "Oggi è lunedì." },
+{ pt: "A que horas a gente se encontra?", it: "A che ora ci vediamo?" },
+{ pt: "A gente se vê amanhã.", it: "Ci vediamo domani." },
+{ pt: "São três horas.", it: "Sono le tre." }
 ],
 grammar: "Para dizer horas, use 'sono le...' para a maioria dos horários e 'è l'una' para uma hora. 'Ci vediamo' significa 'nos vemos'.",
 practice: "Marque três compromissos imaginários com dia e hora. Faça uma pergunta e uma resposta para cada um."
@@ -490,11 +490,11 @@ vocab: [
 { pt: "trabalhar", it: "lavorare", ipa: "la-vo-RÁ-re" }
 ],
 phrases: [
-"Parlo italiano.",
-"Mangio una pizza.",
-"Vado al mercato.",
-"Lavoro oggi.",
-"Compro un biglietto."
+{ pt: "Falo italiano.", it: "Parlo italiano." },
+{ pt: "Como uma pizza.", it: "Mangio una pizza." },
+{ pt: "Vou ao mercado.", it: "Vado al mercato." },
+{ pt: "Trabalho hoje.", it: "Lavoro oggi." },
+{ pt: "Compro uma passagem.", it: "Compro un biglietto." }
 ],
 grammar: "Muitos verbos terminam em -are, -ere ou -ire. No presente, a terminação muda: parlo, parli, parla; vedo, vedi, vede.",
 practice: "Conjugue 'parlare' e 'comprare' para io, tu, lui/lei e noi. Depois escreva cinco frases sobre sua rotina."
@@ -515,11 +515,11 @@ vocab: [
 { pt: "confirmar", it: "confermare", ipa: "con-fer-MÁ-re" }
 ],
 phrases: [
-"Il treno è in ritardo.",
-"Devo confermare la prenotazione.",
-"Dov'è la mappa?",
-"Quando arriva l'autobus?",
-"Il viaggio è lungo."
+{ pt: "O trem está atrasado.", it: "Il treno è in ritardo." },
+{ pt: "Preciso confirmar a reserva.", it: "Devo confermare la prenotazione." },
+{ pt: "Onde está o mapa?", it: "Dov'è la mappa?" },
+{ pt: "Quando o ônibus chega?", it: "Quando arriva l'autobus?" },
+{ pt: "A viagem é longa.", it: "Il viaggio è lungo." }
 ],
 grammar: "Use 'devo' para obrigação: 'devo partire', 'devo confermare'. É equivalente a 'preciso/devo'.",
 practice: "Crie um roteiro de viagem de um dia com transporte, hotel, horário e uma pergunta de direção."
@@ -540,11 +540,11 @@ vocab: [
 { pt: "preto", it: "nero", ipa: "NÊ-ro" }
 ],
 phrases: [
-"Avete questa camicia?",
-"Che taglia porta?",
-"Vorrei provarlo.",
-"Mi piace questo colore.",
-"Quanto costano le scarpe?"
+{ pt: "Vocês têm esta camisa?", it: "Avete questa camicia?" },
+{ pt: "Que tamanho você usa?", it: "Che taglia porta?" },
+{ pt: "Eu gostaria de experimentar.", it: "Vorrei provarlo." },
+{ pt: "Gosto desta cor.", it: "Mi piace questo colore." },
+{ pt: "Quanto custam os sapatos?", it: "Quanto costano le scarpe?" }
 ],
 grammar: "Pronomes como 'lo' e 'la' podem substituir objetos: 'Vorrei provarlo' significa 'gostaria de experimentá-lo'.",
 practice: "Escreva uma conversa em uma loja pedindo tamanho, cor e preço. Inclua uma peça que você quer experimentar."
@@ -565,11 +565,11 @@ vocab: [
 { pt: "ajuda", it: "aiuto", ipa: "a-IÚ-to" }
 ],
 phrases: [
-"Ho mal di testa.",
-"Ho mal di stomaco.",
-"Ha qualcosa per la febbre?",
-"Devo vedere un medico?",
-"Mi serve aiuto."
+{ pt: "Estou com dor de cabeça.", it: "Ho mal di testa." },
+{ pt: "Estou com dor de estômago.", it: "Ho mal di stomaco." },
+{ pt: "Você tem algo para a febre?", it: "Ha qualcosa per la febbre?" },
+{ pt: "Preciso ir ao médico?", it: "Devo vedere un medico?" },
+{ pt: "Preciso de ajuda.", it: "Mi serve aiuto." }
 ],
 grammar: "Para dores, use 'ho mal di...' seguido da parte do corpo: 'ho mal di testa'. Para necessidade, 'mi serve' significa 'eu preciso de'.",
 practice: "Escreva quatro sintomas simples e uma pergunta para o farmacêutico. Pratique dizer 'ho mal di...' em voz alta."
@@ -590,11 +590,11 @@ vocab: [
 { pt: "agora", it: "adesso", ipa: "a-DÉS-so" }
 ],
 phrases: [
-"Aiuto!",
-"È un'emergenza.",
-"Chiamate la polizia.",
-"Ho perso il passaporto.",
-"Mi hanno rubato il telefono."
+{ pt: "Socorro!", it: "Aiuto!" },
+{ pt: "É uma emergência.", it: "È un'emergenza." },
+{ pt: "Chamem a polícia.", it: "Chiamate la polizia." },
+{ pt: "Perdi meu passaporte.", it: "Ho perso il passaporto." },
+{ pt: "Roubaram meu telefone.", it: "Mi hanno rubato il telefono." }
 ],
 grammar: "Em emergências, frases curtas e claras são melhores. 'Ho perso...' significa 'perdi'. 'Mi hanno rubato...' significa 'roubaram de mim'.",
 practice: "Memorize cinco frases de emergência. Escreva um cenário curto em que você perde o passaporte e pede ajuda."
@@ -615,11 +615,11 @@ vocab: [
 { pt: "mais tarde", it: "più tardi", ipa: "piú TÁR-di" }
 ],
 phrases: [
-"Posso chiamarti più tardi?",
-"Lasci un messaggio, per favore.",
-"Qual è il tuo numero?",
-"Sono occupato adesso.",
-"Ci sentiamo domani."
+{ pt: "Posso ligar para você mais tarde?", it: "Posso chiamarti più tardi?" },
+{ pt: "Deixe uma mensagem, por favor.", it: "Lasci un messaggio, per favore." },
+{ pt: "Qual é o seu número?", it: "Qual è il tuo numero?" },
+{ pt: "Estou ocupado agora.", it: "Sono occupato adesso." },
+{ pt: "A gente se fala amanhã.", it: "Ci sentiamo domani." }
 ],
 grammar: "'Ci sentiamo' é uma expressão comum para 'nos falamos'. 'Chiamarti' combina 'chiamare' com 'ti', ou seja, 'ligar para você'.",
 practice: "Escreva uma mensagem curta combinando um encontro. Depois crie um telefonema de cinco falas."
@@ -640,11 +640,11 @@ vocab: [
 { pt: "não concordo", it: "non sono d'accordo", ipa: "non SÔ-no dac-CÓR-do" }
 ],
 phrases: [
-"Penso che sia interessante.",
-"Sono felice oggi.",
-"Sono un po' preoccupato.",
-"Non sono d'accordo.",
-"Secondo me, è una buona idea."
+{ pt: "Acho interessante.", it: "Penso che sia interessante." },
+{ pt: "Hoje estou feliz.", it: "Sono felice oggi." },
+{ pt: "Estou um pouco preocupado.", it: "Sono un po' preoccupato." },
+{ pt: "Não concordo.", it: "Non sono d'accordo." },
+{ pt: "Na minha opinião, é uma boa ideia.", it: "Secondo me, è una buona idea." }
 ],
 grammar: "'Secondo me' é uma forma simples de dizer 'na minha opinião'. Depois de 'penso che', você pode encontrar o subjuntivo em italiano, mas para iniciantes basta reconhecer a estrutura.",
 practice: "Escreva cinco opiniões sobre comida, viagem ou estudo. Inclua concordância e discordância."
@@ -665,11 +665,11 @@ vocab: [
 { pt: "cheguei", it: "sono arrivato", ipa: "SÔ-no ar-ri-VÁ-to" }
 ],
 phrases: [
-"Ieri ho mangiato una pizza.",
-"Sono andato al mercato.",
-"Ho visto un film.",
-"Ho comprato un biglietto.",
-"Sono arrivato tardi."
+{ pt: "Ontem comi uma pizza.", it: "Ieri ho mangiato una pizza." },
+{ pt: "Fui ao mercado.", it: "Sono andato al mercato." },
+{ pt: "Vi um filme.", it: "Ho visto un film." },
+{ pt: "Comprei uma passagem.", it: "Ho comprato un biglietto." },
+{ pt: "Cheguei tarde.", it: "Sono arrivato tardi." }
 ],
 grammar: "O 'passato prossimo' usa 'avere' ou 'essere' mais particípio. Muitos verbos usam 'ho'; verbos de movimento frequentemente usam 'sono'.",
 practice: "Escreva seis frases sobre ontem usando 'ho' e 'sono'. Inclua comida, transporte e uma compra."
@@ -690,11 +690,11 @@ vocab: [
 { pt: "voltarei", it: "tornerò", ipa: "tor-ne-RÓ" }
 ],
 phrases: [
-"Domani vado a Roma.",
-"Farò una prenotazione.",
-"Visiterò il museo.",
-"Partirò la mattina.",
-"Tornerò presto."
+{ pt: "Amanhã vou a Roma.", it: "Domani vado a Roma." },
+{ pt: "Vou fazer uma reserva.", it: "Farò una prenotazione." },
+{ pt: "Vou visitar o museu.", it: "Visiterò il museo." },
+{ pt: "Vou partir de manhã.", it: "Partirò la mattina." },
+{ pt: "Volto em breve.", it: "Tornerò presto." }
 ],
 grammar: "O presente é muito usado para futuro próximo: 'domani vado'. O futuro simples aparece em formas como 'farò', 'partirò', 'tornerò'.",
 practice: "Planeje um dia em italiano com manhã, tarde e noite. Use pelo menos três verbos no futuro."
@@ -715,11 +715,11 @@ vocab: [
 { pt: "não entendo", it: "non capisco", ipa: "non ca-PÍS-co" }
 ],
 phrases: [
-"Allora, che facciamo?",
-"Anche io parlo portoghese.",
-"Non capisco bene.",
-"Può ripetere, per favore?",
-"Forse domani."
+{ pt: "Então, o que vamos fazer?", it: "Allora, che facciamo?" },
+{ pt: "Eu também falo português.", it: "Anche io parlo portoghese." },
+{ pt: "Não entendo bem.", it: "Non capisco bene." },
+{ pt: "Pode repetir, por favor?", it: "Può ripetere, per favore?" },
+{ pt: "Talvez amanhã.", it: "Forse domani." }
 ],
 grammar: "Conectores como 'ma', 'perché', 'anche' e 'allora' tornam a fala mais natural. Use 'non capisco' sem medo para pedir ajuda.",
 practice: "Crie uma conversa de dez falas incluindo pelo menos quatro conectores e uma frase pedindo repetição."
@@ -740,11 +740,11 @@ vocab: [
 { pt: "continuação", it: "continuazione", ipa: "con-ti-nua-TSIÔ-ne" }
 ],
 phrases: [
-"Posso parlare in italiano.",
-"Capisco un po'.",
-"Vorrei praticare di più.",
-"Il mio obiettivo è comunicare.",
-"Grazie per la conversazione."
+{ pt: "Posso falar em italiano.", it: "Posso parlare in italiano." },
+{ pt: "Entendo um pouco.", it: "Capisco un po'." },
+{ pt: "Eu gostaria de praticar mais.", it: "Vorrei praticare di più." },
+{ pt: "Meu objetivo é me comunicar.", it: "Il mio obiettivo è comunicare." },
+{ pt: "Obrigado pela conversa.", it: "Grazie per la conversazione." }
 ],
 grammar: "No nível inicial, o objetivo é comunicar com frases claras. Combine estruturas já estudadas: 'vorrei', 'posso', 'ho', 'sono', 'mi piace', 'dov'è' e 'quanto costa'.",
 practice: "Faça uma apresentação de um minuto em italiano. Inclua quem você é, o que gosta, onde quer viajar e uma frase sobre seus planos."
