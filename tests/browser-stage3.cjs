@@ -1,7 +1,8 @@
+// Requires puppeteer-core 24 and Chrome.
 // Stage 3 browser check: muted headless Chrome, 390px, local server on 8773.
 // Serve: a dir with `cunninglinguist` -> repo symlink, `python3 -m http.server 8773 --bind 127.0.0.1`.
-// Run: node tests/browser-stage3.cjs (puppeteer-core from Archived Projects/SmallHours). Screenshots go to $SHOTS or the temp dir.
-const puppeteer = require('/Users/cccmacmini/Desktop/Projects/Archived Projects/SmallHours/node_modules/puppeteer-core');
+// Run: node tests/browser-stage3.cjs. Screenshots go to $SHOTS or the temp dir.
+const puppeteer = require('puppeteer-core');
 const BASE = 'http://127.0.0.1:8773/cunninglinguist/learn.html';
 const SHOTS = process.env.SHOTS || require('os').tmpdir();
 const results = [];

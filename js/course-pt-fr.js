@@ -15,13 +15,13 @@ vocab: [
 { pt: "desculpe", fr: "pardon", ipa: "par-DON" }
 ],
 phrases: [
-"Bonjour !",
-"Bonsoir, monsieur.",
-"Merci beaucoup.",
-"S'il vous plaît.",
-"Au revoir !"
+{ pt: "Olá!", fr: "Bonjour !" },
+{ pt: "Boa noite, senhor.", fr: "Bonsoir, monsieur." },
+{ pt: "Muito obrigado.", fr: "Merci beaucoup." },
+{ pt: "Por favor.", fr: "S'il vous plaît." },
+{ pt: "Até logo!", fr: "Au revoir !" }
 ],
-grammar: "Em francês, muitas palavras finais não são pronunciadas. Em bonjour, o r final é suave; em vous, o s geralmente não aparece. Use bonjour durante o dia e bonsoir à noite.",
+grammar: "Em francês, muitas consoantes finais são mudas. O r de bonjour é pronunciado. O s de vous costuma ser mudo, mas soa como z em vous avez. Use bonjour durante o dia e bonsoir à noite.",
 practice: "Pratique dizendo três cumprimentos em voz alta. Depois escreva uma mini conversa com bonjour, merci e au revoir."
 },
 {
@@ -40,11 +40,11 @@ vocab: [
 { pt: "também", fr: "aussi", ipa: "ô-SI" }
 ],
 phrases: [
-"Je m'appelle Ana.",
-"Comment vous appelez-vous ?",
-"Enchanté.",
-"Enchantée.",
-"Moi aussi."
+{ pt: "Meu nome é Ana.", fr: "Je m'appelle Ana." },
+{ pt: "Como você se chama?", fr: "Comment vous appelez-vous ?" },
+{ pt: "Muito prazer. (dito por um homem)", fr: "Enchanté." },
+{ pt: "Muito prazer. (dito por uma mulher)", fr: "Enchantée." },
+{ pt: "Eu também.", fr: "Moi aussi." }
 ],
 grammar: "Je significa eu. Para dizer seu nome, use je m'appelle + nome. Enchanté é usado por homens; enchantée é usado por mulheres, embora a pronúncia seja praticamente igual.",
 practice: "Escreva cinco frases se apresentando. Depois pratique perguntando o nome de alguém de forma formal."
@@ -65,11 +65,11 @@ vocab: [
 { pt: "e você?", fr: "et vous ?", ipa: "ê VU" }
 ],
 phrases: [
-"Comment ça va ?",
-"Ça va bien.",
-"Très bien, merci.",
-"Comme ci, comme ça.",
-"Et vous ?"
+{ pt: "Como vai?", fr: "Comment ça va ?" },
+{ pt: "Estou bem.", fr: "Ça va bien." },
+{ pt: "Muito bem, obrigado.", fr: "Très bien, merci." },
+{ pt: "Mais ou menos.", fr: "Comme ci, comme ça." },
+{ pt: "E você?", fr: "Et vous ?" }
 ],
 grammar: "Ça va pode ser pergunta ou resposta. A entonação transforma a frase em pergunta: Ça va ? Para responder, diga Ça va ou Ça va bien.",
 practice: "Monte três respostas para Comment ça va ?. Grave-se dizendo cada uma com entonação diferente."
@@ -90,11 +90,11 @@ vocab: [
 { pt: "cidade", fr: "ville", ipa: "vil" }
 ],
 phrases: [
-"Je suis brésilien.",
-"Je suis brésilienne.",
-"Je viens du Brésil.",
-"Vous venez d'où ?",
-"J'habite à Paris."
+{ pt: "Sou brasileiro.", fr: "Je suis brésilien." },
+{ pt: "Sou brasileira.", fr: "Je suis brésilienne." },
+{ pt: "Venho do Brasil.", fr: "Je viens du Brésil." },
+{ pt: "De onde você vem?", fr: "Vous venez d'où ?" },
+{ pt: "Moro em Paris.", fr: "J'habite à Paris." }
 ],
 grammar: "Je suis significa eu sou/estou. Para origem, use je viens de + lugar. Com países masculinos como le Brésil, aparece du: je viens du Brésil.",
 practice: "Escreva frases dizendo sua nacionalidade, sua cidade e de onde você vem."
@@ -115,11 +115,11 @@ vocab: [
 { pt: "vinte", fr: "vingt", ipa: "van" }
 ],
 phrases: [
-"J'ai deux cafés.",
-"C'est cinq euros.",
-"Mon numéro est le dix.",
-"Un, deux, trois.",
-"Ça coûte vingt euros."
+{ pt: "Tenho dois cafés.", fr: "J'ai deux cafés." },
+{ pt: "São cinco euros.", fr: "C'est cinq euros." },
+{ pt: "Meu número é o dez.", fr: "Mon numéro est le dix." },
+{ pt: "Um, dois, três.", fr: "Un, deux, trois." },
+{ pt: "Custa vinte euros.", fr: "Ça coûte vingt euros." }
 ],
 grammar: "Os números franceses têm sons nasais importantes, como un e vingt. O t final de vingt geralmente não é pronunciado quando a palavra está sozinha.",
 practice: "Conte de 0 a 20 em francês. Depois invente três preços simples usando euros."
@@ -140,11 +140,11 @@ vocab: [
 { pt: "hoje", fr: "aujourd'hui", ipa: "ô-jur-DUÍ" }
 ],
 phrases: [
-"Aujourd'hui, c'est lundi.",
-"Demain, c'est mardi.",
-"À quelle heure ?",
-"À neuf heures.",
-"Le restaurant ouvre samedi."
+{ pt: "Hoje é segunda-feira.", fr: "Aujourd'hui, c'est lundi." },
+{ pt: "Amanhã é terça-feira.", fr: "Demain, c'est mardi." },
+{ pt: "A que horas?", fr: "À quelle heure ?" },
+{ pt: "Às nove horas.", fr: "À neuf heures." },
+{ pt: "O restaurante abre no sábado.", fr: "Le restaurant ouvre samedi." }
 ],
 grammar: "Os dias da semana em francês normalmente não usam letra maiúscula. Para dizer às nove horas, use à neuf heures.",
 practice: "Diga que dia é hoje, que dia é amanhã e escreva dois horários de compromisso."
@@ -165,11 +165,11 @@ vocab: [
 { pt: "agora", fr: "maintenant", ipa: "man-tê-NON" }
 ],
 phrases: [
-"Je ne comprends pas.",
-"Vous pouvez répéter ?",
-"Parlez lentement, s'il vous plaît.",
-"Je parle un peu français.",
-"J'apprends le français."
+{ pt: "Não entendo.", fr: "Je ne comprends pas." },
+{ pt: "Pode repetir?", fr: "Vous pouvez répéter ?" },
+{ pt: "Fale devagar, por favor.", fr: "Parlez lentement, s'il vous plaît." },
+{ pt: "Falo um pouco de francês.", fr: "Je parle un peu français." },
+{ pt: "Estou aprendendo francês.", fr: "J'apprends le français." }
 ],
 grammar: "Para negar em francês padrão, use ne + verbo + pas: Je ne comprends pas. Na fala rápida, o ne muitas vezes desaparece, mas para aprender use a forma completa.",
 practice: "Crie uma conversa de oito linhas usando apresentação, uma pergunta, um número e uma frase de ajuda."
@@ -190,11 +190,11 @@ vocab: [
 { pt: "sobremesa", fr: "dessert", ipa: "dê-SÉR" }
 ],
 phrases: [
-"Je voudrais un café.",
-"Une eau, s'il vous plaît.",
-"Vous avez du pain ?",
-"Je prends le poulet.",
-"C'est délicieux."
+{ pt: "Eu gostaria de um café.", fr: "Je voudrais un café." },
+{ pt: "Uma água, por favor.", fr: "Une eau, s'il vous plaît." },
+{ pt: "Vocês têm pão?", fr: "Vous avez du pain ?" },
+{ pt: "Vou querer o frango.", fr: "Je prends le poulet." },
+{ pt: "Está uma delícia.", fr: "C'est délicieux." }
 ],
 grammar: "Je voudrais é uma forma educada de pedir: eu gostaria. Use un para masculino e une para feminino: un café, une eau.",
 practice: "Escreva um pedido de café da manhã em francês com três itens e uma frase educada."
@@ -215,11 +215,11 @@ vocab: [
 { pt: "sem", fr: "sans", ipa: "son" }
 ],
 phrases: [
-"Une table pour deux.",
-"Le menu, s'il vous plaît.",
-"Sans sucre, merci.",
-"L'addition, s'il vous plaît.",
-"Je paie par carte."
+{ pt: "Uma mesa para dois.", fr: "Une table pour deux." },
+{ pt: "O cardápio, por favor.", fr: "Le menu, s'il vous plaît." },
+{ pt: "Sem açúcar, obrigado.", fr: "Sans sucre, merci." },
+{ pt: "A conta, por favor.", fr: "L'addition, s'il vous plaît." },
+{ pt: "Vou pagar com cartão.", fr: "Je paie par carte." }
 ],
 grammar: "Para dizer sem alguma coisa, use sans: sans sucre, sans lait. Para pagar com cartão, diga par carte.",
 practice: "Simule um pedido no café: peça mesa, bebida, algo sem açúcar e a conta."
@@ -240,11 +240,11 @@ vocab: [
 { pt: "bom", fr: "bon", ipa: "bon" }
 ],
 phrases: [
-"J'aime la musique.",
-"Je n'aime pas le poisson.",
-"J'adore ce café.",
-"Je préfère le thé.",
-"C'est très bon."
+{ pt: "Gosto de música.", fr: "J'aime la musique." },
+{ pt: "Não gosto de peixe.", fr: "Je n'aime pas le poisson." },
+{ pt: "Adoro este café.", fr: "J'adore ce café." },
+{ pt: "Prefiro chá.", fr: "Je préfère le thé." },
+{ pt: "Está muito bom.", fr: "C'est très bon." }
 ],
 grammar: "J'aime significa eu gosto. Para negar, use je n'aime pas. Antes de vogal, je vira j': j'aime.",
 practice: "Escreva cinco frases: duas coisas que você gosta, duas que não gosta e uma que prefere."
@@ -265,11 +265,11 @@ vocab: [
 { pt: "criança", fr: "enfant", ipa: "an-FON" }
 ],
 phrases: [
-"C'est ma mère.",
-"Voici mon frère.",
-"J'ai une sœur.",
-"Mon ami habite ici.",
-"Ma famille est au Brésil."
+{ pt: "Esta é minha mãe.", fr: "C'est ma mère." },
+{ pt: "Este é meu irmão.", fr: "Voici mon frère." },
+{ pt: "Tenho uma irmã.", fr: "J'ai une sœur." },
+{ pt: "Meu amigo mora aqui.", fr: "Mon ami habite ici." },
+{ pt: "Minha família está no Brasil.", fr: "Ma famille est au Brésil." }
 ],
 grammar: "Mon e ma significam meu/minha. Use mon antes de palavras masculinas e ma antes de femininas: mon père, ma mère.",
 practice: "Apresente três pessoas da sua família ou invente uma família fictícia em francês."
@@ -290,11 +290,11 @@ vocab: [
 { pt: "cansado", fr: "fatigué", ipa: "fa-ti-GÊ" }
 ],
 phrases: [
-"Il est grand.",
-"Elle est petite.",
-"Il est très sympa.",
-"Elle est fatiguée.",
-"Ils sont heureux."
+{ pt: "Ele é alto.", fr: "Il est grand." },
+{ pt: "Ela é baixa.", fr: "Elle est petite." },
+{ pt: "Ele é muito simpático.", fr: "Il est très sympa." },
+{ pt: "Ela está cansada.", fr: "Elle est fatiguée." },
+{ pt: "Eles estão felizes.", fr: "Ils sont heureux." }
 ],
 grammar: "Adjetivos franceses concordam com gênero e número. Petit vira petite no feminino; fatigué vira fatiguée. Muitas vezes a pronúncia muda quando o feminino adiciona consoante audível.",
 practice: "Descreva duas pessoas usando pelo menos três adjetivos para cada uma."
@@ -315,11 +315,11 @@ vocab: [
 { pt: "cadeira", fr: "chaise", ipa: "shéz" }
 ],
 phrases: [
-"La cuisine est ici.",
-"La chambre est à gauche.",
-"La salle de bain est là.",
-"C'est ma maison.",
-"La table est près de la fenêtre."
+{ pt: "A cozinha fica aqui.", fr: "La cuisine est ici." },
+{ pt: "O quarto fica à esquerda.", fr: "La chambre est à gauche." },
+{ pt: "O banheiro fica ali.", fr: "La salle de bain est là." },
+{ pt: "Esta é minha casa.", fr: "C'est ma maison." },
+{ pt: "A mesa fica perto da janela.", fr: "La table est près de la fenêtre." }
 ],
 grammar: "La e le significam a/o. Maison, chambre e table são femininas; banheiro em francês é uma expressão: la salle de bain.",
 practice: "Descreva um cômodo da sua casa usando cinco palavras do vocabulário."
@@ -340,11 +340,11 @@ vocab: [
 { pt: "um pouco", fr: "un peu", ipa: "an PÊ" }
 ],
 phrases: [
-"Je voudrais un café avec du lait.",
-"Ma famille est ici.",
-"La chambre est très grande.",
-"C'est un peu loin.",
-"Je préfère manger ici."
+{ pt: "Eu gostaria de um café com leite.", fr: "Je voudrais un café avec du lait." },
+{ pt: "Minha família está aqui.", fr: "Ma famille est ici." },
+{ pt: "O quarto é muito grande.", fr: "La chambre est très grande." },
+{ pt: "É um pouco longe.", fr: "C'est un peu loin." },
+{ pt: "Prefiro comer aqui.", fr: "Je préfère manger ici." }
 ],
 grammar: "Très intensifica adjetivos: très bon, très grande. Un peu suaviza: un peu loin, un peu fatigué.",
 practice: "Escreva uma cena em francês: você está em uma casa com um amigo e pede algo para beber."
@@ -365,11 +365,11 @@ vocab: [
 { pt: "linha", fr: "ligne", ipa: "linh" }
 ],
 phrases: [
-"Où est le métro ?",
-"Je prends le bus.",
-"Un ticket, s'il vous plaît.",
-"La gare est loin ?",
-"Quelle ligne ?"
+{ pt: "Onde fica o metrô?", fr: "Où est le métro ?" },
+{ pt: "Vou de ônibus.", fr: "Je prends le bus." },
+{ pt: "Um bilhete, por favor.", fr: "Un ticket, s'il vous plaît." },
+{ pt: "A estação de trem fica longe?", fr: "La gare est loin ?" },
+{ pt: "Qual linha?", fr: "Quelle ligne ?" }
 ],
 grammar: "Où significa onde. Para perguntar onde fica algo, use Où est...? Exemplo: Où est le métro ?",
 practice: "Crie quatro perguntas sobre transporte usando métro, bus, gare e ticket."
@@ -390,11 +390,11 @@ vocab: [
 { pt: "perto de", fr: "près de", ipa: "pré dê" }
 ],
 phrases: [
-"Tournez à gauche.",
-"Allez tout droit.",
-"C'est à droite.",
-"La rue est près de la place.",
-"Je cherche l'hôtel."
+{ pt: "Vire à esquerda.", fr: "Tournez à gauche." },
+{ pt: "Siga em frente.", fr: "Allez tout droit." },
+{ pt: "Fica à direita.", fr: "C'est à droite." },
+{ pt: "A rua fica perto da praça.", fr: "La rue est près de la place." },
+{ pt: "Estou procurando o hotel.", fr: "Je cherche l'hôtel." }
 ],
 grammar: "Para dar instruções, use formas como allez e tournez. À gauche significa à esquerda; à droite significa à direita.",
 practice: "Escreva instruções para chegar de uma estação a um hotel imaginário."
@@ -415,11 +415,11 @@ vocab: [
 { pt: "elevador", fr: "ascenseur", ipa: "a-san-SÊR" }
 ],
 phrases: [
-"J'ai une réservation.",
-"Voici mon passeport.",
-"La chambre est prête ?",
-"Où est l'ascenseur ?",
-"Le petit déjeuner est inclus ?"
+{ pt: "Tenho uma reserva.", fr: "J'ai une réservation." },
+{ pt: "Aqui está meu passaporte.", fr: "Voici mon passeport." },
+{ pt: "O quarto está pronto?", fr: "La chambre est prête ?" },
+{ pt: "Onde fica o elevador?", fr: "Où est l'ascenseur ?" },
+{ pt: "O café da manhã está incluído?", fr: "Le petit déjeuner est inclus ?" }
 ],
 grammar: "J'ai significa eu tenho. Use j'ai une réservation para dizer que você tem uma reserva.",
 practice: "Monte um diálogo de check-in com cinco falas em francês."
@@ -440,11 +440,11 @@ vocab: [
 { pt: "comprar", fr: "acheter", ipa: "a-shê-TÊ" }
 ],
 phrases: [
-"Combien ça coûte ?",
-"C'est trop cher.",
-"Vous avez cette taille ?",
-"Je voudrais acheter ceci.",
-"Je regarde seulement."
+{ pt: "Quanto custa?", fr: "Combien ça coûte ?" },
+{ pt: "É caro demais.", fr: "C'est trop cher." },
+{ pt: "Vocês têm este tamanho?", fr: "Vous avez cette taille ?" },
+{ pt: "Eu gostaria de comprar isto.", fr: "Je voudrais acheter ceci." },
+{ pt: "Só estou olhando.", fr: "Je regarde seulement." }
 ],
 grammar: "Combien significa quanto. Combien ça coûte ? é uma pergunta essencial para compras.",
 practice: "Escreva uma conversa curta em uma loja perguntando preço e tamanho."
@@ -465,11 +465,11 @@ vocab: [
 { pt: "total", fr: "total", ipa: "to-TAL" }
 ],
 phrases: [
-"Je paie en espèces.",
-"Je paie par carte.",
-"Vous acceptez la carte ?",
-"Je voudrais un reçu.",
-"C'est le total ?"
+{ pt: "Vou pagar em dinheiro.", fr: "Je paie en espèces." },
+{ pt: "Vou pagar com cartão.", fr: "Je paie par carte." },
+{ pt: "Vocês aceitam cartão?", fr: "Vous acceptez la carte ?" },
+{ pt: "Eu gostaria de um recibo.", fr: "Je voudrais un reçu." },
+{ pt: "Esse é o total?", fr: "C'est le total ?" }
 ],
 grammar: "En espèces significa em dinheiro. Par carte significa com cartão. O francês usa formas fixas diferentes para cada modo de pagamento.",
 practice: "Pratique três formas de pagar e peça um recibo em francês."
@@ -490,11 +490,11 @@ vocab: [
 { pt: "doente", fr: "malade", ipa: "ma-LAD" }
 ],
 phrases: [
-"J'ai besoin d'aide.",
-"C'est une urgence.",
-"Appelez la police.",
-"Je suis perdu.",
-"Je suis malade."
+{ pt: "Preciso de ajuda.", fr: "J'ai besoin d'aide." },
+{ pt: "É uma emergência.", fr: "C'est une urgence." },
+{ pt: "Chame a polícia.", fr: "Appelez la police." },
+{ pt: "Estou perdido.", fr: "Je suis perdu." },
+{ pt: "Estou doente.", fr: "Je suis malade." }
 ],
 grammar: "J'ai besoin de significa eu preciso de. Antes de vogal, de vira d': j'ai besoin d'aide.",
 practice: "Escreva quatro frases de emergência que você gostaria de memorizar antes de viajar."
@@ -515,11 +515,11 @@ vocab: [
 { pt: "passagem", fr: "billet", ipa: "bi-IÊ" }
 ],
 phrases: [
-"Mon vol est en retard.",
-"Où est la porte ?",
-"J'ai une valise.",
-"Je cherche les départs.",
-"Voici mon billet."
+{ pt: "Meu voo está atrasado.", fr: "Mon vol est en retard." },
+{ pt: "Onde fica o portão de embarque?", fr: "Où est la porte ?" },
+{ pt: "Tenho uma mala.", fr: "J'ai une valise." },
+{ pt: "Estou procurando a área de embarque.", fr: "Je cherche les départs." },
+{ pt: "Aqui está minha passagem.", fr: "Voici mon billet." }
 ],
 grammar: "Mon significa meu para palavras masculinas. Vol é masculino: mon vol. Porte é feminina quando significa porta ou portão de embarque: la porte.",
 practice: "Crie uma cena no aeroporto usando cinco palavras do vocabulário."
@@ -540,11 +540,11 @@ vocab: [
 { pt: "eu quero", fr: "je veux", ipa: "jê vê" }
 ],
 phrases: [
-"Je suis à Paris.",
-"J'ai un ticket.",
-"Je vais à l'hôtel.",
-"Je veux un café.",
-"Vous voulez quoi ?"
+{ pt: "Estou em Paris.", fr: "Je suis à Paris." },
+{ pt: "Tenho um bilhete.", fr: "J'ai un ticket." },
+{ pt: "Vou para o hotel.", fr: "Je vais à l'hôtel." },
+{ pt: "Quero um café.", fr: "Je veux un café." },
+{ pt: "O que você quer?", fr: "Que voulez-vous ?" }
 ],
 grammar: "Os verbos être, avoir, aller e vouloir são irregulares e muito frequentes. Memorize je suis, j'ai, je vais e je veux como blocos prontos.",
 practice: "Escreva oito frases, duas com cada verbo essencial."
@@ -565,11 +565,11 @@ vocab: [
 { pt: "como", fr: "comment", ipa: "co-MON" }
 ],
 phrases: [
-"Où est la gare ?",
-"Quand partez-vous ?",
-"Combien ça coûte ?",
-"Qui est-ce ?",
-"Pourquoi pas ?"
+{ pt: "Onde fica a estação de trem?", fr: "Où est la gare ?" },
+{ pt: "Quando você vai embora?", fr: "Quand partez-vous ?" },
+{ pt: "Quanto custa?", fr: "Combien ça coûte ?" },
+{ pt: "Quem é?", fr: "Qui est-ce ?" },
+{ pt: "Por que não?", fr: "Pourquoi pas ?" }
 ],
 grammar: "Perguntas podem ser feitas com entonação, com est-ce que ou com inversão formal. Para uso prático, memorize frases prontas como Où est...? e Combien ça coûte ?",
 practice: "Crie dez perguntas curtas usando as palavras interrogativas do vocabulário."
@@ -590,11 +590,11 @@ vocab: [
 { pt: "graus", fr: "degrés", ipa: "dê-GRÊ" }
 ],
 phrases: [
-"Il fait chaud.",
-"Il fait froid.",
-"Il pleut.",
-"Il y a du soleil.",
-"Il fait vingt degrés."
+{ pt: "Está calor.", fr: "Il fait chaud." },
+{ pt: "Está frio.", fr: "Il fait froid." },
+{ pt: "Está chovendo.", fr: "Il pleut." },
+{ pt: "Está fazendo sol.", fr: "Il y a du soleil." },
+{ pt: "Está fazendo vinte graus.", fr: "Il fait vingt degrés." }
 ],
 grammar: "Para clima, o francês usa expressões impessoais com il: il fait chaud, il pleut, il y a du soleil.",
 practice: "Descreva o clima de hoje e de amanhã em francês, mesmo que seja uma previsão inventada."
@@ -615,11 +615,11 @@ vocab: [
 { pt: "comprar", fr: "acheter", ipa: "a-shê-TÊ" }
 ],
 phrases: [
-"Je vais visiter le musée.",
-"Nous allons manger ici.",
-"Je vais sortir ce soir.",
-"Demain, je vais acheter un billet.",
-"Vous allez boire un café ?"
+{ pt: "Vou visitar o museu.", fr: "Je vais visiter le musée." },
+{ pt: "Vamos comer aqui.", fr: "Nous allons manger ici." },
+{ pt: "Vou sair hoje à noite.", fr: "Je vais sortir ce soir." },
+{ pt: "Amanhã vou comprar uma passagem.", fr: "Demain, je vais acheter un billet." },
+{ pt: "Você vai tomar um café?", fr: "Vous allez boire un café ?" }
 ],
 grammar: "O futuro próximo é formado por aller no presente + infinitivo: je vais manger, nous allons visiter. É parecido com vou comer em português.",
 practice: "Escreva cinco planos para amanhã usando je vais + verbo."
@@ -640,11 +640,11 @@ vocab: [
 { pt: "apimentado", fr: "épicé", ipa: "ê-pi-SÊ" }
 ],
 phrases: [
-"J'ai réservé une table.",
-"Je prends l'entrée.",
-"Le plat principal est excellent.",
-"C'est végétarien ?",
-"L'addition, s'il vous plaît."
+{ pt: "Reservei uma mesa.", fr: "J'ai réservé une table." },
+{ pt: "Vou querer a entrada.", fr: "Je prends l'entrée." },
+{ pt: "O prato principal está excelente.", fr: "Le plat principal est excellent." },
+{ pt: "É vegetariano?", fr: "C'est végétarien ?" },
+{ pt: "A conta, por favor.", fr: "L'addition, s'il vous plaît." }
 ],
 grammar: "Je prends significa eu vou querer/eu pego. Em restaurante, é uma forma natural de pedir: je prends le plat principal.",
 practice: "Crie um pedido completo com entrada, prato principal, bebida e sobremesa."
@@ -665,11 +665,11 @@ vocab: [
 { pt: "receita", fr: "ordonnance", ipa: "or-do-NONS" }
 ],
 phrases: [
-"J'ai mal à la tête.",
-"J'ai mal au ventre.",
-"J'ai de la fièvre.",
-"Je suis allergique.",
-"Vous avez un médicament ?"
+{ pt: "Estou com dor de cabeça.", fr: "J'ai mal à la tête." },
+{ pt: "Estou com dor de barriga.", fr: "J'ai mal au ventre." },
+{ pt: "Estou com febre.", fr: "J'ai de la fièvre." },
+{ pt: "Sou alérgico.", fr: "Je suis allergique." },
+{ pt: "Vocês têm algum remédio?", fr: "Vous avez un médicament ?" }
 ],
 grammar: "Para dores, use j'ai mal à + parte do corpo. À la para feminino: à la tête. Au para masculino: au ventre.",
 practice: "Escreva três sintomas e uma pergunta para o farmacêutico."
@@ -690,11 +690,11 @@ vocab: [
 { pt: "tempo livre", fr: "temps libre", ipa: "ton LIBR" }
 ],
 phrases: [
-"Vous travaillez où ?",
-"J'habite à Lisbonne.",
-"J'aime voyager.",
-"Je cuisine souvent.",
-"Qu'est-ce que vous faites ?"
+{ pt: "Onde você trabalha?", fr: "Vous travaillez où ?" },
+{ pt: "Moro em Lisboa.", fr: "J'habite à Lisbonne." },
+{ pt: "Gosto de viajar.", fr: "J'aime voyager." },
+{ pt: "Cozinho com frequência.", fr: "Je cuisine souvent." },
+{ pt: "O que você faz?", fr: "Qu'est-ce que vous faites ?" }
 ],
 grammar: "Qu'est-ce que vous faites ? significa O que você faz? Pode se referir a trabalho ou atividade atual dependendo do contexto.",
 practice: "Prepare uma apresentação social de seis frases sobre você, seu trabalho, sua cidade e seus hobbies."
@@ -715,11 +715,11 @@ vocab: [
 { pt: "claro", fr: "bien sûr", ipa: "biÃ sür" }
 ],
 phrases: [
-"Désolé, je n'ai pas compris.",
-"Vous pouvez répéter ?",
-"Plus lentement, s'il vous plaît.",
-"Qu'est-ce que ça veut dire ?",
-"Vous pouvez l'écrire ?"
+{ pt: "Desculpe, não entendi.", fr: "Désolé, je n'ai pas compris." },
+{ pt: "Pode repetir?", fr: "Vous pouvez répéter ?" },
+{ pt: "Mais devagar, por favor.", fr: "Plus lentement, s'il vous plaît." },
+{ pt: "O que isso quer dizer?", fr: "Qu'est-ce que ça veut dire ?" },
+{ pt: "Pode escrever isso?", fr: "Vous pouvez l'écrire ?" }
 ],
 grammar: "Pouvoir é usado para pedidos educados: Vous pouvez répéter ? significa Você pode repetir? É direto, mas cortês com s'il vous plaît.",
 practice: "Memorize três frases de sobrevivência para quando você não entender alguém."
@@ -740,11 +740,11 @@ vocab: [
 { pt: "continuar", fr: "continuer", ipa: "con-ti-nü-Ê" }
 ],
 phrases: [
-"Je suis débutant.",
-"Je parle un peu français.",
-"Je veux pratiquer.",
-"Je comprends mieux maintenant.",
-"Je vais continuer à apprendre."
+{ pt: "Sou iniciante.", fr: "Je suis débutant." },
+{ pt: "Falo um pouco de francês.", fr: "Je parle un peu français." },
+{ pt: "Quero praticar.", fr: "Je veux pratiquer." },
+{ pt: "Agora entendo melhor.", fr: "Je comprends mieux maintenant." },
+{ pt: "Vou continuar aprendendo.", fr: "Je vais continuer à apprendre." }
 ],
 grammar: "Para falar de progresso, use mieux para melhor: je comprends mieux. Para continuar fazendo algo, use continuer à + infinitivo.",
 practice: "Escreva uma conversa de dez linhas em francês cobrindo apresentação, pedido em café, direção e despedida."

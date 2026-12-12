@@ -13,8 +13,8 @@ const COURSE_FR = [
       {fr:"Au revoir", ipa:"oh ruh-vwahr", en:"Goodbye"},
       {fr:"Merci", ipa:"mehr-see", en:"Thank you"},
       {fr:"Merci beaucoup", ipa:"mehr-see boh-koo", en:"Thank you very much"},
-      {fr:"S'il vous plaît", ipa:"seel voo pleh", en:"Please (formal)"},
-      {fr:"De rien", ipa:"duh ree-an", en:"You're welcome"},
+      {fr:"S'il vous plaît", ipa:"seel voo pleh", en:"Please (polite or plural)"},
+      {fr:"De rien", ipa:"duh ree-an", en:"You're welcome", alt:["Je vous en prie."]},
       {fr:"Excusez-moi", ipa:"eks-koo-zay mwah", en:"Excuse me"},
       {fr:"Pardon", ipa:"par-dohn", en:"Sorry / Pardon"}
     ],
@@ -30,7 +30,7 @@ const COURSE_FR = [
     ],
     parisTitle:"Politeness that opens doors",
     paris:[
-      {fr:"Je vous en prie.", ipa:"zhuh voo zahn pree", en:"You're welcome. (polite)"},
+      {fr:"Je vous en prie.", ipa:"zhuh voo zahn pree", en:"You're welcome. (polite)", alt:["De rien"]},
       {fr:"Merci, vous aussi.", ipa:"mehr-see voo zoh-see", en:"Thanks, you too."},
       {fr:"Pardon, je descends.", ipa:"par-dohn zhuh day-sahn", en:"Excuse me, I'm getting off."},
       {fr:"Pardon, je peux passer ?", ipa:"par-dohn zhuh puh pah-say", en:"Excuse me, can I get past?"},
@@ -55,14 +55,14 @@ const COURSE_FR = [
       {fr:"Pas du tout", ipa:"pah doo too", en:"Not at all"}
     ],
     phrases:[
-      {fr:"Désolé, je ne parle pas français.", ipa:"day-zoh-lay zhuh nuh parl pah frahn-seh", en:"Sorry, I don't speak French."},
+      {fr:"Désolé, je ne parle pas français.", ipa:"day-zoh-lay zhuh nuh parl pah frahn-seh", en:"Sorry, I don't speak French.", alt:["Désolée, je ne parle pas français."]},
       {fr:"Pouvez-vous répéter ?", ipa:"poo-vay voo ray-pay-tay", en:"Can you repeat?"},
       {fr:"Parlez-vous anglais ?", ipa:"par-lay voo ahn-gleh", en:"Do you speak English?"},
       {fr:"Plus lentement, s'il vous plaît.", ipa:"ploo lahnt-mahn seel voo pleh", en:"More slowly, please."},
       {fr:"Oui, bien sûr !", ipa:"wee bee-an soor", en:"Yes, of course!"},
       {fr:"Non, merci.", ipa:"nohn mehr-see", en:"No, thank you."},
       {fr:"D'accord, pas de problème.", ipa:"dah-kor pah duh proh-blem", en:"OK, no problem."},
-      {fr:"Je ne comprends pas, désolé.", ipa:"zhuh nuh kohn-prahn pah day-zoh-lay", en:"I don't understand, sorry."}
+      {fr:"Je ne comprends pas, désolé.", ipa:"zhuh nuh kohn-prahn pah day-zoh-lay", en:"I don't understand, sorry.", alt:["Je ne comprends pas, désolée."]}
     ],
     parisTitle:"When you're stuck",
     paris:[
@@ -92,19 +92,19 @@ const COURSE_FR = [
       {fr:"de Dallas", ipa:"duh dah-lahss", en:"from Dallas"},
       {fr:"Et vous ?", ipa:"ay voo", en:"And you?"},
       {fr:"Enchanté(e)", ipa:"ahn-shahn-tay", en:"Nice to meet you"},
-      {fr:"un ami", ipa:"uhn ah-mee", en:"a friend (m)"},
-      {fr:"une amie", ipa:"oon ah-mee", en:"a friend (f)"},
+      {fr:"un ami", ipa:"uhn nah-mee", en:"a male friend"},
+      {fr:"une amie", ipa:"oon ah-mee", en:"a female friend"},
       {fr:"Comment vous appelez-vous ?", ipa:"koh-mahn voo zah-play voo", en:"What's your name?"},
       {fr:"Voici", ipa:"vwah-see", en:"This is / Here is"}
     ],
     phrases:[
       {fr:"Bonjour, je m'appelle Jimmy.", ipa:"bohn-zhoor zhuh mah-pell jimmy", en:"Hello, my name is Jimmy."},
-      {fr:"Je suis américain, de Dallas.", ipa:"zhuh swee ah-may-ree-kan duh dah-lahss", en:"I'm American, from Dallas."},
+      {fr:"Je suis américain, de Dallas.", ipa:"zhuh swee ah-may-ree-kan duh dah-lahss", en:"I'm American, from Dallas.", alt:["Je suis américaine, de Dallas."]},
       {fr:"Enchanté(e) de vous rencontrer.", ipa:"ahn-shahn-tay duh voo rahn-kohn-tray", en:"Pleased to meet you."},
       {fr:"Comment vous appelez-vous ?", ipa:"koh-mahn voo zah-play voo", en:"What is your name?"},
       {fr:"D'où venez-vous ?", ipa:"doo vuh-nay voo", en:"Where are you from?"},
       {fr:"Je suis en vacances à Paris.", ipa:"zhuh swee zahn vah-kahnss ah pah-ree", en:"I'm on holiday in Paris."},
-      {fr:"Voici mon ami(e).", ipa:"vwah-see mohn ah-mee", en:"This is my friend."},
+      {fr:"Voici mon ami(e).", ipa:"vwah-see mohn nah-mee", en:"This is my friend."},
       {fr:"Je suis ravi(e) de vous rencontrer.", ipa:"zhuh swee rah-vee duh voo rahn-kohn-tray", en:"I'm delighted to meet you."}
     ],
     parisTitle:"Café & boulangerie",
@@ -121,12 +121,12 @@ const COURSE_FR = [
       {fr:"Je voudrais deux cents grammes de comté.", ipa:"zhuh voo-dray duh sahn grahm duh kohn-tay", en:"I'd like 200 grams of Comté (cheese).", alt:["Je voudrais 200 grammes de comté.","Je voudrais 200 g de comté.","Je voudrais deux cents g de comté."]},
       {fr:"C'est combien, le kilo ?", ipa:"seh kohm-bee-an luh kee-loh", en:"How much is it per kilo?"},
       {fr:"Je peux goûter ?", ipa:"zhuh puh goo-tay", en:"Can I taste it?"},
-      {fr:"C'est pour offrir.", ipa:"seh poor oh-freer", en:"It's a gift. (they'll wrap it)"}
+      {fr:"C'est pour offrir.", ipa:"seh poor oh-freer", en:"It's a gift."}
     ],
     grammar:"Adjectives change for gender. A man says 'américain', a woman says 'américaine'. Same with 'enchanté' (m) / 'enchantée' (f) — sounds the same but spelled differently.",
     practice:["Introduce yourself out loud 5 times.","Imagine meeting someone at a hotel — practice the whole exchange."]
   },
-  { day:4, title:"Numbers 0-20", titleNative:"Les Chiffres 0–20", focus:"You'll need these for prices, addresses, and times.",
+  { day:4, title:"Numbers 0-20", titleNative:"Les nombres de 0 à 20", focus:"You'll need these for prices, addresses, and times.",
     vocab:[
       {fr:"zéro", ipa:"zay-roh", en:"0"},
       {fr:"un", ipa:"uhn", en:"1"},
@@ -151,7 +151,7 @@ const COURSE_FR = [
       {fr:"vingt", ipa:"van", en:"20"}
     ],
     phrases:[
-      {fr:"Ça fait combien ?", ipa:"sah feh kohm-bee-an", en:"How much is it?"},
+      {fr:"Ça fait combien ?", ipa:"sah feh kohm-bee-an", en:"How much is it?", alt:["c'est combien ?"]},
       {fr:"C'est dix euros.", ipa:"seh deez uh-roh", en:"It's ten euros."},
       {fr:"J'ai besoin de cinq tickets.", ipa:"zhay buh-zwan duh sank tee-keh", en:"I need five tickets."},
       {fr:"C'est au numéro sept.", ipa:"seh toh noo-may-roh set", en:"It's at number seven."},
@@ -176,7 +176,7 @@ const COURSE_FR = [
     grammar:"Important pronunciation rule: 'six' and 'dix' sound like 'seess'/'deess' alone, but the final 's' goes silent before a consonant ('six pommes' → 'see pum') and becomes a 'z' sound before a vowel ('six ans' → 'seez ahn').",
     practice:["Count 0-20 out loud three times.","Practice prices: 'cinq euros', 'douze euros', 'dix-huit euros'."]
   },
-  { day:5, title:"Numbers 20-100", titleNative:"Les Chiffres 20–100", focus:"Higher numbers — useful for prices and addresses.",
+  { day:5, title:"Numbers 20-100", titleNative:"Les nombres de 20 à 100", focus:"Higher numbers — useful for prices and addresses.",
     vocab:[
       {fr:"vingt", ipa:"van", en:"20"},
       {fr:"vingt et un", ipa:"vant-ay-uhn", en:"21"},
@@ -195,10 +195,10 @@ const COURSE_FR = [
     ],
     phrases:[
       {fr:"Trente-cinq euros, s'il vous plaît.", ipa:"trahnt-sank uh-roh seel voo pleh", en:"Thirty-five euros, please."},
-      {fr:"Ça coûte combien ?", ipa:"sah koot kohm-bee-an", en:"How much does it cost?"},
+      {fr:"Ça coûte combien ?", ipa:"sah koot kohm-bee-an", en:"How much does it cost?", alt:["Combien ça coûte ?"]},
       {fr:"C'est quatre-vingts euros.", ipa:"seh katr-van zuh-roh", en:"It's eighty euros.", alt:["C'est 80 euros."]},
       {fr:"J'ai cinquante euros.", ipa:"zhay san-kahnt uh-roh", en:"I have fifty euros."},
-      {fr:"Le prix est soixante-dix.", ipa:"luh pree eh swah-sahnt-deess", en:"The price is seventy."},
+      {fr:"Le prix est soixante-dix.", ipa:"luh pree eh swah-sahnt-deess", en:"The price is seventy.", alt:["Le prix est de soixante-dix euros.","C'est soixante-dix euros."]},
       {fr:"Vous auriez la monnaie sur cinquante euros ?", ipa:"voo zoh-ryay lah moh-neh soor san-kahnt uh-roh", en:"Do you have change for fifty euros?", alt:["Vous auriez la monnaie sur 50 euros ?","Vous avez la monnaie sur cinquante euros ?","Vous avez la monnaie sur 50 euros ?"]},
       {fr:"C'est trop cher.", ipa:"seh troh shair", en:"It's too expensive."},
       {fr:"Vous avez quelque chose à moins de cent euros ?", ipa:"voo zah-vay kel-kuh shohz ah mwan duh sahn uh-roh", en:"Do you have something under a hundred euros?"}
@@ -241,7 +241,7 @@ const COURSE_FR = [
     phrases:[
       {fr:"Quel jour sommes-nous ?", ipa:"kel zhoor sohm noo", en:"What day is it?"},
       {fr:"On est mardi.", ipa:"ohn eh mar-dee", en:"It's Tuesday."},
-      {fr:"Le musée est fermé le lundi.", ipa:"luh moo-zay eh fair-may luh luhn-dee", en:"The museum is closed on Monday."},
+      {fr:"Le musée est fermé le lundi.", ipa:"luh moo-zay eh fair-may luh luhn-dee", en:"The museum is closed on Mondays."},
       {fr:"Nous partons vendredi matin.", ipa:"noo par-tohn vahn-druh-dee mah-tan", en:"We're leaving Friday morning."},
       {fr:"La réservation est pour samedi soir.", ipa:"lah ray-zair-vah-syohn eh poor sahm-dee swahr", en:"The reservation is for Saturday evening."},
       {fr:"À quelle heure ouvre-t-il dimanche ?", ipa:"ah kel uhr oovr teel dee-mahnsh", en:"What time does it open on Sunday?"},
@@ -286,7 +286,7 @@ const COURSE_FR = [
       {fr:"Très bien, merci. Et vous ?", ipa:"treh bee-an mehr-see ay voo", en:"Very well, thanks. And you?"},
       {fr:"Bonne journée, au revoir !", ipa:"buhn zhoor-nay oh ruh-vwahr", en:"Have a good day, goodbye!"},
       {fr:"Enchanté, je m'appelle Jimmy.", ipa:"ahn-shahn-tay zhuh mah-pell jimmy", en:"Pleased to meet you, my name is Jimmy."},
-      {fr:"Je suis américain, je suis en vacances.", ipa:"zhuh swee ah-may-ree-kan zhuh swee ahn vah-kahnss", en:"I'm American, I'm on vacation."},
+      {fr:"Je suis américain, je suis en vacances.", ipa:"zhuh swee ah-may-ree-kan zhuh swee ahn vah-kahnss", en:"I'm American, I'm on vacation.", alt:["Je suis américaine, je suis en vacances."]},
       {fr:"Bonjour, c'est bien ici ?", ipa:"bohn-zhoor seh bee-an ee-see", en:"Hello, is this the right place?"},
       {fr:"À bientôt, bonne soirée !", ipa:"ah bee-an-toh buhn swah-ray", en:"See you soon, have a good evening!"},
       {fr:"Merci pour tout, monsieur.", ipa:"mehr-see poor too muh-syuh", en:"Thank you for everything, sir."}
@@ -315,7 +315,7 @@ const COURSE_FR = [
     vocab:[
       {fr:"un café", ipa:"uhn kah-fay", en:"an espresso"},
       {fr:"un café crème", ipa:"uhn kah-fay krem", en:"a coffee with milk"},
-      {fr:"un café allongé", ipa:"uhn kah-fay ah-lohn-zhay", en:"a longer/Americano-style coffee"},
+      {fr:"un café allongé", ipa:"uhn kah-fay ah-lohn-zhay", en:"a long espresso"},
       {fr:"un thé", ipa:"uhn tay", en:"a tea"},
       {fr:"un chocolat chaud", ipa:"uhn shoh-koh-lah shoh", en:"a hot chocolate"},
       {fr:"une eau", ipa:"oon oh", en:"a water"},
@@ -387,9 +387,9 @@ const COURSE_FR = [
       {fr:"L'addition, s'il vous plaît.", ipa:"lah-dee-syohn seel voo pleh", en:"The bill, please."},
       {fr:"On peut payer par carte ?", ipa:"ohn puh pay-yay par kart", en:"Can we pay by card?"},
       {fr:"Vous avez la carte, s'il vous plaît ?", ipa:"voo zah-vay lah kart seel voo pleh", en:"Could we have the menu, please?"},
-      {fr:"Je vais prendre le menu à vingt euros.", ipa:"zhuh veh prahndr luh muh-noo ah van uh-roh", en:"I'll have the twenty-euro set menu."},
+      {fr:"Je vais prendre le menu à vingt euros.", ipa:"zhuh veh prahndr luh muh-noo ah van tuh-roh", en:"I'll have the twenty-euro set menu."},
       {fr:"C'est sans gluten ?", ipa:"seh sahn gloo-ten", en:"Is it gluten-free?"},
-      {fr:"Le service est compris ?", ipa:"luh sair-veess eh kohm-pree", en:"Is service included?"},
+      {fr:"Le service est compris ?", ipa:"luh sair-veess eh kohm-pree", en:"Is service included?", alt:["Le service est inclus ?"]},
       {fr:"Nous avons une réservation au nom de Cannon.", ipa:"noo zah-vohn oon ray-zair-vah-syohn oh nohm duh kah-nohn", en:"We have a reservation under Cannon."}
     ],
     grammar:"In French restaurants, 'entrée' means appetizer (NOT main course like in America). The main is 'le plat' or 'plat principal'. The 'menu' is the fixed-price meal — 'la carte' is the actual menu list.",
@@ -432,21 +432,21 @@ const COURSE_FR = [
       {fr:"sans gluten", ipa:"sahn gloo-ten", en:"gluten-free"},
       {fr:"sans lactose", ipa:"sahn lahk-tohz", en:"lactose-free"},
       {fr:"je suis allergique à...", ipa:"zhuh swee ah-lehr-zheek ah", en:"I'm allergic to..."},
-      {fr:"les fruits à coque", ipa:"lay frwee ah kohk", en:"nuts (tree nuts)"},
+      {fr:"les fruits à coque", ipa:"lay frwee ah kohk", en:"tree nuts"},
       {fr:"les arachides", ipa:"lay zah-rah-sheed", en:"peanuts"},
-      {fr:"les fruits de mer", ipa:"lay frwee duh mair", en:"seafood/shellfish"},
+      {fr:"les fruits de mer", ipa:"lay frwee duh mair", en:"shellfish / seafood"},
       {fr:"sans viande", ipa:"sahn vee-ahnd", en:"without meat"},
       {fr:"épicé", ipa:"ay-pee-say", en:"spicy"},
-      {fr:"bleu", ipa:"bluh", en:"very rare (just seared)"},
+      {fr:"bleu", ipa:"bluh", en:"blue / very rare (steak)"},
       {fr:"saignant", ipa:"sehn-yahn", en:"rare (meat)"},
       {fr:"à point", ipa:"ah pwan", en:"medium-rare / medium"},
       {fr:"bien cuit", ipa:"bee-an kwee", en:"well-done"}
     ],
     phrases:[
-      {fr:"Je suis végétarien.", ipa:"zhuh swee vay-zhay-tah-ree-an", en:"I'm vegetarian."},
+      {fr:"Je suis végétarien.", ipa:"zhuh swee vay-zhay-tah-ree-an", en:"I'm vegetarian.", alt:["Je suis végétarienne."]},
       {fr:"Je suis allergique aux fruits à coque.", ipa:"zhuh swee ah-lehr-zheek oh frwee ah kohk", en:"I'm allergic to tree nuts."},
       {fr:"Je suis allergique aux arachides.", ipa:"zhuh swee ah-lehr-zheek oh zah-rah-sheed", en:"I'm allergic to peanuts.", alt:["Je suis allergique aux cacahuètes."]},
-      {fr:"Il y a des fruits à coque dedans ?", ipa:"eel yah day frwee ah kohk duh-dahn", en:"Are there nuts in it?"},
+      {fr:"Il y a des fruits à coque dedans ?", ipa:"eel yah day frwee ah kohk duh-dahn", en:"Does it contain tree nuts?"},
       {fr:"Saignant, s'il vous plaît.", ipa:"sehn-yahn seel voo pleh", en:"Rare, please."},
       {fr:"Est-ce qu'il y a du gluten dans ce plat ?", ipa:"ess-keel ee ah doo gloo-ten dahn suh plah", en:"Is there gluten in this dish?"},
       {fr:"Je ne mange pas de porc.", ipa:"zhuh nuh mahnzh pah duh por", en:"I don't eat pork."},
@@ -473,11 +473,11 @@ const COURSE_FR = [
     phrases:[
       {fr:"L'addition, s'il vous plaît.", ipa:"lah-dee-syohn seel voo pleh", en:"The bill, please."},
       {fr:"On paye séparément ?", ipa:"ohn pay say-pah-ray-mahn", en:"Are we paying separately?"},
-      {fr:"Vous prenez les cartes ?", ipa:"voo pruh-nay lay kart", en:"Do you take cards?"},
+      {fr:"Vous prenez les cartes ?", ipa:"voo pruh-nay lay kart", en:"Do you take cards?", alt:["Vous acceptez les cartes ?"]},
       {fr:"Gardez la monnaie.", ipa:"gar-day lah moh-neh", en:"Keep the change."},
       {fr:"C'est pour moi, merci.", ipa:"seh poor mwah mehr-see", en:"It's on me, thanks."},
       {fr:"Vous pouvez diviser en deux ?", ipa:"voo poo-vay dee-vee-zay ahn duh", en:"Can you split it in two?"},
-      {fr:"Le service est inclus ?", ipa:"luh sair-veess eh tan-kloo", en:"Is service included?"},
+      {fr:"Le service est inclus ?", ipa:"luh sair-veess eh tan-kloo", en:"Is service included?", alt:["Le service est compris ?"]},
       {fr:"Je paye en espèces.", ipa:"zhuh pay ahn es-pess", en:"I'm paying in cash."}
     ],
     grammar:"Tipping in France: service is ALWAYS included by law ('service compris'). A small tip (1-2 euros for a coffee, 5-10% for a meal) is appreciated but not expected. Don't tip 20% — they'll think you're confused.",
@@ -488,16 +488,16 @@ const COURSE_FR = [
       {fr:"le petit-déjeuner", ipa:"luh puh-tee day-zhuh-nay", en:"breakfast"},
       {fr:"le déjeuner", ipa:"luh day-zhuh-nay", en:"lunch"},
       {fr:"le dîner", ipa:"luh dee-nay", en:"dinner"},
-      {fr:"un apéro", ipa:"uhn ah-pay-roh", en:"a pre-dinner drink"},
+      {fr:"un apéro", ipa:"uhn ah-pay-roh", en:"an aperitif / a pre-meal drink"},
       {fr:"la terrasse", ipa:"lah tair-rahss", en:"the outdoor seating"},
       {fr:"à emporter", ipa:"ah ahm-por-tay", en:"to take away"},
       {fr:"sur place", ipa:"soor plahss", en:"to eat in"},
-      {fr:"délicieux", ipa:"day-lee-syuh", en:"delicious"}
+      {fr:"délicieux", ipa:"day-lee-syuh", en:"delicious", alt:["délicieuse"]}
     ],
     phrases:[
       {fr:"C'était délicieux, merci.", ipa:"say-tay day-lee-syuh mehr-see", en:"That was delicious, thanks."},
       {fr:"On peut s'asseoir en terrasse ?", ipa:"ohn puh sah-swahr ahn tair-rahss", en:"Can we sit on the terrace?"},
-      {fr:"Le petit-déjeuner est à quelle heure ?", ipa:"luh puh-tee day-zhuh-nay eh ah kel uhr", en:"What time is breakfast?"},
+      {fr:"Le petit-déjeuner est à quelle heure ?", ipa:"luh puh-tee day-zhuh-nay eh ah kel uhr", en:"What time is breakfast?", alt:["À quelle heure est le petit-déjeuner ?"]},
       {fr:"Un apéritif avant le repas ?", ipa:"uhn ah-pay-ree-teef ah-vahn luh ruh-pah", en:"An aperitif before the meal?"},
       {fr:"Je voudrais la même chose.", ipa:"zhuh voo-dray lah mem shohz", en:"I'd like the same thing."},
       {fr:"C'est une spécialité de la maison ?", ipa:"seh toon spay-syah-lee-tay duh lah may-zohn", en:"Is it a house specialty?"},
@@ -525,7 +525,7 @@ const COURSE_FR = [
     phrases:[
       {fr:"J'ai une réservation au nom de Cannon.", ipa:"zhay oon ray-zair-vah-syohn oh nohm duh kah-nohn", en:"I have a reservation under Cannon."},
       {fr:"Quel est le mot de passe wifi ?", ipa:"kel eh luh moh duh pahss wee-fee", en:"What's the wifi password?"},
-      {fr:"À quelle heure est le petit-déjeuner ?", ipa:"ah kel uhr eh luh puh-tee day-zhuh-nay", en:"What time is breakfast?"},
+      {fr:"À quelle heure est le petit-déjeuner ?", ipa:"ah kel uhr eh luh puh-tee day-zhuh-nay", en:"What time is breakfast?", alt:["Le petit-déjeuner est à quelle heure ?"]},
       {fr:"Ma chambre est à quel étage ?", ipa:"mah shahmbruh eh ah kel ay-tahzh", en:"What floor is my room on?"},
       {fr:"Pouvez-vous appeler un taxi ?", ipa:"poo-vay voo ah-play uhn tahk-see", en:"Can you call a taxi?"},
       {fr:"Y a-t-il un coffre dans la chambre ?", ipa:"ee ah teel uhn kohfr dahn lah shahmbruh", en:"Is there a safe in the room?"},
@@ -598,7 +598,7 @@ const COURSE_FR = [
       {fr:"le train", ipa:"luh tran", en:"the train"},
       {fr:"la station", ipa:"lah stah-syohn", en:"the metro station"},
       {fr:"l'arrêt", ipa:"lah-reh", en:"the bus stop"},
-      {fr:"un ticket", ipa:"uhn tee-keh", en:"a ticket"},
+      {fr:"un ticket", ipa:"uhn tee-keh", en:"a metro ticket"},
       {fr:"valider", ipa:"vah-lee-day", en:"to tap in (validate)"},
       {fr:"un passe Navigo", ipa:"uhn pass nah-vee-goh", en:"the Paris transit pass"},
       {fr:"la ligne", ipa:"lah leen-yuh", en:"the line"},
@@ -609,7 +609,7 @@ const COURSE_FR = [
     ],
     phrases:[
       {fr:"Un ticket, s'il vous plaît.", ipa:"uhn tee-keh seel voo pleh", en:"One ticket, please."},
-      {fr:"Direction Château de Vincennes.", ipa:"dee-rek-syohn shah-toh duh van-sen", en:"Direction Château de Vincennes."},
+      {fr:"Direction Château de Vincennes.", ipa:"dee-rek-syohn shah-toh duh van-sen", en:"Toward Château de Vincennes."},
       {fr:"Un ticket pour l'aéroport, s'il vous plaît.", ipa:"uhn tee-keh poor lah-ay-roh-por seel voo pleh", en:"A ticket to the airport, please."},
       {fr:"La sortie, c'est par où ?", ipa:"lah sor-tee seh par oo", en:"Which way is the exit?"},
       {fr:"C'est la bonne direction pour Châtelet ?", ipa:"seh lah buhn dee-rek-syohn poor shah-tuh-leh", en:"Is this the right direction for Châtelet?"},
@@ -635,9 +635,9 @@ const COURSE_FR = [
     ],
     phrases:[
       {fr:"À l'aéroport Charles de Gaulle, s'il vous plaît.", ipa:"ah lah-ay-roh-por sharl duh gohl seel voo pleh", en:"To Charles de Gaulle airport, please."},
-      {fr:"Combien ça coûte ?", ipa:"kohm-bee-an sah koot", en:"How much does it cost?"},
+      {fr:"Combien ça coûte ?", ipa:"kohm-bee-an sah koot", en:"How much does it cost?", alt:["Ça coûte combien ?"]},
       {fr:"Pouvez-vous m'attendre ?", ipa:"poo-vay voo mah-tahndr", en:"Can you wait for me?"},
-      {fr:"Au 25 rue de Rivoli, s'il vous plaît.", ipa:"oh van-sank roo duh ree-voh-lee seel voo pleh", en:"To 25 rue de Rivoli, please."},
+      {fr:"Au 25 rue de Rivoli, s'il vous plaît.", ipa:"oh vant-sank roo duh ree-voh-lee seel voo pleh", en:"To 25 rue de Rivoli, please."},
       {fr:"Arrêtez-vous ici, merci.", ipa:"ah-reh-tay voo ee-see mehr-see", en:"Stop here, thank you."},
       {fr:"Un billet aller simple pour Lyon.", ipa:"uhn bee-yeh ah-lay sannpl poor lee-ohn", en:"A one-way ticket to Lyon."},
       {fr:"À quelle heure part le train ?", ipa:"ah kel uhr par luh tran", en:"What time does the train leave?"},
@@ -651,8 +651,8 @@ const COURSE_FR = [
       {fr:"l'heure", ipa:"luhr", en:"the hour/time"},
       {fr:"midi", ipa:"mee-dee", en:"noon"},
       {fr:"minuit", ipa:"mee-nwee", en:"midnight"},
-      {fr:"et demie", ipa:"ay duh-mee", en:"and a half (:30)"},
-      {fr:"et quart", ipa:"ay kar", en:"and a quarter (:15)"},
+      {fr:"et demie", ipa:"ay duh-mee", en:"half past (:30)"},
+      {fr:"et quart", ipa:"ay kar", en:"quarter past (:15)"},
       {fr:"moins le quart", ipa:"mwan luh kar", en:"quarter to (:45)"},
       {fr:"du matin", ipa:"doo mah-tan", en:"in the morning"},
       {fr:"de l'après-midi", ipa:"duh lah-preh mee-dee", en:"in the afternoon"},
@@ -666,8 +666,8 @@ const COURSE_FR = [
       {fr:"Il est trois heures et demie.", ipa:"eel eh trwa zuhr ay duh-mee", en:"It's 3:30."},
       {fr:"À quelle heure ouvrez-vous ?", ipa:"ah kel uhr oo-vray voo", en:"What time do you open?"},
       {fr:"Le musée ferme à dix-huit heures.", ipa:"luh moo-zay fairm ah deez-weet uhr", en:"The museum closes at 6pm."},
-      {fr:"Notre réservation est à vingt heures.", ipa:"nohtr ray-zair-vah-syohn eh tah van uhr", en:"Our reservation is at 8pm."},
-      {fr:"Vous avez dix minutes.", ipa:"voo zah-vay deess mee-noot", en:"You have ten minutes."},
+      {fr:"Notre réservation est à vingt heures.", ipa:"nohtr ray-zair-vah-syohn eh tah van tuhr", en:"Our reservation is at 8pm."},
+      {fr:"Vous avez dix minutes.", ipa:"voo zah-vay dee mee-noot", en:"You have ten minutes."},
       {fr:"Il est midi et quart.", ipa:"eel eh mee-dee ay kar", en:"It's quarter past noon."},
       {fr:"À quelle heure est le dernier train ?", ipa:"ah kel uhr eh luh dair-nyay tran", en:"What time is the last train?"}
     ],
@@ -685,7 +685,7 @@ const COURSE_FR = [
       {fr:"en voiture", ipa:"ahn vwah-toor", en:"by car"}
     ],
     phrases:[
-      {fr:"Excusez-moi, je suis perdu. Je cherche le Louvre.", ipa:"eks-koo-zay mwah zhuh swee pair-doo zhuh shairsh luh loovr", en:"Excuse me, I'm lost. I'm looking for the Louvre."},
+      {fr:"Excusez-moi, je suis perdu. Je cherche le Louvre.", ipa:"eks-koo-zay mwah zhuh swee pair-doo zhuh shairsh luh loovr", en:"Excuse me, I'm lost. I'm looking for the Louvre.", alt:["Excusez-moi, je suis perdue. Je cherche le Louvre."]},
       {fr:"C'est à combien de minutes à pied ?", ipa:"seh tah kohm-bee-an duh mee-noot ah pyay", en:"How many minutes on foot?"},
       {fr:"J'ai une réservation ce soir.", ipa:"zhay oon ray-zair-vah-syohn suh swahr", en:"I have a reservation this evening."},
       {fr:"Quel est le meilleur restaurant près d'ici ?", ipa:"kel eh luh may-yuhr res-toh-rahn preh dee-see", en:"What's the best restaurant near here?"},
@@ -708,7 +708,7 @@ const COURSE_FR = [
       {fr:"je cherche", ipa:"zhuh shairsh", en:"I'm looking for"},
       {fr:"essayer", ipa:"ay-say-yay", en:"to try on"},
       {fr:"acheter", ipa:"ahsh-tay", en:"to buy"},
-      {fr:"c'est combien ?", ipa:"seh kohm-bee-an", en:"how much is it?"},
+      {fr:"c'est combien ?", ipa:"seh kohm-bee-an", en:"how much is it?", alt:["Ça fait combien ?"]},
       {fr:"trop cher", ipa:"troh shair", en:"too expensive"},
       {fr:"en solde", ipa:"ahn sold", en:"on sale"}
     ],
@@ -717,7 +717,7 @@ const COURSE_FR = [
       {fr:"Je peux essayer ?", ipa:"zhuh puh ay-say-yay", en:"Can I try it on?"},
       {fr:"C'est trop cher pour moi.", ipa:"seh troh shair poor mwah", en:"It's too expensive for me."},
       {fr:"Combien coûte cet article ?", ipa:"kohm-bee-an koot seh tar-teekl", en:"How much does this item cost?"},
-      {fr:"Vous acceptez les cartes ?", ipa:"voo zahk-sep-tay lay kart", en:"Do you take cards?"},
+      {fr:"Vous acceptez les cartes ?", ipa:"voo zahk-sep-tay lay kart", en:"Do you take cards?", alt:["Vous prenez les cartes ?"]},
       {fr:"Je vais y réfléchir.", ipa:"zhuh veh ee ray-flay-sheer", en:"I'll think about it."},
       {fr:"Avez-vous quelque chose de moins cher ?", ipa:"ah-vay voo kel-kuh shohz duh mwan shair", en:"Do you have something cheaper?"},
       {fr:"Où sont les cabines d'essayage ?", ipa:"oo sohn lay kah-been day-say-ahzh", en:"Where are the fitting rooms?"}
@@ -732,7 +732,7 @@ const COURSE_FR = [
       {fr:"plus petit / plus grand", ipa:"ploo puh-tee / ploo grahn", en:"smaller / bigger"},
       {fr:"la cabine d'essayage", ipa:"lah kah-been day-say-yahzh", en:"the fitting room"},
       {fr:"rouge", ipa:"roozh", en:"red"},
-      {fr:"bleu", ipa:"bluh", en:"blue"},
+      {fr:"bleu", ipa:"bluh", en:"blue / very rare (steak)"},
       {fr:"vert", ipa:"vair", en:"green"},
       {fr:"noir", ipa:"nwahr", en:"black"},
       {fr:"blanc", ipa:"blahn", en:"white"},
@@ -758,7 +758,7 @@ const COURSE_FR = [
       {fr:"Comment ça va ?", ipa:"koh-mahn sah vah", en:"How are you?"},
       {fr:"D'où venez-vous ?", ipa:"doo vuh-nay voo", en:"Where are you from?"},
       {fr:"Vous êtes en vacances ?", ipa:"voo zet ahn vah-kahnss", en:"Are you on vacation?"},
-      {fr:"depuis combien de temps ?", ipa:"duh-pwee kohm-bee-an duh tahn", en:"for how long?"},
+      {fr:"depuis combien de temps ?", ipa:"duh-pwee kohm-bee-an duh tahn", en:"how long (so far)?"},
       {fr:"première fois", ipa:"prum-yair fwah", en:"first time"},
       {fr:"j'aime / je n'aime pas", ipa:"zhem / zhuh nem pah", en:"I like / I don't like"},
       {fr:"c'est beau", ipa:"seh boh", en:"it's beautiful"},
@@ -794,7 +794,7 @@ const COURSE_FR = [
       {fr:"la pharmacie", ipa:"lah far-mah-see", en:"the pharmacy"},
       {fr:"un médicament", ipa:"uhn may-dee-kah-mahn", en:"a medication"},
       {fr:"j'ai perdu", ipa:"zhay pair-doo", en:"I lost"},
-      {fr:"on m'a volé", ipa:"ohn mah voh-lay", en:"I was robbed"}
+      {fr:"on m'a volé", ipa:"ohn mah voh-lay", en:"someone stole my..."}
     ],
     phrases:[
       {fr:"J'ai mal à la tête.", ipa:"zhay mahl ah lah tet", en:"I have a headache."},
@@ -814,14 +814,14 @@ const COURSE_FR = [
       {fr:"parfait", ipa:"par-feh", en:"perfect"},
       {fr:"félicitations", ipa:"fay-lee-see-tah-syohn", en:"congratulations"},
       {fr:"santé !", ipa:"sahn-tay", en:"cheers!"},
-      {fr:"bon appétit", ipa:"bohn ah-pay-tee", en:"enjoy your meal"},
+      {fr:"bon appétit", ipa:"bohn nah-pay-tee", en:"enjoy your meal"},
       {fr:"c'est gentil", ipa:"seh zhahn-tee", en:"that's nice/kind"},
       {fr:"je vous remercie", ipa:"zhuh voo ruh-mehr-see", en:"I thank you (formal)"}
     ],
     phrases:[
       {fr:"Le repas était magnifique !", ipa:"luh ruh-pah ay-teh man-yee-feek", en:"The meal was magnificent!"},
       {fr:"C'est vraiment délicieux.", ipa:"seh vreh-mahn day-lee-syuh", en:"This is really delicious."},
-      {fr:"Vous êtes très gentil.", ipa:"voo zet treh zhahn-tee", en:"You're very kind."},
+      {fr:"Vous êtes très gentil.", ipa:"voo zet treh zhahn-tee", en:"You're very kind.", alt:["Vous êtes très gentille.","Vous êtes très gentils.","Vous êtes très gentilles."]},
       {fr:"Quelle belle ville !", ipa:"kel bel veel", en:"What a beautiful city!"},
       {fr:"C'était parfait, merci beaucoup.", ipa:"say-tay par-feh mehr-see boh-koo", en:"That was perfect, thank you very much."},
       {fr:"Bon appétit !", ipa:"bohn nah-pay-tee", en:"Enjoy your meal!"},
@@ -887,7 +887,7 @@ const COURSE_FR = [
   { day:29, title:"Putting It All Together", titleNative:"Tout Mettre Ensemble", focus:"A real Paris day in French.",
     vocab:[
       {fr:"un musée", ipa:"uhn moo-zay", en:"a museum"},
-      {fr:"un billet", ipa:"uhn bee-yeh", en:"a ticket"},
+      {fr:"un billet", ipa:"uhn bee-yeh", en:"a museum ticket"},
       {fr:"l'entrée du musée", ipa:"lahn-tray doo moo-zay", en:"the museum entrance"},
       {fr:"la sortie", ipa:"lah sor-tee", en:"the exit"},
       {fr:"un guide", ipa:"uhn geed", en:"a guide"},
@@ -901,7 +901,7 @@ const COURSE_FR = [
       {fr:"On peut prendre des photos ?", ipa:"ohn puh prahndr day foh-toh", en:"Can we take photos?"},
       {fr:"Vous pouvez nous prendre en photo ?", ipa:"voo poo-vay noo prahndr ahn foh-toh", en:"Can you take a photo of us?"},
       {fr:"La boutique souvenirs est par là ?", ipa:"lah boo-teek soo-vuh-neer eh par lah", en:"Is the gift shop that way?"},
-      {fr:"C'est ouvert le dimanche ?", ipa:"seh too-vair luh dee-mahnsh", en:"Is it open on Sunday?"},
+      {fr:"C'est ouvert le dimanche ?", ipa:"seh too-vair luh dee-mahnsh", en:"Is it open on Sundays?"},
       {fr:"Où est l'entrée principale ?", ipa:"oo eh lahn-tray pran-see-pahl", en:"Where is the main entrance?"},
       {fr:"Y a-t-il un vestiaire ?", ipa:"ee ah teel uhn ves-tyair", en:"Is there a coat check?"},
       {fr:"Vous avez un audioguide en anglais ?", ipa:"voo zah-vay uhn oh-dyoh-geed ahn ahn-gleh", en:"Do you have an audio guide in English?"}
@@ -915,22 +915,22 @@ const COURSE_FR = [
       {fr:"le savoir-vivre", ipa:"luh sav-wahr veevr", en:"manners/etiquette"},
       {fr:"un quartier", ipa:"uhn kar-tyay", en:"a neighborhood"},
       {fr:"un arrondissement", ipa:"uhn ah-rohn-dees-mahn", en:"a district (1st-20th)"},
-      {fr:"la rive gauche / droite", ipa:"lah reev gohsh / drwaht", en:"the Left / Right Bank"},
+      {fr:"la rive gauche / droite", ipa:"lah reev gohsh / drwaht", en:"the Left Bank / the Right Bank"},
       {fr:"flâner", ipa:"flah-nay", en:"to stroll/wander"},
-      {fr:"un apéro", ipa:"uhn ah-pay-roh", en:"happy hour drink"},
-      {fr:"chiche", ipa:"sheesh", en:"(challenge:) you wouldn't dare"},
+      {fr:"un apéro", ipa:"uhn ah-pay-roh", en:"an aperitif / a pre-meal drink"},
+      {fr:"chiche", ipa:"sheesh", en:"You're on! / I dare you!"},
       {fr:"pas mal", ipa:"pah mahl", en:"not bad / pretty good"},
       {fr:"bof", ipa:"bohf", en:"meh"}
     ],
     phrases:[
       {fr:"Je m'excuse pour mon français.", ipa:"zhuh meks-kooz poor mohn frahn-seh", en:"I apologize for my French."},
-      {fr:"Vous êtes très patient, merci.", ipa:"voo zet treh pah-syahn mehr-see", en:"You're very patient, thank you."},
+      {fr:"Vous êtes très patient, merci.", ipa:"voo zet treh pah-syahn mehr-see", en:"You're very patient, thank you.", alt:["Vous êtes très patiente, merci.","Vous êtes très patients, merci.","Vous êtes très patientes, merci."]},
       {fr:"J'apprends, j'essaie.", ipa:"zhah-prahn zhay-say", en:"I'm learning, I'm trying."},
       {fr:"Bonjour, je voudrais parler français.", ipa:"bohn-zhoor zhuh voo-dray par-lay frahn-seh", en:"Hello, I'd like to speak French."},
       {fr:"Merci de votre patience.", ipa:"mehr-see duh vohtr pah-syahnss", en:"Thank you for your patience."},
       {fr:"Mon français n'est pas parfait.", ipa:"mohn frahn-seh neh pah par-feh", en:"My French isn't perfect."},
       {fr:"Je suis en train d'apprendre.", ipa:"zhuh swee ahn tran dah-prahndr", en:"I'm in the process of learning."},
-      {fr:"Paris m'a donné envie de continuer.", ipa:"pah-ree mah doh-nay ahn-vee duh kohn-tee-noo-ay", en:"Paris gave me the desire to keep going."}
+      {fr:"Paris m'a donné envie de continuer.", ipa:"pah-ree mah doh-nay ahn-vee duh kohn-tee-noo-ay", en:"Paris made me want to keep going."}
     ],
     grammar:"The single biggest Paris tip: ALWAYS open with 'Bonjour'. Even saying 'Bonjour, parlez-vous anglais ?' is hugely better than just launching into English. Most Parisians will warm up immediately if you make even a small effort in French.",
     practice:["Walk yourself through your entire Paris arrival in French (mental rehearsal).","Quiz yourself on Days 1-30 vocab. Note what's still shaky."]
@@ -947,7 +947,7 @@ const CONVERSATIONS_FR = [
       {who:"you", fr:"Bonjour. Un café crème et un croissant, s'il vous plaît.", en:"Hello. A coffee with milk and a croissant, please."},
       {who:"them", fr:"Sur place ou à emporter ?", en:"To eat in or to take away?"},
       {who:"you", fr:"Sur place, merci.", en:"Eating in, thanks."},
-      {who:"them", fr:"Très bien. Ça fait six euros cinquante.", en:"Very good. That's six fifty."},
+      {who:"them", fr:"Très bien. Ça fait six euros cinquante.", en:"All right. That's €6.50."},
       {who:"you", fr:"Voilà. Merci.", en:"Here you go. Thanks."},
       {who:"them", fr:"Merci à vous. Bonne journée !", en:"Thank you. Have a good day!"},
       {who:"you", fr:"Bonne journée, au revoir !", en:"Have a good day, goodbye!"}
@@ -955,7 +955,7 @@ const CONVERSATIONS_FR = [
   { title:"Hotel Check-In", scene:"You arrive at your hotel in the afternoon with a reservation.",
     lines:[
       {who:"you", fr:"Bonjour, j'ai une réservation au nom de Cannon.", en:"Hello, I have a reservation under Cannon."},
-      {who:"them", fr:"Bonjour monsieur. Cannon... oui, deux nuits, une chambre double.", en:"Hello sir. Cannon... yes, two nights, double room."},
+      {who:"them", fr:"Bonjour monsieur. Cannon... oui, deux nuits, une chambre double.", en:"Hello, sir. Cannon... yes, two nights in a double room."},
       {who:"you", fr:"Parfait. À quelle heure est le petit-déjeuner ?", en:"Perfect. What time is breakfast?"},
       {who:"them", fr:"De sept heures à dix heures, au rez-de-chaussée.", en:"From 7am to 10am, on the ground floor."},
       {who:"you", fr:"Et le mot de passe wifi ?", en:"And the wifi password?"},
@@ -989,8 +989,8 @@ const CONVERSATIONS_FR = [
     lines:[
       {who:"you", fr:"Bonjour, je voudrais un passe Navigo Easy et deux tickets, s'il vous plaît.", en:"Hello, I'd like a Navigo Easy card and two tickets, please."},
       {who:"them", fr:"Très bien. Ça fait sept euros dix.", en:"Very good. That's €7.10."},
-      {who:"you", fr:"Quelle ligne pour aller au Louvre ?", en:"Which line to get to the Louvre?"},
-      {who:"them", fr:"Ligne 1, direction La Défense, descendez à Palais-Royal.", en:"Line 1, direction La Défense, get off at Palais-Royal."},
+      {who:"you", fr:"Quelle ligne pour aller au Louvre ?", en:"Which line takes me to the Louvre?"},
+      {who:"them", fr:"Ligne 1, direction La Défense, descendez à Palais-Royal.", en:"Take Line 1 toward La Défense. Get off at Palais-Royal."},
       {who:"you", fr:"Merci. Il y a combien d'arrêts ?", en:"Thanks. How many stops?"},
       {who:"them", fr:"Trois ou quatre arrêts.", en:"Three or four stops."},
       {who:"you", fr:"Parfait. Merci beaucoup, bonne journée.", en:"Perfect. Thanks, have a good day."}
@@ -1012,9 +1012,9 @@ const CONVERSATIONS_FR = [
       {who:"you", fr:"Bonjour, j'ai mal à la tête. Vous avez quelque chose ?", en:"Hello, I have a headache. Do you have something?"},
       {who:"them", fr:"Bonjour. Du paracétamol, ça ira. Une boîte ?", en:"Hello. Paracetamol will do. One box?"},
       {who:"you", fr:"Oui, s'il vous plaît. C'est combien ?", en:"Yes, please. How much?"},
-      {who:"them", fr:"Trois euros vingt.", en:"3.20."},
+      {who:"them", fr:"Trois euros vingt.", en:"€3.20."},
       {who:"you", fr:"Voilà. Merci beaucoup.", en:"Here. Thanks very much."},
-      {who:"them", fr:"Soignez-vous bien. Bonne journée.", en:"Take care of yourself. Good day."}
+      {who:"them", fr:"Soignez-vous bien. Bonne journée.", en:"Get well soon. Have a good day."}
     ]},
   { title:"Small Talk with a Local", scene:"Friendly chat at a café terrace.",
     lines:[

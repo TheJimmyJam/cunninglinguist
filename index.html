@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Cunning Linguist — Learn Languages From Where You Already Are</title>
-<meta name="description" content="15+ language pairs. 30-day courses. Real conversations. Learn any language from the one you already speak.">
+<meta name="description" content="Learn with 30-day courses in 19 languages or translate between 21 languages.">
+<meta property="og:title" content="The Cunning Linguist | Language courses and translator">
+<meta property="og:image" content="https://apps.cannoncodeconnect.com/.netlify/images?url=/cunninglinguist/assets/og-image.jpg&amp;w=1200&amp;h=1200&amp;fit=cover&amp;fm=jpg&amp;q=82">
+<meta property="og:type" content="website">
 <link rel="icon" href="/cunninglinguist/assets/favicon-32.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -713,37 +716,106 @@ footer a:hover { color: var(--gold-light); }
 .invite-row input:focus { outline: none; border-color: var(--gold); }
 .invite-row button { padding: .8rem 1.3rem; border-radius: 10px; border: 0; background: var(--gold); color: var(--ink); font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; white-space: nowrap; }
 .invite-row button:disabled { opacity: .6; cursor: default; }
-.invite-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.invite-hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; }
 .invite-msg { min-height: 1.3em; margin: .7rem 0 0; font-size: .88rem; color: #e8a0a0; }
 .invite-msg.ok { color: #7ecb8a; }
 @media (max-width: 640px) { .invite-row { grid-template-columns: 1fr; } }
+/* Keep copy legible while a label wraps, including on touch devices. */
+html { scroll-padding-top: 76px; }
+.nav__cta, .nav__hamburger, .sb, .src-pill, .lp-start, .lp-close,
+.nav__links a, .nav__lang { min-height: 44px; }
+.nav__cta, .sb, .nav__links a { display: inline-flex; align-items: center; justify-content: center; }
+.nav__hamburger { width:44px; align-items:center; justify-content:center; }
+.nav__hamburger span { width:22px; }
+.nav__lang { padding: 0 .65rem; gap:.3rem; }
+.nav__lang-select { max-width: 10rem; min-height:44px; }
+.nav__lang:focus-within, :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.hero__inner { width:100%; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
+.hero__gentleman { max-width:100%; }
+.hero__text, .sb, .lp-card, .tgt-label { overflow-wrap:anywhere; }
+.hero__ctas,.cta-btns { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.cta-btns { max-width:36rem; margin-inline:auto; }
+.sb { min-height:50px; font:600 .96rem/1.35 var(--sans); padding:.7rem; text-align:center; letter-spacing:normal; text-transform:none; }
+.sb__track,.sb__txt { height:auto; line-height:inherit; white-space:normal; }
+.sb:hover .sb__track { transform:none; }
+.sb__txt[aria-hidden] { display:none; }
+#openTranslator { border-color:#b29140; color:#f7db88; background:#211e17; }
+#openTranslator:hover { border-color:var(--gold-light); background:#332c19; }
+.hero__footnote { color:var(--cream-60); font-size:.85rem; line-height:1.55; }
+.lp-overlay { margin:auto; padding:0; border:0; width:100%; height:100%; max-width:none; max-height:none; color:var(--cream); }
+.lp-overlay:not([open]) { display:none; }
+.lp-overlay[open] { opacity:1; pointer-events:auto; }
+.lp-card { width:min(420px,calc(100vw - 2rem)); padding:1.7rem; max-height:calc(100dvh - 2rem); overflow:auto; }
+.lp-card h3 { font-size:1.8rem; margin:0 0 1.3rem; padding-inline-end:2rem; }
+.lp-close { width:44px; top:1rem; right:auto; inset-inline-end:.65rem; }
+.lp-row { display:grid; grid-template-columns:minmax(0,1fr); gap:.45rem; margin-bottom:1rem; }
+.lp-label { text-transform:none; font-size:.88rem; letter-spacing:0; color:var(--cream); font-weight:500; }
+.lp-select { width:100%; min-width:0; font-size:1rem; min-height:50px; color-scheme:dark; appearance:auto; border-color:rgba(248,243,231,.28); }
+.lp-note { text-align:center; color:var(--cream-60); font-size:.85rem; line-height:1.5; }
+.lp-start { letter-spacing:0; font:700 1rem/1.3 var(--sans); text-transform:none; }
+.lp-nudge { display:block; text-align:center; padding-top:1rem; margin-top:1.2rem; font-size:.86rem; color:var(--cream-60); }
+.lp-nudge a { display:flex; align-items:center; justify-content:center; min-height:44px; }
+.tgt-card { min-width:0; padding:.9rem; gap:.5rem; }
+@media (max-width:1080px) {
+  .nav__links { display:none; }
+  .nav__hamburger { display:flex; }
+}
+@media (max-width:999px), (max-height:759px), (prefers-reduced-motion:reduce) {
+  #monocleWrap,.monocle-section,#scaleWrap,#scalePanel { height:auto; }
+  #scalePanel { padding:5rem 1.5rem; width:100%; }
+  #featSection { min-height:0; }
+}
+@media(max-width:768px) {
+  .nav__inner { padding:0 .8rem; }
+  .nav__inner > div:last-child { gap:.5rem !important; min-width:0; }
+  .nav__cta { display:none; }
+  .nav__brand img { height:auto; width:clamp(72px,25vw,102px); }
+  .nav__lang-select { max-width:32vw; }
+  .nav__mobile-menu .nav__mobile-cta { color:var(--ink); font-weight:700; }
+  .hero { min-height:100svh; padding:5.4rem 0 2.25rem; }
+  .hero__inner { padding-inline:1.35rem; grid-template-columns:minmax(0,1fr); gap:0; }
+  .hero__right { display:flex; grid-row:1; min-height:0; margin-bottom:.75rem; }
+  .hero__gentleman { height:clamp(115px,22svh,190px); }
+  .hero__text { text-align:center; }
+  .hero__h1 { font-size:clamp(2.15rem,10vw,3.4rem); margin-bottom:1rem; }
+  .hero__sub { margin-inline:auto; }
+  .hero__ctas { margin-bottom:1rem; }
+  .hero__text .eye { display:none; }
+  .src-pills { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .src-pill { padding:.5rem; font-family:inherit; justify-content:center; overflow-wrap:anywhere; }
+  .section { padding:3.5rem 0; }
+  .cta-btns { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  [data-rev],.wr,.tgt-card { opacity:1; transform:none; filter:none; }
+}
+
 </style>
 </head>
 <body>
 
 <!-- ── LANGUAGE PICKER MODAL ─────────────────────────────────────────────── -->
-<div id="lpOverlay" class="lp-overlay" role="dialog" aria-modal="true" aria-label="Choose your language pair">
+<dialog id="lpOverlay" class="lp-overlay" aria-labelledby="modalTitle">
   <div class="lp-card">
     <button class="lp-close" onclick="closePicker()" aria-label="Close">✕</button>
     <h3 id="modalTitle">Choose your language pair</h3>
     <div class="lp-row">
-      <span class="lp-label" id="modalSrcLabel">I speak</span>
+      <label for="src-lang" class="lp-label" id="modalSrcLabel">I speak</label>
       <select id="src-lang" class="lp-select" onchange="onSrcChange()"></select>
     </div>
-    <div class="lp-arrow">↓</div>
     <div class="lp-row">
-      <span class="lp-label" id="modalTgtLabel">I want to learn</span>
+      <label for="tgt-lang" class="lp-label" id="modalTgtLabel">I want to learn</label>
       <select id="tgt-lang" class="lp-select" onchange="updatePickerNote()"></select>
     </div>
     <p id="picker-note" class="lp-note"></p>
     <button id="lp-start-btn" class="lp-start" onclick="startLearning()">Start Learning →</button>
     <div class="lp-nudge">
-      <span>🔒</span>
-      <span id="modalNoAccount"><strong style="color:var(--cream)">No account needed.</strong></span> Progress saves automatically on this device.
-      <a href="/cunninglinguist/learn.html" onclick="event.preventDefault(); try{localStorage.setItem('cll_open_auth','1')}catch(e){}; startLearning();">Sign in</a> to sync across devices.</span>
+      <span id="modalNoAccount">Progress saves on this device.</span>
+      <a id="modalSignIn" href="/cunninglinguist/learn.html" onclick="event.preventDefault(); try{localStorage.setItem('cll_open_auth','1')}catch(e){}; startLearning();">Sign in to sync progress</a>
     </div>
   </div>
-</div>
+</dialog>
 
 <!-- ── NAV ─────────────────────────────────────────────────────────────── -->
 <nav class="nav" id="mainNav">
@@ -766,7 +838,7 @@ footer a:hover { color: var(--gold-light); }
         <span class="nav__lang-caret">▾</span>
       </div>
       <a href="learn.html" class="nav__cta" id="navCta">Start Learning</a>
-      <button class="nav__hamburger" id="navHamburger" aria-label="Menu">
+      <button class="nav__hamburger" id="navHamburger" aria-label="Menu" aria-controls="navMobileMenu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -790,19 +862,16 @@ footer a:hover { color: var(--gold-light); }
         Learn languages<br>from <em>where</em><br>you already are.
       </h1>
       <p class="hero__sub" data-rev style="--d:.2s" id="heroSub">
-        90 language pairs. 30-day structured courses. Real conversations.
-        The Cunning Linguist teaches you from your native language — not from English.
+        19 languages. 30 days of short lessons built around everyday conversations.
       </p>
       <div class="hero__ctas" data-rev style="--d:.3s">
         <button onclick="openPicker()" class="sb sb--gold" style="cursor:pointer;">
           <span class="sb__track"><span class="sb__txt" id="heroCta1a">Start Learning Free</span><span class="sb__txt" aria-hidden="true" id="heroCta1b">Start Learning Free</span></span>
         </button>
-        <a href="#featSection" class="sb">
-          <span class="sb__track"><span class="sb__txt" id="heroCta2a">See Features</span><span class="sb__txt" aria-hidden="true" id="heroCta2b">See Features</span></span>
-        </a>
+        <a class="sb" id="openTranslator" href="learn.html#translator">Translator</a>
       </div>
       <p class="hero__footnote" data-rev style="--d:.4s" id="heroFootnote">
-        No account required. Pick a language pair and go.
+        No account needed for courses. Sign in to translate.
       </p>
     </div>
     <div class="hero__right" data-rev style="--d:.15s">
@@ -908,7 +977,7 @@ footer a:hover { color: var(--gold-light); }
       <div id="fc1" class="feat-card">
         <span class="feat-icon"><img src="assets/logos/day 1 book.png" alt="30-Day Structured Courses"></span>
         <div class="feat-title" id="fc1Title">30-Day Structured Courses</div>
-        <div class="feat-body" id="fc1Body">A guided path from Day 1 to confident conversation. 350+ vocabulary items, grammar anchors, and daily milestones — for every language pair.</div>
+        <div class="feat-body" id="fc1Body">Each day adds new words and phrases to the ones you already know.</div>
       </div>
       <div id="fc2" class="feat-card">
         <span class="feat-icon"><img src="assets/logos/cards and watch.png" alt="Spaced Repetition Flashcards"></span>
@@ -918,12 +987,12 @@ footer a:hover { color: var(--gold-light); }
       <div id="fc3" class="feat-card">
         <span class="feat-icon"><img src="assets/logos/dialogue boxes.png" alt="Real Conversation Scenarios"></span>
         <div class="feat-title" id="fc3Title">Real Conversation Scenarios</div>
-        <div class="feat-body" id="fc3Body">8+ scenarios per pair: café, hotel, airport, métro, restaurant, workplace, and more. With per-line audio so you can hear every response.</div>
+        <div class="feat-body" id="fc3Body">Practice ordering coffee, checking in at a hotel or asking for directions. Listen to both sides of the conversation.</div>
       </div>
       <div id="fc4" class="feat-card">
-        <span class="feat-icon"><img src="assets/logos/globe.png" alt="90 Language Pairs"></span>
-        <div class="feat-title" id="fc4Title">90 Language Pairs — Any to Any</div>
-        <div class="feat-body" id="fc4Body">French → Spanish. Portuguese → Italian. Korean → Japanese. Learn in any direction. Not just English-first. Native-language instruction throughout.</div>
+        <span class="feat-icon"><img src="assets/logos/globe.png" alt=""></span>
+        <div class="feat-title" id="fc4Title">19 languages</div>
+        <div class="feat-body" id="fc4Body">Learn Spanish in French, Italian in Portuguese or Japanese in Korean.</div>
       </div>
     </div>
   </div>
@@ -934,12 +1003,11 @@ footer a:hover { color: var(--gold-light); }
 
   <!-- Header -->
   <div class="pairs__header">
-    <span class="eye" data-rev>283 COURSES · 21 LANGUAGES</span>
     <h2 class="serif" style="font-size:clamp(1.8rem,4vw,3rem);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:.75rem;" data-rev id="pairsH2">
-      Any language.<br>Any direction.
+      What do you<br>want to learn?
     </h2>
     <p style="color:var(--muted);font-size:.95rem;max-width:36rem;line-height:1.65;" data-rev id="pairsSubText">
-      Learn from your native language — not through English as an intermediary.
+      Choose a language you speak to see available courses.
     </p>
   </div>
 
@@ -1054,7 +1122,7 @@ footer a:hover { color: var(--gold-light); }
         The world speaks more than <em>one</em> language.<br>So should you.
       </h2>
       <p class="cta-sub">
-        <span id="ctaSub">Free forever. No account needed. Pick a language pair and start Day 1 right now.</span>
+        <span id="ctaSub">Start your first lesson for free, without an account.</span>
       </p>
       <div class="cta-btns">
         <button onclick="openPicker()" class="sb sb--gold" style="cursor:pointer;">
@@ -1087,20 +1155,24 @@ footer a:hover { color: var(--gold-light); }
     <p>
       <a href="index.html">The Cunning Linguist</a> &nbsp;·&nbsp;
       Free language learning platform &nbsp;·&nbsp;
-      <a href="learn.html">Start learning</a> &nbsp;·&nbsp;
+      <a href="learn.html" id="footStart">Start learning</a> &nbsp;·&nbsp;
       <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-      <a href="tos.html">Terms of Service</a>
+      <a href="tos.html">Terms of Service</a> &nbsp;·&nbsp; <small>v__BUILD__</small>
     </p>
   </div>
 </footer>
 
 <!-- ── GSAP from CDN ────────────────────────────────────────────────────── -->
+<script src="/cunninglinguist/js/catalog.js"></script>
 <script src="/cunninglinguist/js/invite.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
 <script>
-gsap.registerPlugin(ScrollTrigger);
+// The picker and course links must work even when the animation CDN is offline.
+const animatePage = window.gsap && window.ScrollTrigger &&
+  matchMedia('(min-width: 1000px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)').matches;
+if (animatePage) gsap.registerPlugin(ScrollTrigger);
 
 // ── Intersection Observer: fade-up reveals ──────────────────────────────
 const ro = new IntersectionObserver((es) => {
@@ -1116,6 +1188,7 @@ document.querySelectorAll('[data-wg]').forEach(el => wo.observe(el));
 
 // ── GSAP Effect 1: Scale-up panel ──────────────────────────────────────
 // Card starts small + rounded, grows to fill the viewport as you scroll
+if (animatePage) {
 gsap.fromTo('#scalePanel',
   { scale: 0.40, borderRadius: '24px' },
   {
@@ -1157,6 +1230,8 @@ featTl
   .from('#fc3', { x: 800, opacity: 0, duration: 1 }, 0.46)
   .from('#fc4', { x: 800, opacity: 0, duration: 1 }, 0.64);
 
+}
+
 // ── Language picker modal ───────────────────────────────────────────────
 const LANG_NAMES = {
   en:"English", fr:"French", es:"Spanish", pt:"Portuguese",
@@ -1170,7 +1245,8 @@ const LANG_FLAGS = {
   nl:"🇳🇱", ru:"🇷🇺", zh:"🇨🇳", ar:"🇸🇦", hi:"🇮🇳", tr:"🇹🇷",
   pl:"🇵🇱", th:"🇹🇭", sw:"🇰🇪", vi:"🇻🇳", id:"🇮🇩"
 };
-const ALL_LANGS = ['en','fr','es','pt','el','sq','it','ja','de','ko','nl','ru','zh','ar','hi','tr','pl','th','sw','vi','id'];
+const ALL_LANGS = CL_CATALOG.languages;
+let pickingTranslator = false;
 
 // ── Landing page translations (all 21 languages) ────────────────────────
 const LANDING_STRINGS = {
@@ -1178,325 +1254,388 @@ const LANDING_STRINGS = {
     navLanguages:'Languages', navFeatures:'Features', navHow:'How It Works', navWho:'Who',
     heroEyebrow:'FREE LANGUAGE LEARNING PLATFORM',
     heroH1:'Learn languages<br>from <em>where</em><br>you already are.',
-    heroSub:'90 language pairs. 30-day structured courses. Real conversations. The Cunning Linguist teaches you from your native language — not from English.',
+    heroSub:'19 languages. 30 days of short lessons built around everyday conversations.',
     heroCta1:'Start Learning Free', heroCta2:'See Features',
-    heroFootnote:'No account required. Pick a language pair and go.',
+    heroFootnote:'No account needed for courses. Sign in to translate.',
     featEye:'WHAT YOU GET', featLabel:'Everything you need to go from zero to conversation.',
     pairsPickerLabel:'I SPEAK —',
     modalTitle:'Choose your language pair', modalSrcLabel:'I speak',
     modalTgtLabel:'I want to learn', modalStartBtn:'Start Learning →',
-    modalNoAccount:'<strong style="color:var(--cream)">No account needed.</strong>',
-    ctaSub:'Free forever. No account needed. Pick a language pair and start Day 1 right now.',
+    start:'Start learning', resume:'Continue', translator:'Translator', course:'30-day course',
+    translateFrom:'Translate from', translateTo:'Translate to', translateSignIn:'Sign in to translate',
+    modalNoAccount:'Progress saves on this device.', modalSignIn:'Sign in to sync progress',
+    close:'Close', pageLanguage:'Page language',
+    ctaSub:'Start your first lesson for free, without an account.',
   },
   fr: {
     navLanguages:'Langues', navFeatures:'Fonctionnalités', navHow:'Comment ça marche', navWho:'Qui',
     heroEyebrow:'PLATEFORME D\'APPRENTISSAGE DES LANGUES GRATUITE',
-    heroH1:'Apprenez une langue<br>depuis <em>là où</em><br>vous êtes déjà.',
-    heroSub:'Plus de 90 paires de langues. Cours structurés sur 30 jours. Vraies conversations. Le Cunning Linguist vous enseigne depuis votre langue natale — pas depuis l\'anglais.',
+    heroH1:'Apprenez une langue<br>à partir de <em>celle</em><br>que vous parlez.',
+    heroSub:'19 langues. 30 jours de leçons courtes autour de conversations du quotidien.',
     heroCta1:'Commencer gratuitement', heroCta2:'Voir les fonctionnalités',
-    heroFootnote:'Aucun compte requis. Choisissez une paire et commencez.',
+    heroFootnote:'Les cours sont accessibles sans compte. Connectez-vous pour traduire.',
     featEye:'CE QUE VOUS OBTENEZ', featLabel:'Tout ce qu\'il vous faut pour passer de zéro à la conversation.',
     pairsPickerLabel:'JE PARLE —',
     modalTitle:'Choisissez votre paire de langues', modalSrcLabel:'Je parle',
     modalTgtLabel:'Je veux apprendre', modalStartBtn:'Commencer →',
-    modalNoAccount:'<strong style="color:var(--cream)">Aucun compte nécessaire.</strong>',
-    ctaSub:'Gratuit pour toujours. Sans compte. Choisissez une paire et commencez le Jour 1 maintenant.',
+    start:'Commencer', resume:'Reprendre', translator:'Traducteur', course:'Cours de 30 jours',
+    translateFrom:'Langue de départ', translateTo:'Langue d’arrivée', translateSignIn:'Se connecter pour traduire',
+    modalNoAccount:'Votre progression est enregistrée sur cet appareil.', modalSignIn:'Se connecter pour synchroniser sa progression',
+    close:'Fermer', pageLanguage:'Langue du site',
+    ctaSub:'Commencez votre première leçon gratuitement, sans créer de compte.',
   },
   es: {
     navLanguages:'Idiomas', navFeatures:'Funciones', navHow:'Cómo funciona', navWho:'Quién',
     heroEyebrow:'PLATAFORMA DE APRENDIZAJE DE IDIOMAS GRATUITA',
-    heroH1:'Aprende idiomas<br>desde <em>donde</em><br>ya estás.',
-    heroSub:'Más de 90 pares de idiomas. Cursos estructurados de 30 días. Conversaciones reales. The Cunning Linguist te enseña desde tu idioma nativo — no desde el inglés.',
+    heroH1:'Aprende un idioma<br>a partir del que<br><em>ya hablas.</em>',
+    heroSub:'19 idiomas. 30 días de lecciones breves con conversaciones cotidianas.',
     heroCta1:'Empezar gratis', heroCta2:'Ver funciones',
-    heroFootnote:'Sin cuenta requerida. Elige un par y empieza.',
+    heroFootnote:'Puedes hacer los cursos sin una cuenta. Inicia sesión para traducir.',
     featEye:'LO QUE OBTIENES', featLabel:'Todo lo que necesitas para pasar de cero a la conversación.',
     pairsPickerLabel:'HABLO —',
     modalTitle:'Elige tu par de idiomas', modalSrcLabel:'Hablo',
     modalTgtLabel:'Quiero aprender', modalStartBtn:'Empezar →',
-    modalNoAccount:'<strong style="color:var(--cream)">No se necesita cuenta.</strong>',
-    ctaSub:'Gratis para siempre. Sin cuenta. Elige un par e inicia el Día 1 ahora mismo.',
+    start:'Empezar', resume:'Continuar', translator:'Traductor', course:'Curso de 30 días',
+    translateFrom:'Idioma de origen', translateTo:'Idioma de destino', translateSignIn:'Inicia sesión para traducir',
+    modalNoAccount:'Tu progreso se guarda en este dispositivo.', modalSignIn:'Inicia sesión para sincronizar tu progreso',
+    close:'Cerrar', pageLanguage:'Idioma de la página',
+    ctaSub:'Empieza tu primera lección gratis sin crear una cuenta.',
   },
   de: {
     navLanguages:'Sprachen', navFeatures:'Funktionen', navHow:'So funktioniert\'s', navWho:'Wer',
     heroEyebrow:'KOSTENLOSE SPRACHLERNPLATTFORM',
-    heroH1:'Sprachen lernen<br>von <em>dort</em><br>wo du bereits bist.',
-    heroSub:'Über 90 Sprachpaare. 30-Tage-Strukturkurse. Echte Gespräche. The Cunning Linguist lehrt dich aus deiner Muttersprache — nicht aus dem Englischen.',
+    heroH1:'Lerne eine neue<br>Sprache in deiner<br><em>eigenen.</em>',
+    heroSub:'19 Sprachen. 30 Tage mit kurzen Lektionen rund um Gespräche im Alltag.',
     heroCta1:'Kostenlos starten', heroCta2:'Funktionen ansehen',
-    heroFootnote:'Kein Konto erforderlich. Wähle ein Sprachpaar und leg los.',
+    heroFootnote:'Für die Kurse brauchst du kein Konto. Melde dich zum Übersetzen an.',
     featEye:'WAS DU BEKOMMST', featLabel:'Alles, was du brauchst, um von Null zu echten Gesprächen zu kommen.',
     pairsPickerLabel:'ICH SPRECHE —',
     modalTitle:'Wähle dein Sprachpaar', modalSrcLabel:'Ich spreche',
     modalTgtLabel:'Ich möchte lernen', modalStartBtn:'Starten →',
-    modalNoAccount:'<strong style="color:var(--cream)">Kein Konto erforderlich.</strong>',
-    ctaSub:'Für immer kostenlos. Kein Konto. Wähle ein Sprachpaar und starte Tag 1 jetzt.',
+    start:'Loslegen', resume:'Weiterlernen', translator:'Übersetzer', course:'30-Tage-Kurs',
+    translateFrom:'Ausgangssprache', translateTo:'Zielsprache', translateSignIn:'Zum Übersetzen anmelden',
+    modalNoAccount:'Dein Fortschritt wird auf diesem Gerät gespeichert.', modalSignIn:'Zum Synchronisieren anmelden',
+    close:'Schließen', pageLanguage:'Sprache der Website',
+    ctaSub:'Starte deine erste Lektion kostenlos und ohne Konto.',
   },
   it: {
     navLanguages:'Lingue', navFeatures:'Funzionalità', navHow:'Come funziona', navWho:'Chi',
     heroEyebrow:'PIATTAFORMA DI APPRENDIMENTO LINGUISTICO GRATUITA',
-    heroH1:'Impara le lingue<br>da <em>dove</em><br>sei già.',
-    heroSub:'Oltre 90 coppie di lingue. Corsi strutturati di 30 giorni. Conversazioni reali. The Cunning Linguist ti insegna dalla tua lingua madre — non dall\'inglese.',
+    heroH1:'Impara una lingua<br>partendo da quella<br>che <em>già parli.</em>',
+    heroSub:'19 lingue. 30 giorni di brevi lezioni basate su conversazioni quotidiane.',
     heroCta1:'Inizia gratuitamente', heroCta2:'Scopri le funzionalità',
-    heroFootnote:'Nessun account richiesto. Scegli una coppia e inizia.',
+    heroFootnote:'Per i corsi non serve un account. Accedi per tradurre.',
     featEye:'COSA OTTIENI', featLabel:'Tutto ciò di cui hai bisogno per passare da zero alla conversazione.',
     pairsPickerLabel:'PARLO —',
     modalTitle:'Scegli la tua coppia di lingue', modalSrcLabel:'Parlo',
     modalTgtLabel:'Voglio imparare', modalStartBtn:'Inizia →',
-    modalNoAccount:'<strong style="color:var(--cream)">Nessun account necessario.</strong>',
-    ctaSub:'Gratis per sempre. Nessun account. Scegli una coppia e inizia il Giorno 1 adesso.',
+    start:'Inizia', resume:'Riprendi', translator:'Traduttore', course:'Corso di 30 giorni',
+    translateFrom:'Lingua di partenza', translateTo:'Lingua di arrivo', translateSignIn:'Accedi per tradurre',
+    modalNoAccount:'I tuoi progressi vengono salvati su questo dispositivo.', modalSignIn:'Accedi per sincronizzare i progressi',
+    close:'Chiudi', pageLanguage:'Lingua del sito',
+    ctaSub:'Inizia la prima lezione gratis, senza creare un account.',
   },
   pt: {
     navLanguages:'Idiomas', navFeatures:'Funcionalidades', navHow:'Como funciona', navWho:'Quem',
     heroEyebrow:'PLATAFORMA GRATUITA DE APRENDIZADO DE IDIOMAS',
-    heroH1:'Aprenda idiomas<br>de <em>onde</em><br>você já está.',
-    heroSub:'Mais de 90 pares de idiomas. Cursos estruturados de 30 dias. Conversas reais. The Cunning Linguist te ensina a partir do seu idioma nativo — não do inglês.',
+    heroH1:'Aprenda um idioma<br>a partir do que você<br><em>já fala.</em>',
+    heroSub:'19 idiomas. 30 dias de aulas curtas com conversas do dia a dia.',
     heroCta1:'Começar gratuitamente', heroCta2:'Ver funcionalidades',
-    heroFootnote:'Sem conta necessária. Escolha um par e comece.',
+    heroFootnote:'Você pode fazer os cursos sem uma conta. Entre para traduzir.',
     featEye:'O QUE VOCÊ RECEBE', featLabel:'Tudo que você precisa para ir do zero à conversação.',
     pairsPickerLabel:'EU FALO —',
     modalTitle:'Escolha seu par de idiomas', modalSrcLabel:'Eu falo',
     modalTgtLabel:'Quero aprender', modalStartBtn:'Começar →',
-    modalNoAccount:'<strong style="color:var(--cream)">Sem conta necessária.</strong>',
-    ctaSub:'Grátis para sempre. Sem conta. Escolha um par e comece o Dia 1 agora.',
+    start:'Começar', resume:'Continuar', translator:'Tradutor', course:'Curso de 30 dias',
+    translateFrom:'Idioma de origem', translateTo:'Idioma de destino', translateSignIn:'Entrar para traduzir',
+    modalNoAccount:'Seu progresso fica salvo neste dispositivo.', modalSignIn:'Entre para sincronizar seu progresso',
+    close:'Fechar', pageLanguage:'Idioma do site',
+    ctaSub:'Comece sua primeira aula grátis, sem criar uma conta.',
   },
   nl: {
     navLanguages:'Talen', navFeatures:'Functies', navHow:'Hoe het werkt', navWho:'Wie',
     heroEyebrow:'GRATIS TAALLEERSYSTEEM',
-    heroH1:'Leer talen<br>vanuit <em>waar</em><br>je al bent.',
-    heroSub:'Meer dan 90 taalcombinaties. 30-daagse gestructureerde cursussen. Echte gesprekken. The Cunning Linguist leert je vanuit je moedertaal — niet vanuit het Engels.',
+    heroH1:'Leer een nieuwe taal<br>in een taal die je<br><em>al spreekt.</em>',
+    heroSub:'19 talen. 30 dagen met korte lessen over alledaagse gesprekken.',
     heroCta1:'Gratis beginnen', heroCta2:'Zie functies',
-    heroFootnote:'Geen account vereist. Kies een taalpaar en begin.',
+    heroFootnote:'Voor de cursussen heb je geen account nodig. Log in om te vertalen.',
     featEye:'WAT JE KRIJGT', featLabel:'Alles wat je nodig hebt om van nul naar gesprek te gaan.',
     pairsPickerLabel:'IK SPREEK —',
     modalTitle:'Kies je taalpaar', modalSrcLabel:'Ik spreek',
     modalTgtLabel:'Ik wil leren', modalStartBtn:'Beginnen →',
-    modalNoAccount:'<strong style="color:var(--cream)">Geen account nodig.</strong>',
-    ctaSub:'Altijd gratis. Geen account. Kies een taalpaar en begin Dag 1 nu.',
+    start:'Beginnen', resume:'Doorgaan', translator:'Vertaler', course:'Cursus van 30 dagen',
+    translateFrom:'Brontaal', translateTo:'Doeltaal', translateSignIn:'Log in om te vertalen',
+    modalNoAccount:'Je voortgang wordt op dit apparaat opgeslagen.', modalSignIn:'Log in om je voortgang te synchroniseren',
+    close:'Sluiten', pageLanguage:'Taal van de website',
+    ctaSub:'Start je eerste les gratis, zonder account.',
   },
   ru: {
     navLanguages:'Языки', navFeatures:'Функции', navHow:'Как это работает', navWho:'Кто',
     heroEyebrow:'БЕСПЛАТНАЯ ПЛАТФОРМА ДЛЯ ИЗУЧЕНИЯ ЯЗЫКОВ',
-    heroH1:'Учите языки<br>с <em>той точки</em><br>где вы уже находитесь.',
-    heroSub:'Более 90 языковых пар. Структурированные 30-дневные курсы. Реальные разговоры. The Cunning Linguist обучает вас на вашем родном языке — не через английский.',
+    heroH1:'Учите новый язык<br>на том, которым<br>уже <em>владеете.</em>',
+    heroSub:'19 языков. 30 дней коротких уроков с диалогами из повседневной жизни.',
     heroCta1:'Начать бесплатно', heroCta2:'Смотреть функции',
-    heroFootnote:'Аккаунт не нужен. Выберите пару и начните.',
+    heroFootnote:'Курсы доступны без аккаунта. Для перевода войдите в аккаунт.',
     featEye:'ЧТО ВЫ ПОЛУЧАЕТЕ', featLabel:'Всё необходимое, чтобы перейти от нуля к разговору.',
     pairsPickerLabel:'Я ГОВОРЮ —',
     modalTitle:'Выберите языковую пару', modalSrcLabel:'Я говорю',
     modalTgtLabel:'Хочу изучить', modalStartBtn:'Начать →',
-    modalNoAccount:'<strong style="color:var(--cream)">Аккаунт не нужен.</strong>',
-    ctaSub:'Бесплатно навсегда. Без аккаунта. Выберите пару и начните День 1 прямо сейчас.',
+    start:'Начать', resume:'Продолжить', translator:'Переводчик', course:'Курс на 30 дней',
+    translateFrom:'С какого языка', translateTo:'На какой язык', translateSignIn:'Войти для перевода',
+    modalNoAccount:'Прогресс сохраняется на этом устройстве.', modalSignIn:'Войдите, чтобы синхронизировать прогресс',
+    close:'Закрыть', pageLanguage:'Язык сайта',
+    ctaSub:'Начните первый урок бесплатно и без регистрации.',
   },
   zh: {
     navLanguages:'语言', navFeatures:'功能', navHow:'使用方法', navWho:'关于',
     heroEyebrow:'免费语言学习平台',
-    heroH1:'从<em>你现在</em><br>所在的位置<br>学习语言。',
-    heroSub:'90多个语言对。30天结构化课程。真实对话。The Cunning Linguist以您的母语教学——不通过英语。',
+    heroH1:'用你<em>熟悉的语言</em><br>学一门新语言。',
+    heroSub:'19 种语言，30 天短课，带你练习日常对话。',
     heroCta1:'免费开始', heroCta2:'查看功能',
-    heroFootnote:'无需账户。选择语言对即可开始。',
+    heroFootnote:'学习课程无需账户。使用翻译功能需先登录。',
     featEye:'您将获得', featLabel:'从零到对话所需的一切。',
     pairsPickerLabel:'我说 —',
     modalTitle:'选择您的语言对', modalSrcLabel:'我说',
     modalTgtLabel:'我想学', modalStartBtn:'开始 →',
-    modalNoAccount:'<strong style="color:var(--cream)">无需账户。</strong>',
-    ctaSub:'永久免费。无需账户。选择语言对，立即开始第1天。',
+    start:'开始学习', resume:'继续学习', translator:'翻译', course:'30 天课程',
+    translateFrom:'源语言', translateTo:'目标语言', translateSignIn:'登录后使用翻译功能',
+    modalNoAccount:'学习进度会保存在此设备上。', modalSignIn:'登录以同步学习进度',
+    close:'关闭', pageLanguage:'页面语言',
+    ctaSub:'无需注册，即可免费开始第一课。',
   },
   ar: {
     navLanguages:'اللغات', navFeatures:'الميزات', navHow:'كيف يعمل', navWho:'من نحن',
     heroEyebrow:'منصة تعلم اللغات المجانية',
-    heroH1:'تعلم اللغات<br>من <em>حيث</em><br>أنت الآن.',
-    heroSub:'أكثر من 90 زوج لغوي. دورات منظمة لمدة 30 يومًا. محادثات حقيقية. يُعلمك The Cunning Linguist بلغتك الأم — لا بالإنجليزية.',
+    heroH1:'تعلّم لغة جديدة<br>بلغة <em>تتحدثها</em><br>بالفعل.',
+    heroSub:'19 لغة. دروس قصيرة على مدى 30 يومًا تتدرّب فيها على المحادثات اليومية.',
     heroCta1:'ابدأ مجانًا', heroCta2:'اكتشف الميزات',
-    heroFootnote:'لا حساب مطلوب. اختر زوجًا لغويًا وابدأ.',
+    heroFootnote:'لا تحتاج إلى حساب للدراسة. سجّل الدخول لاستخدام المترجم.',
     featEye:'ما ستحصل عليه', featLabel:'كل ما تحتاجه للانتقال من الصفر إلى المحادثة.',
     pairsPickerLabel:'أتحدث —',
     modalTitle:'اختر زوجك اللغوي', modalSrcLabel:'أتحدث',
     modalTgtLabel:'أريد تعلم', modalStartBtn:'ابدأ →',
-    modalNoAccount:'<strong style="color:var(--cream)">لا حساب مطلوب.</strong>',
-    ctaSub:'مجاني للأبد. بدون حساب. اختر زوجًا لغويًا وابدأ اليوم الأول الآن.',
+    start:'ابدأ التعلّم', resume:'متابعة', translator:'المترجم', course:'دورة مدتها 30 يومًا',
+    translateFrom:'ترجمة من', translateTo:'ترجمة إلى', translateSignIn:'سجّل الدخول للترجمة',
+    modalNoAccount:'يُحفظ تقدّمك على هذا الجهاز.', modalSignIn:'سجّل الدخول لمزامنة تقدّمك',
+    close:'إغلاق', pageLanguage:'لغة الموقع',
+    ctaSub:'ابدأ درسك الأول مجانًا دون إنشاء حساب.',
   },
   hi: {
     navLanguages:'भाषाएँ', navFeatures:'सुविधाएँ', navHow:'यह कैसे काम करता है', navWho:'कौन',
     heroEyebrow:'मुफ़्त भाषा सीखने का मंच',
-    heroH1:'भाषाएँ सीखें<br><em>जहाँ से</em><br>आप पहले से हैं।',
-    heroSub:'90+ भाषा जोड़े। 30-दिवसीय संरचित पाठ्यक्रम। असली बातचीत। The Cunning Linguist आपको आपकी मातृभाषा से सिखाता है — अंग्रेजी से नहीं।',
+    heroH1:'जो भाषा आप<br><em>पहले से जानते हैं,</em><br>उसी में नई भाषा सीखें।',
+    heroSub:'19 भाषाएँ। 30 दिनों तक छोटे-छोटे पाठों के साथ रोज़मर्रा की बातचीत का अभ्यास करें।',
     heroCta1:'मुफ़्त शुरू करें', heroCta2:'सुविधाएँ देखें',
-    heroFootnote:'कोई खाता आवश्यक नहीं। एक जोड़ी चुनें और शुरू करें।',
+    heroFootnote:'कोर्स के लिए खाते की ज़रूरत नहीं है। अनुवाद करने के लिए साइन इन करें।',
     featEye:'आपको क्या मिलेगा', featLabel:'शून्य से बातचीत तक पहुँचने के लिए आपको जो चाहिए सब कुछ।',
     pairsPickerLabel:'मैं बोलता हूँ —',
     modalTitle:'अपनी भाषा जोड़ी चुनें', modalSrcLabel:'मैं बोलता हूँ',
     modalTgtLabel:'मैं सीखना चाहता हूँ', modalStartBtn:'शुरू करें →',
-    modalNoAccount:'<strong style="color:var(--cream)">कोई खाता आवश्यक नहीं।</strong>',
-    ctaSub:'हमेशा मुफ़्त। कोई खाता नहीं। एक जोड़ी चुनें और अभी दिन 1 शुरू करें।',
+    start:'सीखना शुरू करें', resume:'जारी रखें', translator:'अनुवादक', course:'30 दिन का कोर्स',
+    translateFrom:'किस भाषा से', translateTo:'किस भाषा में', translateSignIn:'अनुवाद करने के लिए साइन इन करें',
+    modalNoAccount:'आपकी प्रगति इस डिवाइस पर सेव होती है।', modalSignIn:'प्रगति सिंक करने के लिए साइन इन करें',
+    close:'बंद करें', pageLanguage:'वेबसाइट की भाषा',
+    ctaSub:'बिना खाता बनाए अपना पहला पाठ मुफ़्त में शुरू करें।',
   },
   tr: {
     navLanguages:'Diller', navFeatures:'Özellikler', navHow:'Nasıl çalışır', navWho:'Kim',
     heroEyebrow:'ÜCRETSİZ DİL ÖĞRENME PLATFORMU',
-    heroH1:'Dilleri<br><em>bulunduğun yerden</em><br>öğren.',
-    heroSub:'90\'dan fazla dil çifti. 30 günlük yapılandırılmış kurslar. Gerçek konuşmalar. The Cunning Linguist seni kendi ana dilinden öğretiyor — İngilizce üzerinden değil.',
+    heroH1:'Bildiğin bir dilde<br><em>yeni bir dil</em> öğren.',
+    heroSub:'19 dil. 30 gün boyunca kısa derslerle günlük konuşma pratiği yap.',
     heroCta1:'Ücretsiz başla', heroCta2:'Özellikleri gör',
-    heroFootnote:'Hesap gerekmez. Bir dil çifti seç ve başla.',
+    heroFootnote:'Kurslar için hesap gerekmez. Çeviri yapmak için giriş yap.',
     featEye:'NE ALACAKSIN', featLabel:'Sıfırdan konuşmaya geçmek için ihtiyacın olan her şey.',
     pairsPickerLabel:'KONUŞTUĞUM DİL —',
     modalTitle:'Dil çiftini seç', modalSrcLabel:'Konuştuğum dil',
     modalTgtLabel:'Öğrenmek istiyorum', modalStartBtn:'Başla →',
-    modalNoAccount:'<strong style="color:var(--cream)">Hesap gerekmez.</strong>',
-    ctaSub:'Sonsuza kadar ücretsiz. Hesap yok. Bir dil çifti seç ve 1. günü şimdi başlat.',
+    start:'Başla', resume:'Devam et', translator:'Çevirmen', course:'30 günlük kurs',
+    translateFrom:'Kaynak dil', translateTo:'Hedef dil', translateSignIn:'Çeviri yapmak için giriş yap',
+    modalNoAccount:'İlerlemen bu cihaza kaydedilir.', modalSignIn:'İlerlemeni eşitlemek için giriş yap',
+    close:'Kapat', pageLanguage:'Site dili',
+    ctaSub:'Hesap oluşturmadan ilk dersine ücretsiz başla.',
   },
   ja: {
     navLanguages:'言語', navFeatures:'機能', navHow:'使い方', navWho:'について',
     heroEyebrow:'無料語学学習プラットフォーム',
-    heroH1:'すでにいる<br><em>場所から</em><br>言語を学ぼう。',
-    heroSub:'90以上の言語ペア。30日間の体系的コース。リアルな会話。The Cunning Linguistはあなたの母語から教えます — 英語を介さずに。',
+    heroH1:'<em>使い慣れた言葉</em>で<br>新しい言語を学ぼう。',
+    heroSub:'19言語に対応。30日間の短いレッスンで、日常会話を練習しましょう。',
     heroCta1:'無料で始める', heroCta2:'機能を見る',
-    heroFootnote:'アカウント不要。言語ペアを選んですぐ始めましょう。',
+    heroFootnote:'コースの受講にアカウントは不要です。翻訳にはログインが必要です。',
     featEye:'得られるもの', featLabel:'ゼロから会話まで必要なすべてが揃っています。',
     pairsPickerLabel:'話す言語 —',
     modalTitle:'言語ペアを選択', modalSrcLabel:'話す言語',
     modalTgtLabel:'学びたい言語', modalStartBtn:'始める →',
-    modalNoAccount:'<strong style="color:var(--cream)">アカウント不要。</strong>',
-    ctaSub:'ずっと無料。アカウント不要。言語ペアを選んで今すぐ1日目を始めましょう。',
+    start:'学習を始める', resume:'再開する', translator:'翻訳', course:'30日間のコース',
+    translateFrom:'翻訳元の言語', translateTo:'翻訳先の言語', translateSignIn:'ログインして翻訳する',
+    modalNoAccount:'学習の進み具合はこの端末に保存されます。', modalSignIn:'ログインして学習状況を同期',
+    close:'閉じる', pageLanguage:'表示言語',
+    ctaSub:'アカウントを作成せずに、無料で最初のレッスンを始められます。',
   },
   ko: {
     navLanguages:'언어', navFeatures:'기능', navHow:'사용 방법', navWho:'소개',
     heroEyebrow:'무료 언어 학습 플랫폼',
-    heroH1:'지금 있는<br><em>곳에서</em><br>언어를 배우세요.',
-    heroSub:'90개 이상의 언어 쌍. 30일 구조화 코스. 실제 대화. The Cunning Linguist는 영어가 아닌 모국어로 가르칩니다.',
+    heroH1:'<em>익숙한 언어</em>로<br>새로운 언어를<br>배워 보세요.',
+    heroSub:'19개 언어를 지원해요. 30일 동안 짧은 수업으로 일상 대화를 연습해 보세요.',
     heroCta1:'무료로 시작', heroCta2:'기능 보기',
-    heroFootnote:'계정 불필요. 언어 쌍을 선택하고 시작하세요.',
+    heroFootnote:'강좌는 계정 없이 이용할 수 있어요. 번역하려면 로그인하세요.',
     featEye:'받게 되는 것', featLabel:'제로에서 대화까지 필요한 모든 것.',
     pairsPickerLabel:'내가 말하는 언어 —',
     modalTitle:'언어 쌍 선택', modalSrcLabel:'나의 언어',
     modalTgtLabel:'배우고 싶은 언어', modalStartBtn:'시작하기 →',
-    modalNoAccount:'<strong style="color:var(--cream)">계정이 필요 없습니다.</strong>',
-    ctaSub:'영원히 무료. 계정 없이. 언어 쌍을 선택하고 지금 1일차를 시작하세요.',
+    start:'학습 시작', resume:'이어서 학습', translator:'번역기', course:'30일 과정',
+    translateFrom:'원문 언어', translateTo:'번역할 언어', translateSignIn:'로그인하고 번역하기',
+    modalNoAccount:'학습 진도는 이 기기에 저장됩니다.', modalSignIn:'로그인하여 학습 진도 동기화',
+    close:'닫기', pageLanguage:'표시 언어',
+    ctaSub:'계정 없이 첫 수업을 무료로 시작하세요.',
   },
   el: {
     navLanguages:'Γλώσσες', navFeatures:'Χαρακτηριστικά', navHow:'Πώς λειτουργεί', navWho:'Ποιος',
     heroEyebrow:'ΔΩΡΕΑΝ ΠΛΑΤΦΟΡΜΑ ΕΚΜΑΘΗΣΗΣ ΓΛΩΣΣΩΝ',
-    heroH1:'Μάθε γλώσσες<br>από <em>εκεί</em><br>που ήδη είσαι.',
-    heroSub:'Πάνω από 90 γλωσσικά ζεύγη. Δομημένα μαθήματα 30 ημερών. Πραγματικές συνομιλίες. Το The Cunning Linguist σε διδάσκει στη μητρική σου γλώσσα — όχι μέσω Αγγλικών.',
+    heroH1:'Μάθε μια νέα γλώσσα<br>σε μια γλώσσα που<br><em>ήδη μιλάς.</em>',
+    heroSub:'19 γλώσσες. 30 μέρες με σύντομα μαθήματα βασισμένα σε καθημερινούς διαλόγους.',
     heroCta1:'Ξεκίνα δωρεάν', heroCta2:'Δες τα χαρακτηριστικά',
-    heroFootnote:'Δεν χρειάζεται λογαριασμός. Επίλεξε ένα ζεύγος και ξεκίνα.',
+    heroFootnote:'Τα μαθήματα είναι διαθέσιμα χωρίς λογαριασμό. Συνδέσου για να κάνεις μετάφραση.',
     featEye:'ΤΙ ΠΑΙΡΝΕΙΣ', featLabel:'Όλα όσα χρειάζεσαι για να πας από το μηδέν στη συνομιλία.',
     pairsPickerLabel:'ΜΙΛΏ —',
     modalTitle:'Επίλεξε το γλωσσικό σου ζεύγος', modalSrcLabel:'Μιλώ',
     modalTgtLabel:'Θέλω να μάθω', modalStartBtn:'Ξεκίνα →',
-    modalNoAccount:'<strong style="color:var(--cream)">Δεν χρειάζεται λογαριασμός.</strong>',
-    ctaSub:'Δωρεάν για πάντα. Χωρίς λογαριασμό. Επίλεξε ένα ζεύγος και ξεκίνα την Ημέρα 1 τώρα.',
+    start:'Ξεκίνα', resume:'Συνέχισε', translator:'Μεταφραστής', course:'Πρόγραμμα 30 ημερών',
+    translateFrom:'Μετάφραση από', translateTo:'Μετάφραση σε', translateSignIn:'Συνδέσου για να μεταφράσεις',
+    modalNoAccount:'Η πρόοδός σου αποθηκεύεται σε αυτή τη συσκευή.', modalSignIn:'Συνδέσου για να συγχρονίσεις την πρόοδό σου',
+    close:'Κλείσιμο', pageLanguage:'Γλώσσα σελίδας',
+    ctaSub:'Ξεκίνα το πρώτο σου μάθημα δωρεάν, χωρίς λογαριασμό.',
   },
   sq: {
     navLanguages:'Gjuhët', navFeatures:'Veçoritë', navHow:'Si funksionon', navWho:'Kush',
     heroEyebrow:'PLATFORMË FALAS PËR MËSIMIN E GJUHËVE',
-    heroH1:'Mëso gjuhë<br>nga <em>ku</em><br>ndodhesh tashmë.',
-    heroSub:'Mbi 90 çifte gjuhësh. Kurse të strukturuara 30-ditore. Biseda të vërteta. The Cunning Linguist të mëson nga gjuha jote amtare — jo nga anglishtja.',
+    heroH1:'Mëso një gjuhë të re<br>në një gjuhë që<br><em>e flet tashmë.</em>',
+    heroSub:'19 gjuhë. 30 ditë me mësime të shkurtra të bazuara në biseda të përditshme.',
     heroCta1:'Fillo falas', heroCta2:'Shiko veçoritë',
-    heroFootnote:'Nuk kërkohet llogari. Zgjidh një çift dhe fillo.',
+    heroFootnote:'Për kurset nuk të duhet llogari. Hyr në llogari për të përkthyer.',
     featEye:'ÇKA MERR', featLabel:'Gjithçka që të duhet për të shkuar nga zero në bisedë.',
     pairsPickerLabel:'FLAS —',
     modalTitle:'Zgjidh çiftin tënd të gjuhëve', modalSrcLabel:'Flas',
     modalTgtLabel:'Dua të mësoj', modalStartBtn:'Fillo →',
-    modalNoAccount:'<strong style="color:var(--cream)">Nuk kërkohet llogari.</strong>',
-    ctaSub:'Falas përgjithmonë. Pa llogari. Zgjidh një çift dhe fillo Ditën 1 tani.',
+    start:'Fillo', resume:'Vazhdo', translator:'Përkthyes', course:'Kurs 30-ditor',
+    translateFrom:'Gjuha e origjinalit', translateTo:'Gjuha e përkthimit', translateSignIn:'Hyr për të përkthyer',
+    modalNoAccount:'Përparimi yt ruhet në këtë pajisje.', modalSignIn:'Hyr për të sinkronizuar përparimin tënd',
+    close:'Mbyll', pageLanguage:'Gjuha e faqes',
+    ctaSub:'Fillo mësimin e parë falas, pa krijuar llogari.',
   },
   pl: {
     navLanguages:'Języki', navFeatures:'Funkcje', navHow:'Jak to działa', navWho:'Kim jesteśmy',
     heroEyebrow:'DARMOWA PLATFORMA DO NAUKI JĘZYKÓW',
-    heroH1:'Ucz się języków<br>od <em>miejsca</em><br>w którym już jesteś.',
-    heroSub:'Ponad 90 par językowych. 30-dniowe kursy. Prawdziwe rozmowy. The Cunning Linguist uczy cię od twojego ojczystego języka — nie od angielskiego.',
+    heroH1:'Ucz się nowego<br>języka w języku,<br>który <em>już znasz.</em>',
+    heroSub:'19 języków. 30 dni krótkich lekcji opartych na codziennych rozmowach.',
     heroCta1:'Zacznij za darmo', heroCta2:'Zobacz funkcje',
-    heroFootnote:'Bez konta. Wybierz parę i zacznij.',
+    heroFootnote:'Z kursów możesz korzystać bez konta. Zaloguj się, aby tłumaczyć.',
     featEye:'CO OTRZYMUJESZ', featLabel:'Wszystko, czego potrzebujesz, żeby przejść od zera do rozmowy.',
     pairsPickerLabel:'MÓWIĘ —',
     modalTitle:'Wybierz parę językową', modalSrcLabel:'Mówię',
     modalTgtLabel:'Chcę nauczyć się', modalStartBtn:'Zacznij →',
-    modalNoAccount:'<strong style="color:var(--cream)">Bez konta.</strong>',
-    ctaSub:'Zawsze za darmo. Bez konta. Wybierz parę i zacznij dzień 1 teraz.',
+    start:'Zacznij naukę', resume:'Kontynuuj', translator:'Tłumacz', course:'Kurs 30-dniowy',
+    translateFrom:'Przetłumacz z języka', translateTo:'Przetłumacz na język', translateSignIn:'Zaloguj się, aby tłumaczyć',
+    modalNoAccount:'Postępy zapisują się na tym urządzeniu.', modalSignIn:'Zaloguj się, aby synchronizować postępy',
+    close:'Zamknij', pageLanguage:'Język strony',
+    ctaSub:'Zacznij pierwszą lekcję za darmo, bez zakładania konta.',
   },
   th: {
     navLanguages:'ภาษา', navFeatures:'คุณสมบัติ', navHow:'วิธีการใช้', navWho:'เกี่ยวกับ',
     heroEyebrow:'แพลตฟอร์มเรียนภาษาฟรี',
-    heroH1:'เรียนภาษา<br>จาก<em>จุดที่คุณ</em><br>อยู่ตอนนี้',
-    heroSub:'คู่ภาษากว่า 90 คู่ หลักสูตร 30 วัน บทสนทนาจริง The Cunning Linguist สอนคุณจากภาษาแม่ของคุณ — ไม่ใช่ภาษาอังกฤษ',
+    heroH1:'เรียนภาษาใหม่<br>ด้วยภาษาที่คุณ<br><em>พูดได้อยู่แล้ว</em>',
+    heroSub:'รองรับ 19 ภาษา ฝึกบทสนทนาในชีวิตประจำวันด้วยบทเรียนสั้น ๆ ตลอด 30 วัน',
     heroCta1:'เริ่มเรียนฟรี', heroCta2:'ดูคุณสมบัติ',
-    heroFootnote:'ไม่ต้องสมัครสมาชิก เลือกคู่ภาษาแล้วเริ่มได้เลย',
+    heroFootnote:'เรียนได้โดยไม่ต้องมีบัญชี กรุณาเข้าสู่ระบบเพื่อใช้เครื่องมือแปลภาษา',
     featEye:'สิ่งที่คุณจะได้รับ', featLabel:'ทุกสิ่งที่คุณต้องการเพื่อก้าวจากศูนย์สู่การสนทนา',
     pairsPickerLabel:'ฉันพูด —',
     modalTitle:'เลือกคู่ภาษาของคุณ', modalSrcLabel:'ฉันพูด',
     modalTgtLabel:'ฉันต้องการเรียน', modalStartBtn:'เริ่ม →',
-    modalNoAccount:'<strong style="color:var(--cream)">ไม่ต้องสมัครสมาชิก</strong>',
-    ctaSub:'ฟรีตลอดชีพ ไม่ต้องมีบัญชี เลือกคู่ภาษาแล้วเริ่มวันที่ 1 ตอนนี้เลย',
+    start:'เริ่มเรียน', resume:'เรียนต่อ', translator:'ตัวแปลภาษา', course:'หลักสูตร 30 วัน',
+    translateFrom:'แปลจากภาษา', translateTo:'แปลเป็นภาษา', translateSignIn:'เข้าสู่ระบบเพื่อแปลภาษา',
+    modalNoAccount:'ระบบจะบันทึกความคืบหน้าไว้ในอุปกรณ์นี้', modalSignIn:'เข้าสู่ระบบเพื่อซิงค์ความคืบหน้า',
+    close:'ปิด', pageLanguage:'ภาษาของเว็บไซต์',
+    ctaSub:'เริ่มบทเรียนแรกฟรีโดยไม่ต้องสร้างบัญชี',
   },
   sw: {
     navLanguages:'Lugha', navFeatures:'Vipengele', navHow:'Jinsi inavyofanya kazi', navWho:'Kuhusu',
     heroEyebrow:'JUKWAA LA BURE LA KUJIFUNZA LUGHA',
-    heroH1:'Jifunze lugha<br>kutoka <em>mahali</em><br>ulipo tayari.',
-    heroSub:'Zaidi ya jozi 90 za lugha. Kozi za siku 30 zilizopangwa. Mazungumzo ya kweli. The Cunning Linguist anakufundisha kutoka lugha yako ya asili — si kwa Kiingereza.',
+    heroH1:'Jifunze lugha mpya<br>kwa lugha ambayo<br><em>tayari unaizungumza.</em>',
+    heroSub:'Lugha 19. Masomo mafupi ya siku 30 yanayotokana na mazungumzo ya kila siku.',
     heroCta1:'Anza Bure', heroCta2:'Ona Vipengele',
-    heroFootnote:'Hakuna akaunti inayohitajika. Chagua jozi na uanze.',
+    heroFootnote:'Huhitaji akaunti kwa ajili ya kozi. Ingia ili kutafsiri.',
     featEye:'UTAKACHOPATA', featLabel:'Kila kitu unachohitaji kwenda kutoka sifuri hadi mazungumzo.',
     pairsPickerLabel:'NAZUNGUMZA —',
     modalTitle:'Chagua jozi yako ya lugha', modalSrcLabel:'Nazungumza',
     modalTgtLabel:'Nataka kujifunza', modalStartBtn:'Anza →',
-    modalNoAccount:'<strong style="color:var(--cream)">Hakuna akaunti inayohitajika.</strong>',
-    ctaSub:'Bure milele. Bila akaunti. Chagua jozi ya lugha na uanze Siku ya 1 sasa.',
+    start:'Anza kujifunza', resume:'Endelea', translator:'Mtafsiri', course:'Kozi ya siku 30',
+    translateFrom:'Tafsiri kutoka', translateTo:'Tafsiri kwenda', translateSignIn:'Ingia ili kutafsiri',
+    modalNoAccount:'Maendeleo yako yanahifadhiwa kwenye kifaa hiki.', modalSignIn:'Ingia ili kusawazisha maendeleo yako',
+    close:'Funga', pageLanguage:'Lugha ya tovuti',
+    ctaSub:'Anza somo lako la kwanza bila malipo na bila kufungua akaunti.',
   },
   vi: {
     navLanguages:'Ngôn ngữ', navFeatures:'Tính năng', navHow:'Cách hoạt động', navWho:'Về chúng tôi',
     heroEyebrow:'NỀN TẢNG HỌC NGÔN NGỮ MIỄN PHÍ',
-    heroH1:'Học ngôn ngữ<br>từ <em>nơi</em><br>bạn đang đứng.',
-    heroSub:'Hơn 90 cặp ngôn ngữ. Khóa học 30 ngày có cấu trúc. Hội thoại thực tế. The Cunning Linguist dạy bạn từ ngôn ngữ mẹ đẻ — không qua tiếng Anh.',
+    heroH1:'Học ngôn ngữ mới<br>bằng thứ tiếng bạn<br><em>đã biết.</em>',
+    heroSub:'19 ngôn ngữ. Luyện hội thoại hằng ngày qua các bài học ngắn trong 30 ngày.',
     heroCta1:'Bắt đầu miễn phí', heroCta2:'Xem tính năng',
-    heroFootnote:'Không cần tài khoản. Chọn cặp ngôn ngữ và bắt đầu.',
+    heroFootnote:'Bạn có thể học mà không cần tài khoản. Đăng nhập để dịch.',
     featEye:'BẠN SẼ NHẬN ĐƯỢC', featLabel:'Mọi thứ bạn cần để đi từ con số không đến hội thoại.',
     pairsPickerLabel:'TÔI NÓI —',
     modalTitle:'Chọn cặp ngôn ngữ của bạn', modalSrcLabel:'Tôi nói',
     modalTgtLabel:'Tôi muốn học', modalStartBtn:'Bắt đầu →',
-    modalNoAccount:'<strong style="color:var(--cream)">Không cần tài khoản.</strong>',
-    ctaSub:'Miễn phí mãi mãi. Không cần tài khoản. Chọn một cặp và bắt đầu Ngày 1 ngay bây giờ.',
+    start:'Bắt đầu học', resume:'Học tiếp', translator:'Dịch thuật', course:'Khóa học 30 ngày',
+    translateFrom:'Dịch từ', translateTo:'Dịch sang', translateSignIn:'Đăng nhập để dịch',
+    modalNoAccount:'Tiến độ học được lưu trên thiết bị này.', modalSignIn:'Đăng nhập để đồng bộ tiến độ học',
+    close:'Đóng', pageLanguage:'Ngôn ngữ trang web',
+    ctaSub:'Bắt đầu bài học đầu tiên miễn phí mà không cần tạo tài khoản.',
   },
   id: {
     navLanguages:'Bahasa', navFeatures:'Fitur', navHow:'Cara kerja', navWho:'Tentang',
     heroEyebrow:'PLATFORM BELAJAR BAHASA GRATIS',
-    heroH1:'Pelajari bahasa<br>dari <em>tempat</em><br>kamu berada sekarang.',
-    heroSub:'Lebih dari 90 pasangan bahasa. Kursus terstruktur 30 hari. Percakapan nyata. The Cunning Linguist mengajarkanmu dari bahasa ibumu — bukan dari bahasa Inggris.',
+    heroH1:'Pelajari bahasa baru<br>dengan bahasa yang<br><em>sudah kamu kuasai.</em>',
+    heroSub:'19 bahasa. Latih percakapan sehari-hari lewat pelajaran singkat selama 30 hari.',
     heroCta1:'Mulai Gratis', heroCta2:'Lihat Fitur',
-    heroFootnote:'Tidak perlu akun. Pilih pasangan bahasa dan mulai.',
+    heroFootnote:'Kamu bisa mengikuti kursus tanpa akun. Masuk untuk menerjemahkan.',
     featEye:'APA YANG KAMU DAPATKAN', featLabel:'Semua yang kamu butuhkan untuk pergi dari nol ke percakapan.',
     pairsPickerLabel:'SAYA BERBICARA —',
     modalTitle:'Pilih pasangan bahasamu', modalSrcLabel:'Saya berbicara',
     modalTgtLabel:'Saya ingin belajar', modalStartBtn:'Mulai →',
-    modalNoAccount:'<strong style="color:var(--cream)">Tidak perlu akun.</strong>',
-    ctaSub:'Gratis selamanya. Tanpa akun. Pilih pasangan bahasa dan mulai Hari 1 sekarang.',
+    start:'Mulai belajar', resume:'Lanjutkan', translator:'Penerjemah', course:'Kursus 30 hari',
+    translateFrom:'Terjemahkan dari', translateTo:'Terjemahkan ke', translateSignIn:'Masuk untuk menerjemahkan',
+    modalNoAccount:'Progres belajarmu disimpan di perangkat ini.', modalSignIn:'Masuk untuk menyinkronkan progres belajar',
+    close:'Tutup', pageLanguage:'Bahasa situs',
+    ctaSub:'Mulai pelajaran pertamamu secara gratis tanpa membuat akun.',
   },
 };
 
 const SUPP_STRINGS = {
   en: {
     scaleH:`The language you learn <em>from</em><br>changes everything.`,
-    scaleSub:`Every app teaches you French. Almost none teach you French <em>from Spanish</em>. The native-language context is what makes vocabulary stick.`,
+    scaleSub:`Speak Spanish and want to learn French? See French phrases explained <em>in Spanish</em> so you can connect new words to ones you know.`,
     problemEye:`THE PROBLEM WITH LANGUAGE LEARNING`,
     prob1:`<strong>Duolingo and competitors are English-first</strong> — even when you're a Spanish speaker learning French, you're routed through English definitions.`,
-    prob2:`<strong>Vocabulary without context doesn't stick</strong> — isolated word drills miss the grammatical bridges that actually build fluency.`,
+    prob2:`<strong>Words are easier to remember in context.</strong> A sentence shows you how to use a new word in conversation.`,
     prob3:`<strong>Conversations are what matter</strong> — but most apps skip real-world scenarios like cafés, airports, and workplaces until you're "advanced enough."`,
     prob4:`<strong>There's no path</strong> — random lessons without a 30-day structure leave most learners stuck at "bonjour" for six months.`,
     contrastA:`Without native context, you're always translating.`,
     contrastB:`With The Cunning Linguist, you think in the language.`,
     fc1Title:`30-Day Structured Courses`,
-    fc1Body:`A guided path from Day 1 to confident conversation. 350+ vocabulary items, grammar anchors, and daily milestones — for every language pair.`,
+    fc1Body:`Each day adds new words and phrases to the ones you already know.`,
     fc2Title:`Spaced Repetition Flashcards`,
     fc2Body:`The proven science of memory. Cards surface when you're about to forget them. Flip direction adapts based on whether you're learning to or from a language.`,
     fc3Title:`Real Conversation Scenarios`,
-    fc3Body:`8+ scenarios per pair: café, hotel, airport, métro, restaurant, workplace, and more. With per-line audio so you can hear every response.`,
-    fc4Title:`90 Language Pairs — Any to Any`,
-    fc4Body:`French → Spanish. Portuguese → Italian. Korean → Japanese. Learn in any direction. Not just English-first. Native-language instruction throughout.`,
-    pairsH2:`Any language.<br>Any direction.`,
-    pairsSubText:`Learn from your native language — not through English as an intermediary.`,
+    fc3Body:`Practice ordering coffee, checking in at a hotel or asking for directions. Listen to both sides of the conversation.`,
+    fc4Title:`19 languages`,
+    fc4Body:`Learn Spanish in French, Italian in Portuguese or Japanese in Korean.`,
+    pairsH2:`What do you<br>want to learn?`,
+    pairsSubText:`Choose a language you speak to see available courses.`,
     howEye:`HOW IT WORKS`,
     howH2:`Three steps.<br>Thirty days.<br><em style="color:var(--gold)">Real fluency.</em>`,
     step1Title:`Pick your language pair`,
     step1Body:`Choose your native language and the one you want to learn. No sign-up required — start immediately from any device.`,
     step2Title:`Follow the 30-day path`,
-    step2Body:`Daily lessons build on each other. Vocab, grammar anchors, quizzes, and conversation scenarios — all in your native language frame.`,
+    step2Body:`Build on yesterday’s lesson with vocabulary, grammar, quizzes and conversations.`,
     step3Title:`Practice until it sticks`,
     step3Body:`Spaced repetition surfaces cards when you're about to forget. Conversation mode lets you work through realistic scenarios with audio on every line.`,
     ctaH2:`The world speaks more than <em>one</em> language.<br>So should you.`,
@@ -1505,31 +1644,31 @@ const SUPP_STRINGS = {
   },
   fr: {
     scaleH:`La langue depuis laquelle vous apprenez<br>change tout.`,
-    scaleSub:`Toutes les applis vous apprennent le français. Presque aucune ne vous l'enseigne <em>depuis l'espagnol</em>. Le contexte en langue natale, c'est ce qui fait coller le vocabulaire.`,
+    scaleSub:`Vous parlez espagnol et vous voulez apprendre le français ? Les explications <em>en espagnol</em> vous aident à relier les nouveaux mots à ceux que vous connaissez déjà.`,
     problemEye:`LE PROBLÈME DE L'APPRENTISSAGE DES LANGUES`,
     prob1:`<strong>Duolingo et ses concurrents se basent sur l'anglais</strong> — même si vous êtes hispanophone et apprenez le français, vous passez par des définitions anglaises.`,
-    prob2:`<strong>Le vocabulaire sans contexte ne colle pas</strong> — les exercices de mots isolés ratent les passerelles grammaticales qui construisent la fluidité.`,
+    prob2:`<strong>On retient mieux les mots en contexte.</strong> Une phrase vous montre comment employer un mot dans une conversation.`,
     prob3:`<strong>Les conversations sont ce qui compte</strong> — mais la plupart des applis ignorent les scénarios du quotidien comme les cafés, aéroports et bureaux jusqu'à ce que vous soyez assez avancé.`,
     prob4:`<strong>Il n'y a pas de parcours</strong> — des leçons aléatoires sans structure sur 30 jours laissent la plupart des apprenants bloqués à «bonjour» pendant six mois.`,
     contrastA:`Sans contexte natif, vous traduisez toujours.`,
     contrastB:`Avec The Cunning Linguist, vous pensez dans la langue.`,
     fc1Title:`Cours structurés sur 30 jours`,
-    fc1Body:`Un parcours guidé du Jour 1 à la conversation assurée. Plus de 350 éléments de vocabulaire, ancrages grammaticaux et jalons quotidiens — pour chaque paire de langues.`,
+    fc1Body:`Chaque jour, enrichissez votre vocabulaire avec de nouveaux mots et de nouvelles expressions.`,
     fc2Title:`Flashcards par répétition espacée`,
     fc2Body:`La science éprouvée de la mémoire. Les cartes apparaissent quand vous êtes sur le point de les oublier. La direction s'adapte selon que vous apprenez vers ou depuis une langue.`,
     fc3Title:`Scénarios de conversation réels`,
-    fc3Body:`8+ scénarios par paire : café, hôtel, aéroport, métro, restaurant, lieu de travail, et plus. Avec audio par ligne pour entendre chaque réponse.`,
-    fc4Title:`90 paires de langues — dans tous les sens`,
-    fc4Body:`Français → Espagnol. Portugais → Italien. Coréen → Japonais. Apprenez dans n'importe quelle direction. Pas seulement en anglais. Instruction en langue natale.`,
-    pairsH2:`N'importe quelle langue.<br>Dans tous les sens.`,
-    pairsSubText:`Apprenez depuis votre langue natale — pas via l'anglais comme intermédiaire.`,
+    fc3Body:`Entraînez-vous à commander un café, à vous présenter à la réception d’un hôtel ou à demander votre chemin. Écoutez chaque réplique.`,
+    fc4Title:`19 langues`,
+    fc4Body:`Apprenez l’espagnol en français, l’italien en portugais ou le japonais en coréen.`,
+    pairsH2:`Quelle langue<br>voulez-vous apprendre ?`,
+    pairsSubText:`Choisissez une langue que vous parlez pour voir les cours disponibles.`,
     howEye:`COMMENT ÇA MARCHE`,
     howH2:`Trois étapes.<br>Trente jours.<br><em style="color:var(--gold)">Vraie fluidité.</em>`,
     step1Title:`Choisissez votre paire de langues`,
     step1Body:`Choisissez votre langue natale et celle que vous souhaitez apprendre. Sans inscription — commencez immédiatement depuis n'importe quel appareil.`,
     step2Title:`Suivez le parcours de 30 jours`,
-    step2Body:`Les leçons quotidiennes se construisent les unes sur les autres. Vocabulaire, ancrages grammaticaux, quiz et scénarios — tout dans votre cadre linguistique natif.`,
-    step3Title:`Pratiquez jusqu'à ce que ça colle`,
+    step2Body:`Chaque leçon reprend les acquis de la veille avec du vocabulaire, des points de grammaire, des quiz et des dialogues.`,
+    step3Title:`Entraînez-vous pour mieux retenir`,
     step3Body:`La répétition espacée fait apparaître les cartes quand vous êtes sur le point de les oublier. Le mode conversation vous permet de travailler des scénarios réalistes avec de l'audio sur chaque ligne.`,
     ctaH2:`Le monde parle plus d'une langue.<br>Vous aussi, vous devriez.`,
     ctaBrowse:`Parcourir les paires de langues`,
@@ -1537,31 +1676,31 @@ const SUPP_STRINGS = {
   },
   es: {
     scaleH:`El idioma desde el que aprendes<br>lo cambia todo.`,
-    scaleSub:`Todas las apps te enseñan francés. Casi ninguna te enseña francés <em>desde el español</em>. El contexto en tu idioma nativo es lo que hace que el vocabulario se quede.`,
+    scaleSub:`¿Hablas español y quieres aprender francés? Las explicaciones <em>en español</em> te ayudan a relacionar las palabras nuevas con las que ya conoces.`,
     problemEye:`EL PROBLEMA CON EL APRENDIZAJE DE IDIOMAS`,
     prob1:`<strong>Duolingo y sus competidores son anglocéntricos</strong> — incluso si eres hispanohablante aprendiendo francés, te dirigen por definiciones en inglés.`,
-    prob2:`<strong>El vocabulario sin contexto no se queda</strong> — los ejercicios de palabras aisladas pierden los puentes gramaticales que realmente construyen la fluidez.`,
+    prob2:`<strong>Es más fácil recordar las palabras en contexto.</strong> Una frase te muestra cómo usar una palabra nueva al conversar.`,
     prob3:`<strong>Las conversaciones son lo que importa</strong> — pero la mayoría de apps omiten escenarios del mundo real como cafés, aeropuertos y trabajos hasta que estás "suficientemente avanzado".`,
     prob4:`<strong>No hay un camino</strong> — lecciones aleatorias sin estructura de 30 días dejan a la mayoría de los aprendices atascados en "bonjour" durante seis meses.`,
     contrastA:`Sin contexto nativo, siempre estás traduciendo.`,
     contrastB:`Con The Cunning Linguist, piensas en el idioma.`,
     fc1Title:`Cursos estructurados de 30 días`,
-    fc1Body:`Un camino guiado del Día 1 a la conversación fluida. Más de 350 elementos de vocabulario, anclas gramaticales y hitos diarios — para cada par de idiomas.`,
+    fc1Body:`Cada día amplías tu vocabulario con palabras y expresiones nuevas.`,
     fc2Title:`Tarjetas de repetición espaciada`,
     fc2Body:`La ciencia probada de la memoria. Las tarjetas aparecen justo cuando estás a punto de olvidarlas. La dirección se adapta según si estás aprendiendo hacia o desde un idioma.`,
     fc3Title:`Escenarios de conversación reales`,
-    fc3Body:`8+ escenarios por par: café, hotel, aeropuerto, metro, restaurante, lugar de trabajo y más. Con audio por línea para que puedas escuchar cada respuesta.`,
-    fc4Title:`90 pares de idiomas — en cualquier dirección`,
-    fc4Body:`Francés → Español. Portugués → Italiano. Coreano → Japonés. Aprende en cualquier dirección. No solo en inglés. Instrucción en lengua nativa.`,
-    pairsH2:`Cualquier idioma.<br>Cualquier dirección.`,
-    pairsSubText:`Aprende desde tu idioma nativo — no a través del inglés como intermediario.`,
+    fc3Body:`Practica cómo pedir un café, registrarte en un hotel o preguntar cómo llegar a un sitio. Escucha a ambos interlocutores.`,
+    fc4Title:`19 idiomas`,
+    fc4Body:`Aprende español en francés, italiano en portugués o japonés en coreano.`,
+    pairsH2:`¿Qué idioma<br>quieres aprender?`,
+    pairsSubText:`Elige un idioma que hables para ver los cursos disponibles.`,
     howEye:`CÓMO FUNCIONA`,
     howH2:`Tres pasos.<br>Treinta días.<br><em style="color:var(--gold)">Fluidez real.</em>`,
     step1Title:`Elige tu par de idiomas`,
     step1Body:`Elige tu idioma nativo y el que quieres aprender. Sin registro — comienza inmediatamente desde cualquier dispositivo.`,
     step2Title:`Sigue el camino de 30 días`,
-    step2Body:`Las lecciones diarias se construyen unas sobre otras. Vocabulario, anclas gramaticales, cuestionarios y escenarios de conversación — todo en tu marco lingüístico nativo.`,
-    step3Title:`Practica hasta que se quede`,
+    step2Body:`Cada lección retoma lo aprendido el día anterior con vocabulario, gramática, cuestionarios y diálogos.`,
+    step3Title:`Practica hasta que te salga con naturalidad`,
     step3Body:`La repetición espaciada muestra las tarjetas justo cuando estás a punto de olvidarlas. El modo conversación te permite trabajar escenarios realistas con audio en cada línea.`,
     ctaH2:`El mundo habla más de <em>un</em> idioma.<br>Tú también deberías.`,
     ctaBrowse:`Ver pares de idiomas`,
@@ -1569,30 +1708,30 @@ const SUPP_STRINGS = {
   },
   de: {
     scaleH:`Die Sprache, von der aus du lernst,<br>ändert alles.`,
-    scaleSub:`Jede App bringt dir Französisch bei. Fast keine lehrt dich Französisch <em>aus dem Spanischen</em>. Der Kontext in deiner Muttersprache ist das, was Vokabeln wirklich einprägt.`,
+    scaleSub:`Du sprichst Spanisch und möchtest Französisch lernen? Mit Erklärungen <em>auf Spanisch</em> kannst du neue Wörter mit bekannten verbinden.`,
     problemEye:`DAS PROBLEM MIT DEM SPRACHENLERNEN`,
     prob1:`<strong>Duolingo und Wettbewerber sind englischzentriert</strong> — selbst wenn du Spanisch sprichst und Französisch lernst, wirst du durch englische Definitionen geleitet.`,
-    prob2:`<strong>Vokabeln ohne Kontext bleiben nicht hängen</strong> — isolierte Wortübungen verpassen die grammatikalischen Brücken, die echte Sprachflüssigkeit aufbauen.`,
+    prob2:`<strong>Im Zusammenhang merkst du dir Wörter leichter.</strong> Ein Beispielsatz zeigt dir, wie du ein neues Wort im Gespräch verwendest.`,
     prob3:`<strong>Gespräche sind das, was zählt</strong> — aber die meisten Apps überspringen Alltagsszenarien wie Cafés, Flughäfen und Arbeitsplätze, bis du "fortgeschritten genug" bist.`,
     prob4:`<strong>Es gibt keinen Weg</strong> — zufällige Lektionen ohne 30-Tage-Struktur lassen die meisten Lernenden monatelang bei "Bonjour" stecken.`,
     contrastA:`Ohne nativen Kontext übersetzt du immer.`,
     contrastB:`Mit The Cunning Linguist denkst du in der Sprache.`,
     fc1Title:`30-Tage-Strukturkurse`,
-    fc1Body:`Ein geführter Weg von Tag 1 zu sicherer Konversation. 350+ Vokabeln, Grammatikanker und tägliche Meilensteine — für jedes Sprachpaar.`,
+    fc1Body:`Jeden Tag kommen neue Wörter und Redewendungen hinzu.`,
     fc2Title:`Lernkarten mit Spaced Repetition`,
     fc2Body:`Die bewährte Wissenschaft des Gedächtnisses. Karten erscheinen, wenn du sie gerade vergessen würdest. Die Richtung passt sich an, je nachdem ob du zu oder von einer Sprache lernst.`,
     fc3Title:`Echte Gesprächsszenarien`,
-    fc3Body:`8+ Szenarien pro Paar: Café, Hotel, Flughafen, Metro, Restaurant, Arbeitsplatz und mehr. Mit Ton pro Zeile, damit du jede Antwort hören kannst.`,
-    fc4Title:`90 Sprachpaare — in jede Richtung`,
-    fc4Body:`Französisch → Spanisch. Portugiesisch → Italienisch. Koreanisch → Japanisch. Lerne in jede Richtung. Nicht nur Englisch-zuerst. Muttersprachlicher Unterricht.`,
-    pairsH2:`Jede Sprache.<br>Jede Richtung.`,
-    pairsSubText:`Lerne aus deiner Muttersprache — nicht über Englisch als Zwischenstation.`,
+    fc3Body:`Übe, wie du einen Kaffee bestellst, im Hotel eincheckst oder nach dem Weg fragst. Höre dir beide Seiten des Gesprächs an.`,
+    fc4Title:`19 Sprachen`,
+    fc4Body:`Lerne Spanisch auf Französisch, Italienisch auf Portugiesisch oder Japanisch auf Koreanisch.`,
+    pairsH2:`Welche Sprache<br>möchtest du lernen?`,
+    pairsSubText:`Wähle eine Sprache, die du sprichst, um die verfügbaren Kurse zu sehen.`,
     howEye:`SO FUNKTIONIERT ES`,
     howH2:`Drei Schritte.<br>Dreißig Tage.<br><em style="color:var(--gold)">Echte Sprachflüssigkeit.</em>`,
     step1Title:`Wähle dein Sprachpaar`,
     step1Body:`Wähle deine Muttersprache und die Sprache, die du lernen möchtest. Keine Anmeldung nötig — starte sofort von jedem Gerät.`,
     step2Title:`Folge dem 30-Tage-Weg`,
-    step2Body:`Tägliche Lektionen bauen aufeinander auf. Vokabeln, Grammatikanker, Quiz und Gesprächsszenarien — alles in deinem muttersprachlichen Rahmen.`,
+    step2Body:`Jede Lektion baut auf der vorherigen auf. Du übst Vokabeln und Grammatik in Quizfragen und Dialogen.`,
     step3Title:`Übe, bis es sitzt`,
     step3Body:`Spaced Repetition zeigt Karten, wenn du sie vergessen würdest. Der Gesprächsmodus lässt dich realistische Szenarien mit Ton pro Zeile durcharbeiten.`,
     ctaH2:`Die Welt spricht mehr als <em>eine</em> Sprache.<br>Du auch.`,
@@ -1601,31 +1740,31 @@ const SUPP_STRINGS = {
   },
   it: {
     scaleH:`La lingua da cui impari<br>cambia tutto.`,
-    scaleSub:`Ogni app ti insegna il francese. Quasi nessuna te lo insegna <em>dallo spagnolo</em>. Il contesto nella lingua nativa è ciò che fa restare il vocabolario.`,
+    scaleSub:`Parli spagnolo e vuoi imparare il francese? Le spiegazioni <em>in spagnolo</em> ti aiutano a collegare le parole nuove a quelle che già conosci.`,
     problemEye:`IL PROBLEMA CON L'APPRENDIMENTO DELLE LINGUE`,
     prob1:`<strong>Duolingo e i concorrenti sono anglocentrici</strong> — anche se parli spagnolo e stai imparando il francese, vieni guidato attraverso definizioni in inglese.`,
-    prob2:`<strong>Il vocabolario senza contesto non resta</strong> — gli esercizi su parole isolate perdono i ponti grammaticali che costruiscono davvero la fluidità.`,
+    prob2:`<strong>È più facile ricordare le parole nel loro contesto.</strong> Una frase ti mostra come usare una parola nuova in una conversazione.`,
     prob3:`<strong>Le conversazioni sono ciò che conta</strong> — ma la maggior parte delle app salta gli scenari della vita reale come caffè, aeroporti e luoghi di lavoro finché non sei "abbastanza avanzato".`,
     prob4:`<strong>Non c'è un percorso</strong> — lezioni casuali senza una struttura di 30 giorni lasciano la maggior parte degli studenti bloccati a "bonjour" per sei mesi.`,
     contrastA:`Senza contesto nativo, stai sempre traducendo.`,
     contrastB:`Con The Cunning Linguist, pensi nella lingua.`,
     fc1Title:`Corsi strutturati di 30 giorni`,
-    fc1Body:`Un percorso guidato dal Giorno 1 alla conversazione sicura. 350+ elementi di vocabolario, ancore grammaticali e traguardi quotidiani — per ogni coppia di lingue.`,
+    fc1Body:`Ogni giorno arricchisci il tuo vocabolario con parole ed espressioni nuove.`,
     fc2Title:`Flashcard a ripetizione spaziata`,
     fc2Body:`La scienza provata della memoria. Le carte appaiono quando stai per dimenticarle. La direzione si adatta a seconda che tu stia imparando verso o da una lingua.`,
     fc3Title:`Scenari di conversazione reali`,
-    fc3Body:`8+ scenari per coppia: caffè, hotel, aeroporto, metro, ristorante, luogo di lavoro e altro. Con audio per riga per sentire ogni risposta.`,
-    fc4Title:`90 coppie di lingue — in qualsiasi direzione`,
-    fc4Body:`Francese → Spagnolo. Portoghese → Italiano. Coreano → Giapponese. Impara in qualsiasi direzione. Non solo inglese-primo. Istruzione in lingua nativa.`,
-    pairsH2:`Qualsiasi lingua.<br>Qualsiasi direzione.`,
-    pairsSubText:`Impara dalla tua lingua nativa — non attraverso l'inglese come intermediario.`,
+    fc3Body:`Esercitati a ordinare un caffè, fare il check-in in albergo o chiedere indicazioni. Ascolta entrambe le voci del dialogo.`,
+    fc4Title:`19 lingue`,
+    fc4Body:`Impara lo spagnolo in francese, l’italiano in portoghese o il giapponese in coreano.`,
+    pairsH2:`Quale lingua<br>vuoi imparare?`,
+    pairsSubText:`Scegli una lingua che parli per vedere i corsi disponibili.`,
     howEye:`COME FUNZIONA`,
     howH2:`Tre passi.<br>Trenta giorni.<br><em style="color:var(--gold)">Vera fluidità.</em>`,
     step1Title:`Scegli la tua coppia di lingue`,
     step1Body:`Scegli la tua lingua nativa e quella che vuoi imparare. Senza registrazione — inizia subito da qualsiasi dispositivo.`,
     step2Title:`Segui il percorso di 30 giorni`,
-    step2Body:`Le lezioni quotidiane si costruiscono l'una sull'altra. Vocabolario, ancore grammaticali, quiz e scenari di conversazione — tutto nel tuo frame linguistico nativo.`,
-    step3Title:`Pratica finché non si incolla`,
+    step2Body:`Ogni lezione riprende ciò che hai imparato il giorno prima con vocaboli, grammatica, quiz e dialoghi.`,
+    step3Title:`Esercitati finché non ti viene naturale`,
     step3Body:`La ripetizione spaziata mostra le carte quando stai per dimenticarle. La modalità conversazione ti permette di lavorare su scenari realistici con audio su ogni riga.`,
     ctaH2:`Il mondo parla più di <em>una</em> lingua.<br>Dovresti farlo anche tu.`,
     ctaBrowse:`Sfoglia le coppie di lingue`,
@@ -1633,31 +1772,31 @@ const SUPP_STRINGS = {
   },
   pt: {
     scaleH:`O idioma a partir do qual você aprende<br>muda tudo.`,
-    scaleSub:`Todo app te ensina francês. Quase nenhum te ensina francês <em>a partir do espanhol</em>. O contexto na língua nativa é o que faz o vocabulário fixar.`,
+    scaleSub:`Você fala espanhol e quer aprender francês? As explicações <em>em espanhol</em> ajudam a associar as palavras novas às que você já conhece.`,
     problemEye:`O PROBLEMA COM O APRENDIZADO DE IDIOMAS`,
     prob1:`<strong>Duolingo e concorrentes são anglocêntricos</strong> — mesmo que você fale espanhol e esteja aprendendo francês, você é direcionado por definições em inglês.`,
-    prob2:`<strong>Vocabulário sem contexto não fica</strong> — exercícios de palavras isoladas perdem as pontes gramaticais que realmente constroem a fluência.`,
+    prob2:`<strong>É mais fácil lembrar das palavras em contexto.</strong> Uma frase mostra como usar uma palavra nova numa conversa.`,
     prob3:`<strong>Conversas são o que importa</strong> — mas a maioria dos apps pula cenários do mundo real como cafés, aeroportos e locais de trabalho até você estar "avançado o suficiente".`,
     prob4:`<strong>Não há um caminho</strong> — lições aleatórias sem uma estrutura de 30 dias deixam a maioria dos alunos presos no "bonjour" por seis meses.`,
     contrastA:`Sem contexto nativo, você está sempre traduzindo.`,
     contrastB:`Com The Cunning Linguist, você pensa no idioma.`,
     fc1Title:`Cursos estruturados de 30 dias`,
-    fc1Body:`Um caminho guiado do Dia 1 à conversa confiante. 350+ itens de vocabulário, âncoras gramaticais e marcos diários — para cada par de idiomas.`,
+    fc1Body:`A cada dia, você amplia seu vocabulário com novas palavras e expressões.`,
     fc2Title:`Flashcards com repetição espaçada`,
     fc2Body:`A ciência comprovada da memória. Os cards aparecem quando você está prestes a esquecê-los. A direção se adapta com base em se você está aprendendo para ou de um idioma.`,
     fc3Title:`Cenários de conversa reais`,
-    fc3Body:`8+ cenários por par: café, hotel, aeroporto, metrô, restaurante, local de trabalho e mais. Com áudio por linha para que você possa ouvir cada resposta.`,
-    fc4Title:`90 pares de idiomas — em qualquer direção`,
-    fc4Body:`Francês → Espanhol. Português → Italiano. Coreano → Japonês. Aprenda em qualquer direção. Não apenas inglês primeiro. Instrução em língua nativa.`,
-    pairsH2:`Qualquer idioma.<br>Qualquer direção.`,
-    pairsSubText:`Aprenda a partir do seu idioma nativo — não através do inglês como intermediário.`,
+    fc3Body:`Pratique como pedir um café, fazer o check-in no hotel ou perguntar como chegar a um lugar. Ouça as duas pessoas conversando.`,
+    fc4Title:`19 idiomas`,
+    fc4Body:`Aprenda espanhol em francês, italiano em português ou japonês em coreano.`,
+    pairsH2:`Que idioma você<br>quer aprender?`,
+    pairsSubText:`Escolha um idioma que você fala para ver os cursos disponíveis.`,
     howEye:`COMO FUNCIONA`,
     howH2:`Três passos.<br>Trinta dias.<br><em style="color:var(--gold)">Fluência real.</em>`,
     step1Title:`Escolha seu par de idiomas`,
     step1Body:`Escolha seu idioma nativo e o que você quer aprender. Sem cadastro — comece imediatamente de qualquer dispositivo.`,
     step2Title:`Siga o caminho de 30 dias`,
-    step2Body:`As lições diárias se constroem umas sobre as outras. Vocabulário, âncoras gramaticais, quizzes e cenários de conversa — tudo no seu quadro linguístico nativo.`,
-    step3Title:`Pratique até fixar`,
+    step2Body:`Cada aula retoma o que você aprendeu no dia anterior com vocabulário, gramática, testes e diálogos.`,
+    step3Title:`Pratique até falar com naturalidade`,
     step3Body:`A repetição espaçada mostra os cards quando você está prestes a esquecê-los. O modo conversa permite que você trabalhe cenários realistas com áudio em cada linha.`,
     ctaH2:`O mundo fala mais de <em>um</em> idioma.<br>Você também deveria.`,
     ctaBrowse:`Ver pares de idiomas`,
@@ -1665,30 +1804,30 @@ const SUPP_STRINGS = {
   },
   nl: {
     scaleH:`De taal waaruit je leert<br>verandert alles.`,
-    scaleSub:`Elke app leert je Frans. Bijna geen enkele leert je Frans <em>vanuit het Spaans</em>. De context in je moedertaal is wat vocabulaire laat beklijven.`,
+    scaleSub:`Spreek je Spaans en wil je Frans leren? Met uitleg <em>in het Spaans</em> koppel je nieuwe woorden aan woorden die je al kent.`,
     problemEye:`HET PROBLEEM MET TALEN LEREN`,
     prob1:`<strong>Duolingo en concurrenten zijn Engelsgericht</strong> — zelfs als je Spaans spreekt en Frans leert, word je door Engelse definities geleid.`,
-    prob2:`<strong>Vocabulaire zonder context blijft niet hangen</strong> — geïsoleerde woordoefeningen missen de grammaticale bruggen die echte vloeiendheid opbouwen.`,
+    prob2:`<strong>Je onthoudt woorden beter in hun context.</strong> Een voorbeeldzin laat zien hoe je een nieuw woord in een gesprek gebruikt.`,
     prob3:`<strong>Gesprekken zijn wat telt</strong> — maar de meeste apps slaan alledaagse scenario's zoals cafés, luchthavens en werkplekken over totdat je "gevorderd genoeg" bent.`,
     prob4:`<strong>Er is geen pad</strong> — willekeurige lessen zonder een 30-daagse structuur laten de meeste leerders maandenlang vastzitten bij "bonjour".`,
     contrastA:`Zonder native context vertaal je altijd.`,
     contrastB:`Met The Cunning Linguist denk je in de taal.`,
     fc1Title:`30-daagse gestructureerde cursussen`,
-    fc1Body:`Een begeleid pad van Dag 1 tot zelfverzekerd gesprek. 350+ vocabulaire-items, grammaticaankers en dagelijkse mijlpalen — voor elk taalpaar.`,
+    fc1Body:`Elke dag leer je nieuwe woorden en uitdrukkingen.`,
     fc2Title:`Flashcards met gespreide herhaling`,
     fc2Body:`De bewezen wetenschap van het geheugen. Kaarten verschijnen wanneer je ze bijna vergeet. De richting past zich aan op basis van of je naar of van een taal leert.`,
     fc3Title:`Echte gespreksscenario's`,
-    fc3Body:`8+ scenario's per paar: café, hotel, luchthaven, metro, restaurant, werkplek en meer. Met audio per regel zodat je elk antwoord kunt horen.`,
-    fc4Title:`90 taalparen — in elke richting`,
-    fc4Body:`Frans → Spaans. Portugees → Italiaans. Koreaans → Japans. Leer in elke richting. Niet alleen Engels-eerst. Moedertaalonderwijs.`,
-    pairsH2:`Elke taal.<br>Elke richting.`,
-    pairsSubText:`Leer vanuit je moedertaal — niet via het Engels als tussenstap.`,
+    fc3Body:`Oefen hoe je koffie bestelt, incheckt in een hotel of de weg vraagt. Luister naar beide gesprekspartners.`,
+    fc4Title:`19 talen`,
+    fc4Body:`Leer Spaans in het Frans, Italiaans in het Portugees of Japans in het Koreaans.`,
+    pairsH2:`Welke taal<br>wil je leren?`,
+    pairsSubText:`Kies een taal die je spreekt om de beschikbare cursussen te zien.`,
     howEye:`HOE HET WERKT`,
     howH2:`Drie stappen.<br>Dertig dagen.<br><em style="color:var(--gold)">Echte vloeiendheid.</em>`,
     step1Title:`Kies je taalpaar`,
     step1Body:`Kies je moedertaal en de taal die je wilt leren. Geen aanmelding vereist — begin direct vanaf elk apparaat.`,
     step2Title:`Volg het 30-daagse pad`,
-    step2Body:`Dagelijkse lessen bouwen op elkaar voort. Vocabulaire, grammaticaankers, quizzen en gespreksscenario's — allemaal in je moedertaalraamwerk.`,
+    step2Body:`Elke les bouwt voort op de vorige met nieuwe woorden, grammatica, quizzen en gesprekken.`,
     step3Title:`Oefen tot het beklijft`,
     step3Body:`Gespreide herhaling toont kaarten wanneer je ze bijna vergeet. De gespreksmodus laat je realistische scenario's doorwerken met audio op elke regel.`,
     ctaH2:`De wereld spreekt meer dan <em>één</em> taal.<br>Jij ook.`,
@@ -1697,31 +1836,31 @@ const SUPP_STRINGS = {
   },
   ru: {
     scaleH:`Язык, с которого вы учитесь,<br>меняет всё.`,
-    scaleSub:`Каждое приложение учит вас французскому. Почти ни одно не учит французскому <em>с испанского</em>. Контекст на родном языке — вот что делает словарный запас запоминаемым.`,
+    scaleSub:`Говорите по-испански и хотите выучить французский? Объяснения <em>на испанском</em> помогут связать новые слова с уже знакомыми.`,
     problemEye:`ПРОБЛЕМА С ИЗУЧЕНИЕМ ЯЗЫКОВ`,
     prob1:`<strong>Duolingo и конкуренты ориентированы на английский</strong> — даже если вы говорите по-испански и учите французский, вас ведут через английские определения.`,
-    prob2:`<strong>Словарный запас без контекста не запоминается</strong> — изолированные упражнения со словами упускают грамматические мосты, которые строят настоящую беглость.`,
+    prob2:`<strong>В контексте слова запоминаются легче.</strong> Пример покажет, как употребить новое слово в разговоре.`,
     prob3:`<strong>Разговоры — это то, что важно</strong> — но большинство приложений пропускают реальные сценарии, такие как кафе, аэропорты и рабочие места, пока вы не станете "достаточно продвинутыми".`,
     prob4:`<strong>Нет пути</strong> — случайные уроки без 30-дневной структуры оставляют большинство учеников застрявшими на "bonjour" на шесть месяцев.`,
     contrastA:`Без родного контекста вы всегда переводите.`,
     contrastB:`С The Cunning Linguist вы думаете на языке.`,
     fc1Title:`30-дневные структурированные курсы`,
-    fc1Body:`Управляемый путь от Дня 1 до уверенного разговора. 350+ словарных элементов, грамматических якорей и ежедневных вех — для каждой языковой пары.`,
+    fc1Body:`Каждый день вы пополняете свой словарный запас новыми словами и выражениями.`,
     fc2Title:`Карточки с интервальным повторением`,
     fc2Body:`Проверенная наука памяти. Карточки появляются, когда вы вот-вот их забудете. Направление адаптируется в зависимости от того, учите ли вы язык или с языка.`,
     fc3Title:`Реальные разговорные сценарии`,
-    fc3Body:`8+ сценариев на пару: кафе, отель, аэропорт, метро, ресторан, рабочее место и многое другое. С аудио на каждой строке.`,
-    fc4Title:`90 языковых пар — в любом направлении`,
-    fc4Body:`Французский → Испанский. Португальский → Итальянский. Корейский → Японский. Учитесь в любом направлении. Не только английский первым. Обучение на родном языке.`,
-    pairsH2:`Любой язык.<br>Любое направление.`,
-    pairsSubText:`Учитесь с родного языка — не через английский как посредник.`,
+    fc3Body:`Потренируйтесь заказывать кофе, заселяться в отель и спрашивать дорогу. Послушайте реплики обоих собеседников.`,
+    fc4Title:`19 языков`,
+    fc4Body:`Учите испанский на французском, итальянский на португальском или японский на корейском.`,
+    pairsH2:`Какой язык<br>вы хотите выучить?`,
+    pairsSubText:`Выберите язык, на котором вы говорите, чтобы увидеть доступные курсы.`,
     howEye:`КАК ЭТО РАБОТАЕТ`,
     howH2:`Три шага.<br>Тридцать дней.<br><em style="color:var(--gold)">Настоящая беглость.</em>`,
     step1Title:`Выберите языковую пару`,
     step1Body:`Выберите свой родной язык и тот, который хотите выучить. Регистрация не нужна — начните прямо сейчас с любого устройства.`,
     step2Title:`Следуйте 30-дневному пути`,
-    step2Body:`Ежедневные уроки строятся друг на друге. Словарный запас, грамматические якоря, тесты и разговорные сценарии — всё в рамках вашего родного языка.`,
-    step3Title:`Практикуйтесь до закрепления`,
+    step2Body:`Каждый урок строится на материале предыдущего. Изучайте слова и грамматику, проходите тесты и слушайте диалоги.`,
+    step3Title:`Практикуйтесь, чтобы лучше запоминать`,
     step3Body:`Интервальное повторение показывает карточки, когда вы вот-вот их забудете. Режим разговора позволяет работать с реалистичными сценариями с аудио на каждой строке.`,
     ctaH2:`Мир говорит более чем на <em>одном</em> языке.<br>Вы тоже должны.`,
     ctaBrowse:`Посмотреть языковые пары`,
@@ -1729,31 +1868,31 @@ const SUPP_STRINGS = {
   },
   zh: {
     scaleH:`你学习时所使用的语言<br>改变了一切。`,
-    scaleSub:`每个应用都教你法语。几乎没有一个从西班牙语<em>教你法语</em>。母语语境才是让词汇真正记住的关键。`,
+    scaleSub:`你会说西班牙语，想学法语吗？通过<em>西班牙语</em>讲解，把法语新词和你熟悉的词联系起来。`,
     problemEye:`语言学习的问题`,
     prob1:`<strong>多邻国和竞争对手以英语为中心</strong> — 即使你是西班牙语使用者在学法语，也要通过英语定义来理解。`,
-    prob2:`<strong>没有语境的词汇记不住</strong> — 孤立的单词练习错过了真正建立流利度的语法桥梁。`,
+    prob2:`<strong>结合语境更容易记住单词。</strong>看一句例句，就能知道在对话中怎么用这个词。`,
     prob3:`<strong>对话才是最重要的</strong> — 但大多数应用直到你"足够高级"才涉及咖啡馆、机场和职场等真实场景。`,
     prob4:`<strong>没有系统路径</strong> — 没有30天结构的随机课程让大多数学习者在"bonjour"卡住六个月。`,
     contrastA:`没有母语语境，你总是在翻译。`,
     contrastB:`使用The Cunning Linguist，你用目标语言思考。`,
     fc1Title:`30天结构化课程`,
-    fc1Body:`从第1天到自信对话的引导路径。350多个词汇、语法锚点和每日里程碑 — 适用于每个语言对。`,
+    fc1Body:`每天学一些新词和常用表达，逐步扩大词汇量。`,
     fc2Title:`间隔重复闪卡`,
     fc2Body:`经过验证的记忆科学。卡片在你即将忘记时出现。翻转方向根据你是在学习目标语言还是从目标语言学习而调整。`,
     fc3Title:`真实对话场景`,
-    fc3Body:`每对语言8+个场景：咖啡馆、酒店、机场、地铁、餐厅、工作场所等。每行都有音频，让你听到每个回应。`,
-    fc4Title:`90个语言对 — 任意方向`,
-    fc4Body:`法语 → 西班牙语。葡萄牙语 → 意大利语。韩语 → 日语。任意方向学习。不仅仅是英语优先。全程母语教学。`,
-    pairsH2:`任何语言。<br>任何方向。`,
-    pairsSubText:`从你的母语学习 — 不通过英语作为中介。`,
+    fc3Body:`练习点咖啡、办理酒店入住或问路，听听对话双方怎么说。`,
+    fc4Title:`19 种语言`,
+    fc4Body:`用法语学西班牙语，用葡萄牙语学意大利语，或用韩语学日语。`,
+    pairsH2:`你想学哪种语言？`,
+    pairsSubText:`选择你会说的语言，查看可选课程。`,
     howEye:`使用方法`,
     howH2:`三个步骤。<br>三十天。<br><em style="color:var(--gold)">真正的流利。</em>`,
     step1Title:`选择你的语言对`,
     step1Body:`选择你的母语和你想学的语言。无需注册 — 立即从任何设备开始。`,
     step2Title:`遵循30天路径`,
-    step2Body:`每日课程相互构建。词汇、语法锚点、测验和对话场景 — 全部在你的母语框架内。`,
-    step3Title:`练习直到记住`,
+    step2Body:`每天在前一天的基础上学习词汇和语法，再通过小测验和对话巩固所学。`,
+    step3Title:`反复练习，加深记忆`,
     step3Body:`间隔重复在你即将忘记时显示卡片。对话模式让你在每行都有音频的真实场景中练习。`,
     ctaH2:`世界说的不止<em>一种</em>语言。<br>你也应该如此。`,
     ctaBrowse:`浏览语言对`,
@@ -1761,31 +1900,31 @@ const SUPP_STRINGS = {
   },
   ar: {
     scaleH:`اللغة التي تتعلم منها<br>تغير كل شيء.`,
-    scaleSub:`كل تطبيق يعلمك الفرنسية. تقريباً لا أحد يعلمك الفرنسية <em>من الإسبانية</em>. السياق باللغة الأم هو ما يجعل المفردات تثبت في الذاكرة.`,
+    scaleSub:`هل تتحدث الإسبانية وتريد تعلّم الفرنسية؟ يساعدك الشرح <em>بالإسبانية</em> على ربط الكلمات الجديدة بالكلمات التي تعرفها.`,
     problemEye:`مشكلة تعلم اللغات`,
     prob1:`<strong>Duolingo والمنافسون يركزون على الإنجليزية</strong> — حتى لو كنت تتحدث الإسبانية وتتعلم الفرنسية، يتم توجيهك عبر تعريفات إنجليزية.`,
-    prob2:`<strong>المفردات بدون سياق لا تثبت</strong> — تمارين الكلمات المعزولة تفتقد الجسور النحوية التي تبني الطلاقة الحقيقية.`,
+    prob2:`<strong>يسهل تذكّر الكلمات في سياقها.</strong> يوضّح لك المثال كيف تستخدم كلمة جديدة في محادثة.`,
     prob3:`<strong>المحادثات هي ما يهم</strong> — لكن معظم التطبيقات تتخطى سيناريوهات العالم الحقيقي كالمقاهي والمطارات وأماكن العمل حتى تصبح "متقدماً بما يكفي".`,
     prob4:`<strong>لا يوجد مسار</strong> — الدروس العشوائية بدون هيكل 30 يوماً تترك معظم المتعلمين عالقين عند "bonjour" لستة أشهر.`,
     contrastA:`بدون سياق اللغة الأم، أنت دائماً تترجم.`,
     contrastB:`مع The Cunning Linguist، تفكر باللغة مباشرة.`,
     fc1Title:`دورات منظمة لمدة 30 يوماً`,
-    fc1Body:`مسار إرشادي من اليوم الأول إلى المحادثة الواثقة. أكثر من 350 عنصر مفردات وأساسيات نحوية ومعالم يومية — لكل زوج لغوي.`,
+    fc1Body:`أضف كل يوم كلمات وعبارات جديدة إلى ما تعرفه.`,
     fc2Title:`بطاقات التكرار المتباعد`,
     fc2Body:`العلم المثبت للذاكرة. تظهر البطاقات عندما أنت على وشك نسيانها. تتكيف الاتجاه بناءً على ما إذا كنت تتعلم إلى أو من لغة.`,
     fc3Title:`سيناريوهات محادثة حقيقية`,
-    fc3Body:`8+ سيناريوهات لكل زوج: مقهى، فندق، مطار، مترو، مطعم، مكان عمل والمزيد. مع صوت لكل سطر لتسمع كل رد.`,
-    fc4Title:`90 زوجاً لغوياً — في أي اتجاه`,
-    fc4Body:`فرنسي → إسباني. برتغالي → إيطالي. كوري → ياباني. تعلم في أي اتجاه. ليس الإنجليزية أولاً فقط. تعليم باللغة الأم طوال الوقت.`,
-    pairsH2:`أي لغة.<br>أي اتجاه.`,
-    pairsSubText:`تعلم من لغتك الأم — لا عبر الإنجليزية كوسيط.`,
+    fc3Body:`تدرّب على طلب القهوة أو تسجيل الوصول إلى الفندق أو السؤال عن الطريق. استمع إلى طرفَي الحوار.`,
+    fc4Title:`19 لغة`,
+    fc4Body:`تعلّم الإسبانية بالفرنسية أو الإيطالية بالبرتغالية أو اليابانية بالكورية.`,
+    pairsH2:`ما اللغة التي<br>تريد تعلّمها؟`,
+    pairsSubText:`اختر لغة تتحدثها لعرض الدورات المتاحة.`,
     howEye:`كيف يعمل`,
     howH2:`ثلاث خطوات.<br>ثلاثون يوماً.<br><em style="color:var(--gold)">طلاقة حقيقية.</em>`,
     step1Title:`اختر زوجك اللغوي`,
     step1Body:`اختر لغتك الأم واللغة التي تريد تعلمها. لا تسجيل مطلوب — ابدأ فوراً من أي جهاز.`,
     step2Title:`اتبع مسار 30 يوماً`,
-    step2Body:`الدروس اليومية تبني بعضها البعض. مفردات وأساسيات نحوية واختبارات وسيناريوهات محادثة — كل ذلك في إطار لغتك الأم.`,
-    step3Title:`تدرب حتى يثبت`,
+    step2Body:`يعتمد كل درس على ما تعلّمته في اليوم السابق من خلال المفردات والقواعد والاختبارات القصيرة والحوارات.`,
+    step3Title:`تدرّب حتى ترسخ الكلمات في ذاكرتك`,
     step3Body:`يعرض التكرار المتباعد البطاقات عندما أنت على وشك النسيان. وضع المحادثة يتيح لك العمل من خلال سيناريوهات واقعية مع صوت على كل سطر.`,
     ctaH2:`العالم يتحدث أكثر من لغة <em>واحدة</em>.<br>أنت أيضاً يجب أن تفعل ذلك.`,
     ctaBrowse:`تصفح الأزواج اللغوية`,
@@ -1793,31 +1932,31 @@ const SUPP_STRINGS = {
   },
   hi: {
     scaleH:`जिस भाषा से आप सीखते हैं<br>वह सब कुछ बदल देती है।`,
-    scaleSub:`हर ऐप आपको फ्रेंच सिखाता है। लगभग कोई भी आपको <em>स्पेनिश से</em> फ्रेंच नहीं सिखाता। मातृभाषा का संदर्भ ही वह है जो शब्दावली को याद रखने में मदद करता है।`,
+    scaleSub:`क्या आप स्पेनिश बोलते हैं और फ़्रेंच सीखना चाहते हैं? <em>स्पेनिश में</em> दी गई व्याख्या से आपको नए शब्दों को जाने-पहचाने शब्दों से जोड़ने में मदद मिलती है।`,
     problemEye:`भाषा सीखने की समस्या`,
     prob1:`<strong>Duolingo और प्रतियोगी अंग्रेजी-केंद्रित हैं</strong> — भले ही आप स्पेनिश बोलते हैं और फ्रेंच सीख रहे हैं, आपको अंग्रेजी परिभाषाओं के जरिए ले जाया जाता है।`,
-    prob2:`<strong>संदर्भ के बिना शब्दावली याद नहीं रहती</strong> — अलग-थलग शब्द अभ्यास उन व्याकरणिक पुलों को खो देते हैं जो वास्तव में प्रवाह बनाते हैं।`,
+    prob2:`<strong>संदर्भ के साथ शब्द याद रखना आसान होता है।</strong> एक उदाहरण से पता चलता है कि बातचीत में नया शब्द कैसे इस्तेमाल करें।`,
     prob3:`<strong>बातचीत ही मायने रखती है</strong> — लेकिन अधिकांश ऐप कैफे, हवाई अड्डों और कार्यस्थलों जैसे वास्तविक दुनिया के परिदृश्यों को तब तक छोड़ देते हैं जब तक आप "पर्याप्त उन्नत" नहीं हो जाते।`,
     prob4:`<strong>कोई रास्ता नहीं है</strong> — 30-दिन की संरचना के बिना यादृच्छिक पाठ अधिकांश शिक्षार्थियों को छह महीने तक "bonjour" पर अटका देते हैं।`,
     contrastA:`मातृभाषा संदर्भ के बिना, आप हमेशा अनुवाद कर रहे हैं।`,
     contrastB:`The Cunning Linguist के साथ, आप भाषा में सोचते हैं।`,
     fc1Title:`30-दिवसीय संरचित पाठ्यक्रम`,
-    fc1Body:`दिन 1 से आत्मविश्वासपूर्ण बातचीत तक एक निर्देशित मार्ग। 350+ शब्दावली आइटम, व्याकरण एंकर और दैनिक मील के पत्थर — हर भाषा जोड़े के लिए।`,
+    fc1Body:`हर दिन नए शब्द और वाक्यांश सीखकर अपनी शब्दावली बढ़ाएँ।`,
     fc2Title:`स्पेस्ड रिपीटिशन फ्लैशकार्ड`,
     fc2Body:`स्मृति का सिद्ध विज्ञान। कार्ड तब सामने आते हैं जब आप उन्हें भूलने वाले होते हैं। दिशा इस बात पर आधारित अनुकूलित होती है कि आप किसी भाषा में या उससे सीख रहे हैं।`,
     fc3Title:`वास्तविक बातचीत परिदृश्य`,
-    fc3Body:`प्रति जोड़े 8+ परिदृश्य: कैफे, होटल, हवाई अड्डा, मेट्रो, रेस्तरां, कार्यस्थल और अधिक। प्रत्येक पंक्ति पर ऑडियो के साथ।`,
-    fc4Title:`90 भाषा जोड़े — किसी भी दिशा में`,
-    fc4Body:`फ्रेंच → स्पेनिश। पुर्तगाली → इतालवी। कोरियाई → जापानी। किसी भी दिशा में सीखें। सिर्फ अंग्रेजी पहले नहीं। पूरे समय मातृभाषा में निर्देश।`,
-    pairsH2:`कोई भी भाषा।<br>कोई भी दिशा।`,
-    pairsSubText:`अपनी मातृभाषा से सीखें — अंग्रेजी को मध्यस्थ बनाए बिना।`,
+    fc3Body:`कॉफ़ी मँगाने, होटल में चेक-इन करने या रास्ता पूछने का अभ्यास करें। दोनों लोगों की बातें सुनें।`,
+    fc4Title:`19 भाषाएँ`,
+    fc4Body:`फ़्रेंच में स्पेनिश, पुर्तगाली में इतालवी या कोरियाई में जापानी सीखें।`,
+    pairsH2:`आप कौन सी भाषा<br>सीखना चाहते हैं?`,
+    pairsSubText:`उपलब्ध कोर्स देखने के लिए वह भाषा चुनें जो आप बोलते हैं।`,
     howEye:`यह कैसे काम करता है`,
     howH2:`तीन कदम।<br>तीस दिन।<br><em style="color:var(--gold)">असली प्रवाह।</em>`,
     step1Title:`अपनी भाषा जोड़ी चुनें`,
     step1Body:`अपनी मातृभाषा और जो भाषा आप सीखना चाहते हैं उसे चुनें। कोई साइन-अप नहीं — किसी भी डिवाइस से तुरंत शुरू करें।`,
     step2Title:`30-दिन के पथ का पालन करें`,
-    step2Body:`दैनिक पाठ एक-दूसरे पर बनते हैं। शब्दावली, व्याकरण एंकर, प्रश्नोत्तरी और बातचीत परिदृश्य — सभी आपकी मातृभाषा के ढांचे में।`,
-    step3Title:`तब तक अभ्यास करें जब तक याद न हो`,
+    step2Body:`हर पाठ पिछले दिन की सीख को आगे बढ़ाता है। नए शब्द और व्याकरण सीखें, छोटी प्रश्नोत्तरी हल करें और संवाद सुनें।`,
+    step3Title:`याद रखने के लिए अभ्यास करें`,
     step3Body:`स्पेस्ड रिपीटिशन कार्ड तब दिखाता है जब आप उन्हें भूलने वाले होते हैं। बातचीत मोड आपको हर पंक्ति पर ऑडियो के साथ यथार्थवादी परिदृश्यों से गुजरने देता है।`,
     ctaH2:`दुनिया <em>एक</em> से अधिक भाषा बोलती है।<br>आपको भी बोलनी चाहिए।`,
     ctaBrowse:`भाषा जोड़े देखें`,
@@ -1825,31 +1964,31 @@ const SUPP_STRINGS = {
   },
   tr: {
     scaleH:`Öğrendiğin dilin kaynağı<br>her şeyi değiştirir.`,
-    scaleSub:`Her uygulama sana Fransızca öğretir. Neredeyse hiçbiri sana Fransızcayı <em>İspanyolcadan</em> öğretmez. Ana dil bağlamı, kelimelerin akılda kalmasını sağlayan şeydir.`,
+    scaleSub:`İspanyolca konuşuyor ve Fransızca öğrenmek mi istiyorsun? <em>İspanyolca açıklamalar</em> yeni kelimelerle bildiklerin arasında bağ kurmana yardımcı olur.`,
     problemEye:`DİL ÖĞRENMENİN SORUNU`,
     prob1:`<strong>Duolingo ve rakipleri İngilizce merkezlidir</strong> — İspanyolca konuşup Fransızca öğreniyor olsan bile, İngilizce tanımlar üzerinden yönlendirilirsin.`,
-    prob2:`<strong>Bağlam olmadan kelime dağarcığı yapışmaz</strong> — izole kelime çalışmaları, gerçek akıcılığı inşa eden dilbilgisi köprülerini kaçırır.`,
+    prob2:`<strong>Kelimeler bağlam içinde daha kolay akılda kalır.</strong> Örnek bir cümle, yeni bir kelimeyi konuşurken nasıl kullanacağını gösterir.`,
     prob3:`<strong>Önemli olan konuşmalardır</strong> — ama çoğu uygulama, "yeterince ileri" olana kadar kafe, havalimanı ve işyeri gibi gerçek dünya senaryolarını atlar.`,
     prob4:`<strong>Bir yol yok</strong> — 30 günlük yapı olmadan rastgele dersler, çoğu öğrenciyi altı ay boyunca "bonjour"da sıkıştırır.`,
     contrastA:`Ana dil bağlamı olmadan her zaman çeviri yaparsın.`,
     contrastB:`The Cunning Linguist ile dilde düşünürsün.`,
     fc1Title:`30 Günlük Yapılandırılmış Kurslar`,
-    fc1Body:`Gün 1'den güvenli konuşmaya rehberli bir yol. 350+ kelime öğesi, dilbilgisi çapaları ve günlük dönüm noktaları — her dil çifti için.`,
+    fc1Body:`Her gün bildiklerine yeni kelimeler ve ifadeler ekle.`,
     fc2Title:`Aralıklı Tekrar Kartları`,
     fc2Body:`Hafızanın kanıtlanmış bilimi. Kartlar unutmak üzere olduğunda yüzeye çıkar. Bir dili mi yoksa bir dilden mi öğrendiğine göre yön uyarlanır.`,
     fc3Title:`Gerçek Konuşma Senaryoları`,
-    fc3Body:`Çift başına 8+ senaryo: kafe, otel, havalimanı, metro, restoran, işyeri ve daha fazlası. Her satırda sesli dinleme imkanı.`,
-    fc4Title:`90 Dil Çifti — Her Yönde`,
-    fc4Body:`Fransızca → İspanyolca. Portekizce → İtalyanca. Korece → Japonca. Her yönde öğren. Sadece İngilizce önce değil. Boyunca ana dil eğitimi.`,
-    pairsH2:`Her dil.<br>Her yön.`,
-    pairsSubText:`Ana dilinden öğren — İngilizceyi aracı olarak kullanmadan.`,
+    fc3Body:`Kahve siparişi verme, otele giriş yapma veya yol sorma pratiği yap. Konuşmanın her iki tarafını da dinle.`,
+    fc4Title:`19 dil`,
+    fc4Body:`Fransızca anlatımla İspanyolca, Portekizce anlatımla İtalyanca veya Korece anlatımla Japonca öğren.`,
+    pairsH2:`Hangi dili<br>öğrenmek istiyorsun?`,
+    pairsSubText:`Kursları görmek için konuştuğun bir dili seç.`,
     howEye:`NASIL ÇALIŞIR`,
     howH2:`Üç adım.<br>Otuz gün.<br><em style="color:var(--gold)">Gerçek akıcılık.</em>`,
     step1Title:`Dil çiftini seç`,
     step1Body:`Ana dilini ve öğrenmek istediğin dili seç. Kayıt gerekmez — herhangi bir cihazdan hemen başla.`,
     step2Title:`30 günlük yolu takip et`,
-    step2Body:`Günlük dersler birbirinin üzerine inşa edilir. Kelime dağarcığı, dilbilgisi çapaları, testler ve konuşma senaryoları — hepsi ana dil çerçevende.`,
-    step3Title:`Yapışana kadar pratik yap`,
+    step2Body:`Her ders bir önceki gün öğrendiklerini temel alır. Kelime ve dil bilgisi çalış, kısa testler çöz ve diyalogları dinle.`,
+    step3Title:`Aklında kalana kadar pratik yap`,
     step3Body:`Aralıklı tekrar, unutmak üzere olduğunda kartları gösterir. Konuşma modu, her satırda sesli gerçekçi senaryolar üzerinde çalışmana izin verir.`,
     ctaH2:`Dünya <em>bir</em>den fazla dil konuşuyor.<br>Sen de konuşmalısın.`,
     ctaBrowse:`Dil Çiftlerine Göz At`,
@@ -1857,30 +1996,30 @@ const SUPP_STRINGS = {
   },
   ja: {
     scaleH:`学ぶ元の言語が<br>すべてを変える。`,
-    scaleSub:`どのアプリもフランス語を教えます。でも、スペイン語から<em>フランス語</em>を教えるアプリはほぼありません。母語コンテキストこそが語彙を定着させる鍵です。`,
+    scaleSub:`スペイン語を話せて、フランス語を学びたい方へ。<em>スペイン語での解説</em>を読めば、新しい単語を知っている言葉と結びつけられます。`,
     problemEye:`語学学習の問題`,
     prob1:`<strong>Duolingoと競合他社は英語中心</strong> — スペイン語話者がフランス語を学ぶ場合でも、英語の定義を通じてルーティングされます。`,
-    prob2:`<strong>コンテキストのない語彙は定着しない</strong> — 孤立した単語練習では、本物の流暢さを構築する文法的な橋がありません。`,
+    prob2:`<strong>単語は文の中で覚えると記憶に残ります。</strong>例文を読むと、会話での使い方がわかります。`,
     prob3:`<strong>大切なのは会話</strong> — でも、ほとんどのアプリは「十分に上達するまで」カフェ、空港、職場などのシナリオを省略します。`,
     prob4:`<strong>道筋がない</strong> — 30日の構造がないランダムなレッスンは、多くの学習者を6ヶ月間「bonjour」で止まらせます。`,
     contrastA:`母語コンテキストなしでは、常に翻訳しています。`,
     contrastB:`The Cunning Linguistで、言語で考えます。`,
     fc1Title:`30日間の構造化コース`,
-    fc1Body:`1日目から自信を持った会話まで、ガイド付きのパス。350以上の語彙、文法アンカー、日々の目標 — すべての言語ペア向け。`,
+    fc1Body:`毎日、新しい単語や表現を少しずつ覚えましょう。`,
     fc2Title:`間隔反復フラッシュカード`,
     fc2Body:`記憶の実証済み科学。忘れそうなときにカードが表示されます。学習方向に応じてフリップ方向が調整されます。`,
     fc3Title:`リアルな会話シナリオ`,
-    fc3Body:`ペアごとに8以上のシナリオ：カフェ、ホテル、空港、地下鉄、レストラン、職場など。各行に音声付き。`,
-    fc4Title:`90言語ペア — どの方向でも`,
-    fc4Body:`フランス語 → スペイン語。ポルトガル語 → イタリア語。韓国語 → 日本語。どの方向にも学べます。英語だけが最初ではありません。母語での指導。`,
-    pairsH2:`あらゆる言語。<br>あらゆる方向。`,
-    pairsSubText:`母語から学ぶ — 英語を仲介者として使わずに。`,
+    fc3Body:`コーヒーの注文、ホテルのチェックイン、道の尋ね方を練習しましょう。会話は両方の話者の音声を聞けます。`,
+    fc4Title:`19言語に対応`,
+    fc4Body:`フランス語でスペイン語を、ポルトガル語でイタリア語を、韓国語で日本語を学べます。`,
+    pairsH2:`何語を<br>学びたいですか？`,
+    pairsSubText:`使い慣れた言語を選ぶと、受講できるコースが表示されます。`,
     howEye:`使い方`,
     howH2:`3つのステップ。<br>30日間。<br><em style="color:var(--gold)">本物の流暢さ。</em>`,
     step1Title:`言語ペアを選ぶ`,
     step1Body:`母語と学びたい言語を選びます。サインアップ不要 — どのデバイスからでもすぐに始められます。`,
     step2Title:`30日間のパスに従う`,
-    step2Body:`毎日のレッスンが積み重なります。語彙、文法アンカー、クイズ、会話シナリオ — すべて母語のフレームで。`,
+    step2Body:`前日に学んだことをもとに、単語や文法を学び、クイズや会話で復習します。`,
     step3Title:`定着するまで練習する`,
     step3Body:`間隔反復で忘れそうなときにカードが表示されます。会話モードで、各行に音声付きのリアルなシナリオを練習できます。`,
     ctaH2:`世界は<em>1つ</em>以上の言語を話します。<br>あなたもそうすべきです。`,
@@ -1889,30 +2028,30 @@ const SUPP_STRINGS = {
   },
   ko: {
     scaleH:`배우는 출발점 언어가<br>모든 것을 바꿉니다.`,
-    scaleSub:`모든 앱이 프랑스어를 가르칩니다. 거의 아무도 <em>스페인어에서</em> 프랑스어를 가르치지 않습니다. 모국어 맥락이 어휘를 기억하게 만드는 것입니다.`,
+    scaleSub:`스페인어를 할 줄 알고 프랑스어를 배우고 싶으세요? <em>스페인어로 된 설명</em>을 읽으면서 새 단어를 이미 아는 단어와 연결해 보세요.`,
     problemEye:`언어 학습의 문제`,
     prob1:`<strong>Duolingo와 경쟁사들은 영어 중심</strong> — 스페인어 사용자가 프랑스어를 배울 때도 영어 정의를 통해 안내됩니다.`,
-    prob2:`<strong>맥락 없는 어휘는 기억에 남지 않습니다</strong> — 고립된 단어 연습은 실제 유창성을 만드는 문법적 다리를 놓칩니다.`,
+    prob2:`<strong>문맥 속에서 익힌 단어는 기억에 더 잘 남아요.</strong> 예문을 보면 새 단어를 대화에서 어떻게 쓰는지 알 수 있어요.`,
     prob3:`<strong>중요한 것은 대화입니다</strong> — 하지만 대부분의 앱은 "충분히 실력이 될 때까지" 카페, 공항, 직장 같은 실제 상황을 건너뜁니다.`,
     prob4:`<strong>경로가 없습니다</strong> — 30일 구조 없는 무작위 수업은 대부분의 학습자를 6개월 동안 "bonjour"에 머물게 합니다.`,
     contrastA:`모국어 맥락 없이는 항상 번역하게 됩니다.`,
     contrastB:`The Cunning Linguist와 함께, 언어로 생각합니다.`,
     fc1Title:`30일 구조화 코스`,
-    fc1Body:`1일차부터 자신 있는 대화까지 안내된 경로. 350개 이상의 어휘, 문법 앵커, 매일의 이정표 — 모든 언어 쌍을 위해.`,
+    fc1Body:`매일 새로운 단어와 표현을 익혀 어휘력을 키워 보세요.`,
     fc2Title:`간격 반복 플래시카드`,
     fc2Body:`검증된 기억 과학. 카드는 막 잊으려 할 때 나타납니다. 언어를 배우는 방향에 따라 뒤집기 방향이 조정됩니다.`,
     fc3Title:`실제 대화 시나리오`,
-    fc3Body:`언어 쌍당 8개 이상의 시나리오: 카페, 호텔, 공항, 지하철, 레스토랑, 직장 등. 각 줄에 오디오 포함.`,
-    fc4Title:`90개 언어 쌍 — 어느 방향으로든`,
-    fc4Body:`프랑스어 → 스페인어. 포르투갈어 → 이탈리아어. 한국어 → 일본어. 어느 방향으로든 배울 수 있습니다. 영어 우선이 아닙니다. 모국어 교육.`,
-    pairsH2:`모든 언어.<br>모든 방향.`,
-    pairsSubText:`모국어에서 배우세요 — 영어를 중간 매개로 사용하지 않고.`,
+    fc3Body:`커피 주문하기, 호텔 체크인하기, 길 묻기 등을 연습하세요. 대화하는 두 사람의 말을 모두 들을 수 있어요.`,
+    fc4Title:`19개 언어 지원`,
+    fc4Body:`프랑스어로 스페인어를, 포르투갈어로 이탈리아어를, 한국어로 일본어를 배울 수 있어요.`,
+    pairsH2:`어떤 언어를<br>배우고 싶으세요?`,
+    pairsSubText:`사용하는 언어를 선택하면 수강 가능한 강좌가 표시됩니다.`,
     howEye:`사용 방법`,
     howH2:`세 단계.<br>30일.<br><em style="color:var(--gold)">진정한 유창성.</em>`,
     step1Title:`언어 쌍 선택`,
     step1Body:`모국어와 배우고 싶은 언어를 선택하세요. 가입 불필요 — 어떤 기기에서도 즉시 시작하세요.`,
     step2Title:`30일 경로 따르기`,
-    step2Body:`매일의 수업이 서로 쌓입니다. 어휘, 문법 앵커, 퀴즈, 대화 시나리오 — 모두 모국어 프레임으로.`,
+    step2Body:`전날 배운 내용을 바탕으로 단어와 문법을 익히고 퀴즈와 대화로 복습해요.`,
     step3Title:`익숙해질 때까지 연습`,
     step3Body:`간격 반복이 막 잊으려 할 때 카드를 보여줍니다. 대화 모드에서 각 줄에 오디오가 있는 실제적인 시나리오를 연습합니다.`,
     ctaH2:`세계는 <em>하나</em>가 넘는 언어를 말합니다.<br>당신도 그래야 합니다.`,
@@ -1921,31 +2060,31 @@ const SUPP_STRINGS = {
   },
   el: {
     scaleH:`Η γλώσσα από την οποία μαθαίνεις<br>αλλάζει τα πάντα.`,
-    scaleSub:`Κάθε εφαρμογή σε διδάσκει γαλλικά. Σχεδόν καμία δεν σε διδάσκει γαλλικά <em>από τα ισπανικά</em>. Το πλαίσιο στη μητρική γλώσσα είναι αυτό που κάνει το λεξιλόγιο να μένει.`,
+    scaleSub:`Μιλάς ισπανικά και θέλεις να μάθεις γαλλικά; Οι εξηγήσεις <em>στα ισπανικά</em> σε βοηθούν να συνδέσεις τις νέες λέξεις με όσες ήδη ξέρεις.`,
     problemEye:`ΤΟ ΠΡΟΒΛΗΜΑ ΜΕ ΤΗ ΓΛΩΣΣΟΜΑΘΕΙΑ`,
     prob1:`<strong>Το Duolingo και οι ανταγωνιστές είναι αγγλοκεντρικοί</strong> — ακόμα κι αν μιλάς ισπανικά και μαθαίνεις γαλλικά, ακολουθείς αγγλικούς ορισμούς.`,
-    prob2:`<strong>Το λεξιλόγιο χωρίς πλαίσιο δεν μένει</strong> — απομονωμένες ασκήσεις λέξεων χάνουν τις γραμματικές γέφυρες που χτίζουν πραγματική ευχέρεια.`,
+    prob2:`<strong>Θυμάσαι πιο εύκολα τις λέξεις μέσα σε προτάσεις.</strong> Ένα παράδειγμα σου δείχνει πώς να χρησιμοποιήσεις μια νέα λέξη στη συζήτηση.`,
     prob3:`<strong>Οι συνομιλίες είναι αυτό που μετράει</strong> — αλλά οι περισσότερες εφαρμογές παραλείπουν σενάρια πραγματικής ζωής μέχρι να είσαι "αρκετά προχωρημένος".`,
     prob4:`<strong>Δεν υπάρχει μονοπάτι</strong> — τυχαία μαθήματα χωρίς δομή 30 ημερών αφήνουν τους περισσότερους μαθητές κολλημένους στο "bonjour" για έξι μήνες.`,
     contrastA:`Χωρίς πλαίσιο μητρικής γλώσσας, μεταφράζεις πάντα.`,
     contrastB:`Με το The Cunning Linguist, σκέφτεσαι στη γλώσσα.`,
     fc1Title:`Δομημένα μαθήματα 30 ημερών`,
-    fc1Body:`Ένας καθοδηγούμενος δρόμος από την Ημέρα 1 σε σίγουρη συνομιλία. 350+ στοιχεία λεξιλογίου, γραμματικές άγκυρες και καθημερινοί στόχοι — για κάθε ζεύγος γλωσσών.`,
+    fc1Body:`Κάθε μέρα εμπλουτίζεις το λεξιλόγιό σου με νέες λέξεις και εκφράσεις.`,
     fc2Title:`Κάρτες Επανάληψης με Διαστήματα`,
     fc2Body:`Η αποδεδειγμένη επιστήμη της μνήμης. Οι κάρτες εμφανίζονται όταν πρόκειται να τις ξεχάσεις. Η κατεύθυνση προσαρμόζεται ανάλογα με το αν μαθαίνεις προς ή από μια γλώσσα.`,
     fc3Title:`Πραγματικά Σενάρια Συνομιλίας`,
-    fc3Body:`8+ σενάρια ανά ζεύγος: καφέ, ξενοδοχείο, αεροδρόμιο, μετρό, εστιατόριο, χώρος εργασίας και άλλα. Με ήχο ανά γραμμή.`,
-    fc4Title:`90 Ζεύγη Γλωσσών — Σε Οποιαδήποτε Κατεύθυνση`,
-    fc4Body:`Γαλλικά → Ισπανικά. Πορτογαλικά → Ιταλικά. Κορεάτικα → Ιαπωνικά. Μάθε σε οποιαδήποτε κατεύθυνση. Όχι μόνο αγγλικά πρώτα. Εκπαίδευση στη μητρική γλώσσα.`,
-    pairsH2:`Κάθε γλώσσα.<br>Κάθε κατεύθυνση.`,
-    pairsSubText:`Μάθε από τη μητρική σου γλώσσα — όχι μέσω αγγλικών ως ενδιάμεσο.`,
+    fc3Body:`Εξασκήσου στο πώς να παραγγείλεις καφέ, να κάνεις check-in σε ξενοδοχείο ή να ζητήσεις οδηγίες. Άκου και τους δύο συνομιλητές.`,
+    fc4Title:`19 γλώσσες`,
+    fc4Body:`Μάθε ισπανικά στα γαλλικά, ιταλικά στα πορτογαλικά ή ιαπωνικά στα κορεατικά.`,
+    pairsH2:`Ποια γλώσσα<br>θέλεις να μάθεις;`,
+    pairsSubText:`Διάλεξε μια γλώσσα που μιλάς για να δεις τα διαθέσιμα μαθήματα.`,
     howEye:`ΠΩΣ ΛΕΙΤΟΥΡΓΕΙ`,
     howH2:`Τρία βήματα.<br>Τριάντα μέρες.<br><em style="color:var(--gold)">Πραγματική ευχέρεια.</em>`,
     step1Title:`Επίλεξε το ζεύγος γλωσσών σου`,
     step1Body:`Επίλεξε τη μητρική σου γλώσσα και αυτή που θέλεις να μάθεις. Χωρίς εγγραφή — ξεκίνα αμέσως από οποιαδήποτε συσκευή.`,
     step2Title:`Ακολούθησε το μονοπάτι 30 ημερών`,
-    step2Body:`Τα καθημερινά μαθήματα χτίζονται το ένα πάνω στο άλλο. Λεξιλόγιο, γραμματικές άγκυρες, κουίζ και σενάρια συνομιλίας — όλα στο πλαίσιο της μητρικής σου.`,
-    step3Title:`Εξάσκηση μέχρι να μείνει`,
+    step2Body:`Κάθε μάθημα βασίζεται στο προηγούμενο και περιλαμβάνει λεξιλόγιο, γραμματική, κουίζ και διαλόγους.`,
+    step3Title:`Εξασκήσου για να θυμάσαι τις λέξεις`,
     step3Body:`Η επανάληψη με διαστήματα δείχνει κάρτες όταν πρόκειται να τις ξεχάσεις. Η λειτουργία συνομιλίας σου επιτρέπει να εξασκείσαι με ήχο σε κάθε γραμμή.`,
     ctaH2:`Ο κόσμος μιλά περισσότερες από <em>μία</em> γλώσσα.<br>Κι εσύ θα πρέπει.`,
     ctaBrowse:`Εξερεύνησε τα ζεύγη γλωσσών`,
@@ -1953,31 +2092,31 @@ const SUPP_STRINGS = {
   },
   sq: {
     scaleH:`Gjuha nga e cila mëson<br>ndryshon gjithçka.`,
-    scaleSub:`Çdo aplikacion të mëson frëngjisht. Pothuajse asnjë nuk të mëson frëngjisht <em>nga spanishtja</em>. Konteksti në gjuhën amtare është ajo që e bën fjalësinë të mbetet mend.`,
+    scaleSub:`Flet spanjisht dhe dëshiron të mësosh frëngjisht? Shpjegimet <em>në spanjisht</em> të ndihmojnë t’i lidhësh fjalët e reja me ato që i di tashmë.`,
     problemEye:`PROBLEMI ME MËSIMIN E GJUHËVE`,
     prob1:`<strong>Duolingo dhe konkurrentët janë anglocentrikë</strong> — edhe nëse flet spanjisht dhe mëson frëngjisht, udhëhiqesh nëpërmjet përkufizimeve angleze.`,
-    prob2:`<strong>Fjalësia pa kontekst nuk mbetet mend</strong> — ushtrimet e fjalëve të izoluara humbasin urat gramatikore që ndërtojnë vërtet rrjedhshmërinë.`,
+    prob2:`<strong>Fjalët mbahen mend më lehtë në kontekst.</strong> Një shembull të tregon si ta përdorësh një fjalë të re në bisedë.`,
     prob3:`<strong>Bisedat janë ajo që ka rëndësi</strong> — por shumica e aplikacioneve anashkalojnë skenarë të jetës reale si kafenetë, aeroportet dhe vendet e punës deri sa të jesh "mjaft i avancuar".`,
     prob4:`<strong>Nuk ka një rrugë</strong> — mësimet e rastësishme pa strukturë 30-ditore lënë shumicën e nxënësve të bllokuar te "bonjour" për gjashtë muaj.`,
     contrastA:`Pa kontekstin e gjuhës amtare, gjithmonë po përkthesh.`,
     contrastB:`Me The Cunning Linguist, mendon në gjuhë.`,
     fc1Title:`Kurse të Strukturuara 30-Ditore`,
-    fc1Body:`Një rrugë e udhëhequr nga Dita 1 deri te biseda e sigurt. 350+ elementë fjalësi, spango gramatikore dhe piketa ditore — për çdo çift gjuhësh.`,
+    fc1Body:`Çdo ditë pasuroje fjalorin me fjalë dhe shprehje të reja.`,
     fc2Title:`Kartela me Përsëritje të Hapësuar`,
     fc2Body:`Shkenca e provuar e kujtesës. Kartelat shfaqen kur je gati t'i harrosh. Drejtimi përshtatet bazuar nëse po mëson drejt ose nga një gjuhë.`,
     fc3Title:`Skenarë të Vërtetë Bisede`,
-    fc3Body:`8+ skenarë për çift: kafene, hotel, aeroport, metro, restorant, vend pune dhe më shumë. Me audio për çdo rresht.`,
-    fc4Title:`90 Çifte Gjuhësh — Në Çfarëdo Drejtimi`,
-    fc4Body:`Frëngjisht → Spanjisht. Portugalisht → Italisht. Koreanjisht → Japonisht. Mëso në çfarëdo drejtimi. Jo vetëm anglezisht-fillim. Mësimdhënie në gjuhën amtare.`,
-    pairsH2:`Çdo gjuhë.<br>Çdo drejtim.`,
-    pairsSubText:`Mëso nga gjuha jote amtare — jo nëpërmjet anglishtes si ndërmjetës.`,
+    fc3Body:`Ushtrohu si të porositësh kafe, të regjistrohesh në hotel ose të pyesësh për rrugën. Dëgjo të dy bashkëbiseduesit.`,
+    fc4Title:`19 gjuhë`,
+    fc4Body:`Mëso spanjisht në frëngjisht, italisht në portugalisht ose japonisht në koreanisht.`,
+    pairsH2:`Cilën gjuhë<br>dëshiron të mësosh?`,
+    pairsSubText:`Zgjidh një gjuhë që flet për të parë kurset e disponueshme.`,
     howEye:`SI FUNKSIONON`,
     howH2:`Tre hapa.<br>Tridhjetë ditë.<br><em style="color:var(--gold)">Rrjedhshmëri e vërtetë.</em>`,
     step1Title:`Zgjidh çiftin tënd të gjuhëve`,
     step1Body:`Zgjidh gjuhën tënde amtare dhe atë që dëshiron të mësosh. Nuk kërkohet regjistrim — fillo menjëherë nga çdo pajisje.`,
     step2Title:`Ndiq rrugën 30-ditore`,
-    step2Body:`Mësimet ditore ndërtohen njëra mbi tjetrën. Fjalësi, spango gramatikore, kuize dhe skenarë bisedash — të gjitha në kuadrin e gjuhës tënde amtare.`,
-    step3Title:`Praktiko derisa të mbetet mend`,
+    step2Body:`Çdo mësim mbështetet tek ai i ditës së kaluar dhe përfshin fjalor, gramatikë, pyetje dhe dialogë.`,
+    step3Title:`Ushtrohu për t’i mbajtur mend fjalët`,
     step3Body:`Përsëritja e hapësuar shfaq kartelat kur je gati t'i harrosh. Modaliteti i bisedës të lejon të punosh me skenarë realistë me audio në çdo rresht.`,
     ctaH2:`Bota flet më shumë se <em>një</em> gjuhë.<br>Edhe ti duhet.`,
     ctaBrowse:`Shfleto çiftet e gjuhëve`,
@@ -1985,31 +2124,31 @@ const SUPP_STRINGS = {
   },
   pl: {
     scaleH:`Język, od którego zaczynasz naukę,<br>zmienia wszystko.`,
-    scaleSub:`Każda aplikacja uczy cię francuskiego. Prawie żadna nie uczy cię francuskiego <em>z hiszpańskiego</em>. Kontekst w ojczystym języku sprawia, że słownictwo zostaje w głowie.`,
+    scaleSub:`Mówisz po hiszpańsku i chcesz uczyć się francuskiego? Objaśnienia <em>po hiszpańsku</em> pomogą ci skojarzyć nowe słowa z tymi, które już znasz.`,
     problemEye:`PROBLEM Z NAUKĄ JĘZYKÓW`,
     prob1:`<strong>Duolingo i konkurenci są anglocentryczni</strong> — nawet jeśli mówisz po hiszpańsku i uczysz się francuskiego, uczysz się przez angielskie definicje.`,
-    prob2:`<strong>Słownictwo bez kontekstu nie zapada w pamięć</strong> — ćwiczenia izolowanych słów pomijają gramatyczne pomosty, które naprawdę budują płynność.`,
+    prob2:`<strong>Łatwiej zapamiętać słowa w kontekście.</strong> Przykładowe zdanie pokazuje, jak użyć nowego słowa w rozmowie.`,
     prob3:`<strong>Rozmowy są tym, co się liczy</strong> — ale większość aplikacji pomija scenariusze z prawdziwego życia, takie jak kawiarnie, lotniska i miejsca pracy, dopóki nie jesteś "wystarczająco zaawansowany".`,
     prob4:`<strong>Nie ma ścieżki</strong> — przypadkowe lekcje bez struktury 30 dni pozostawiają większość uczących się przy "bonjour" przez sześć miesięcy.`,
     contrastA:`Bez kontekstu ojczystego języka, zawsze tłumaczysz.`,
     contrastB:`Z The Cunning Linguist myślisz w danym języku.`,
     fc1Title:`30-dniowe kursy strukturalne`,
-    fc1Body:`Prowadzona ścieżka od Dnia 1 do pewnej siebie rozmowy. 350+ elementów słownictwa, kotwice gramatyczne i dzienne kamienie milowe — dla każdej pary językowej.`,
+    fc1Body:`Codziennie wzbogacasz swoje słownictwo o nowe słowa i zwroty.`,
     fc2Title:`Fiszki z powtarzaniem rozłożonym w czasie`,
     fc2Body:`Sprawdzona nauka pamięci. Karty pojawiają się, gdy zaraz je zapomnisz. Kierunek przewracania dostosowuje się do tego, czy uczysz się do czy od języka.`,
     fc3Title:`Prawdziwe scenariusze konwersacyjne`,
-    fc3Body:`8+ scenariuszy na parę: kawiarnia, hotel, lotnisko, metro, restauracja, miejsce pracy i więcej. Z dźwiękiem na każdej linii.`,
-    fc4Title:`90 par językowych — w każdym kierunku`,
-    fc4Body:`Francuski → Hiszpański. Portugalski → Włoski. Koreański → Japoński. Ucz się w każdym kierunku. Nie tylko angielski na pierwszym miejscu. Nauczanie w ojczystym języku.`,
-    pairsH2:`Dowolny język.<br>Dowolny kierunek.`,
-    pairsSubText:`Ucz się ze swojego ojczystego języka — nie przez angielski jako pośrednika.`,
+    fc3Body:`Poćwicz zamawianie kawy, meldowanie się w hotelu i pytanie o drogę. Posłuchaj obu stron rozmowy.`,
+    fc4Title:`19 języków`,
+    fc4Body:`Ucz się hiszpańskiego po francusku, włoskiego po portugalsku lub japońskiego po koreańsku.`,
+    pairsH2:`Jakiego języka<br>chcesz się uczyć?`,
+    pairsSubText:`Wybierz język, którym mówisz, by zobaczyć dostępne kursy.`,
     howEye:`JAK TO DZIAŁA`,
     howH2:`Trzy kroki.<br>Trzydzieści dni.<br><em style="color:var(--gold)">Prawdziwa płynność.</em>`,
     step1Title:`Wybierz parę językową`,
     step1Body:`Wybierz swój ojczysty język i ten, którego chcesz się uczyć. Bez rejestracji — zacznij natychmiast z dowolnego urządzenia.`,
     step2Title:`Podążaj 30-dniową ścieżką`,
-    step2Body:`Codzienne lekcje budują się na sobie. Słownictwo, kotwice gramatyczne, quizy i scenariusze konwersacyjne — wszystko w ramach twojego ojczystego języka.`,
-    step3Title:`Ćwicz, aż zostanie w głowie`,
+    step2Body:`Każda lekcja nawiązuje do poprzedniej. Poznawaj słownictwo i gramatykę, rozwiązuj quizy i słuchaj dialogów.`,
+    step3Title:`Ćwicz, aż słowa wejdą ci w nawyk`,
     step3Body:`Powtarzanie rozłożone w czasie pokazuje karty, gdy zaraz je zapomnisz. Tryb konwersacji pozwala ci pracować przez realistyczne scenariusze z dźwiękiem na każdej linii.`,
     ctaH2:`Świat mówi więcej niż <em>jednym</em> językiem.<br>Ty też powinieneś.`,
     ctaBrowse:`Przeglądaj pary językowe`,
@@ -2017,30 +2156,30 @@ const SUPP_STRINGS = {
   },
   th: {
     scaleH:`ภาษาที่คุณเรียนจาก<br>เปลี่ยนแปลงทุกสิ่ง`,
-    scaleSub:`ทุกแอปสอนภาษาฝรั่งเศสให้คุณ แทบไม่มีแอปใดที่สอนภาษาฝรั่งเศส<em>จากภาษาสเปน</em> บริบทในภาษาแม่คือสิ่งที่ทำให้คำศัพท์จำได้`,
+    scaleSub:`คุณพูดภาษาสเปนและอยากเรียนภาษาฝรั่งเศสใช่ไหม คำอธิบาย<em>เป็นภาษาสเปน</em>ช่วยให้คุณเชื่อมโยงคำใหม่กับคำที่รู้จักอยู่แล้ว`,
     problemEye:`ปัญหาของการเรียนภาษา`,
     prob1:`<strong>Duolingo และคู่แข่งเป็นศูนย์กลางภาษาอังกฤษ</strong> — แม้คุณจะพูดภาษาสเปนและเรียนภาษาฝรั่งเศส ก็ยังถูกนำทางผ่านคำนิยามภาษาอังกฤษ`,
-    prob2:`<strong>คำศัพท์ที่ไม่มีบริบทไม่คงอยู่</strong> — การฝึกคำศัพท์แบบแยกส่วนพลาดสะพานไวยากรณ์ที่สร้างความคล่องแคล่วจริงๆ`,
+    prob2:`<strong>การเรียนคำศัพท์ในบริบทช่วยให้จำได้ง่ายขึ้น</strong> ประโยคตัวอย่างช่วยให้เห็นวิธีใช้คำใหม่ในบทสนทนา`,
     prob3:`<strong>การสนทนาคือสิ่งที่สำคัญ</strong> — แต่แอปส่วนใหญ่ข้ามสถานการณ์ในโลกจริงเช่นคาเฟ่ สนามบิน และที่ทำงานจนกว่าคุณจะ "ก้าวหน้าพอ"`,
     prob4:`<strong>ไม่มีเส้นทาง</strong> — บทเรียนสุ่มโดยไม่มีโครงสร้าง 30 วันทำให้ผู้เรียนส่วนใหญ่ติดอยู่ที่ "bonjour" เป็นเวลาหกเดือน`,
     contrastA:`ไม่มีบริบทภาษาแม่ คุณก็แปลอยู่เสมอ`,
     contrastB:`ด้วย The Cunning Linguist คุณคิดในภาษานั้น`,
     fc1Title:`หลักสูตรมีโครงสร้าง 30 วัน`,
-    fc1Body:`เส้นทางที่มีผู้นำทางจากวันที่ 1 ถึงการสนทนาที่มั่นใจ คำศัพท์ 350+ รายการ จุดยึดไวยากรณ์ และเป้าหมายรายวัน — สำหรับทุกคู่ภาษา`,
+    fc1Body:`เรียนรู้คำศัพท์และสำนวนใหม่ ๆ เพิ่มขึ้นทุกวัน`,
     fc2Title:`แฟลชการ์ดการทบทวนแบบเว้นระยะ`,
     fc2Body:`วิทยาศาสตร์ด้านความจำที่ได้รับการพิสูจน์แล้ว การ์ดจะปรากฏเมื่อคุณกำลังจะลืม ทิศทางการพลิกปรับตามว่าคุณกำลังเรียนไปยังหรือจากภาษา`,
     fc3Title:`สถานการณ์การสนทนาจริง`,
-    fc3Body:`8+ สถานการณ์ต่อคู่: คาเฟ่ โรงแรม สนามบิน รถไฟใต้ดิน ร้านอาหาร ที่ทำงาน และอื่นๆ พร้อมเสียงในทุกบรรทัด`,
-    fc4Title:`90 คู่ภาษา — ทุกทิศทาง`,
-    fc4Body:`ฝรั่งเศส → สเปน โปรตุเกส → อิตาลี เกาหลี → ญี่ปุ่น เรียนในทุกทิศทาง ไม่ใช่แค่ภาษาอังกฤษก่อน การเรียนการสอนในภาษาแม่ตลอดเวลา`,
-    pairsH2:`ภาษาใดก็ได้<br>ทิศทางใดก็ได้`,
-    pairsSubText:`เรียนจากภาษาแม่ของคุณ — ไม่ผ่านภาษาอังกฤษเป็นตัวกลาง`,
+    fc3Body:`ฝึกสั่งกาแฟ เช็กอินที่โรงแรม หรือถามทาง พร้อมฟังเสียงคู่สนทนาทั้งสองฝ่าย`,
+    fc4Title:`รองรับ 19 ภาษา`,
+    fc4Body:`เรียนภาษาสเปนด้วยภาษาฝรั่งเศส ภาษาอิตาลีด้วยภาษาโปรตุเกส หรือภาษาญี่ปุ่นด้วยภาษาเกาหลี`,
+    pairsH2:`คุณอยากเรียน<br>ภาษาอะไร`,
+    pairsSubText:`เลือกภาษาที่คุณพูดได้เพื่อดูหลักสูตรที่เปิดสอน`,
     howEye:`วิธีการใช้`,
     howH2:`สามขั้นตอน<br>สามสิบวัน<br><em style="color:var(--gold)">ความคล่องแคล่วจริง</em>`,
     step1Title:`เลือกคู่ภาษาของคุณ`,
     step1Body:`เลือกภาษาแม่และภาษาที่คุณต้องการเรียน ไม่ต้องสมัครสมาชิก — เริ่มได้ทันทีจากอุปกรณ์ใดก็ได้`,
     step2Title:`ทำตามเส้นทาง 30 วัน`,
-    step2Body:`บทเรียนรายวันสร้างบนกันและกัน คำศัพท์ จุดยึดไวยากรณ์ แบบทดสอบ และสถานการณ์การสนทนา — ทั้งหมดในกรอบภาษาแม่ของคุณ`,
+    step2Body:`แต่ละบทต่อยอดจากวันก่อนด้วยคำศัพท์ ไวยากรณ์ แบบทดสอบ และบทสนทนา`,
     step3Title:`ฝึกจนจำได้`,
     step3Body:`การทบทวนแบบเว้นระยะแสดงการ์ดเมื่อคุณกำลังจะลืม โหมดการสนทนาช่วยให้คุณฝึกสถานการณ์จริงพร้อมเสียงในทุกบรรทัด`,
     ctaH2:`โลกพูดมากกว่า<em>หนึ่ง</em>ภาษา<br>คุณก็ควรเช่นกัน`,
@@ -2049,31 +2188,31 @@ const SUPP_STRINGS = {
   },
   sw: {
     scaleH:`Lugha unayojifunza kutoka kwake<br>hubadilisha kila kitu.`,
-    scaleSub:`Kila programu inakufundisha Kifaransa. Karibu hakuna inayokufundisha Kifaransa <em>kutoka Kihispania</em>. Muktadha wa lugha ya asili ndio unaofanya msamiati ukae akilini.`,
+    scaleSub:`Unazungumza Kihispania na unataka kujifunza Kifaransa? Maelezo <em>kwa Kihispania</em> yanakusaidia kuhusisha maneno mapya na yale unayoyajua tayari.`,
     problemEye:`TATIZO NA KUJIFUNZA LUGHA`,
     prob1:`<strong>Duolingo na washindani wao wanazingatia Kiingereza</strong> — hata ukizungumza Kihispania na kujifunza Kifaransa, unaelekezwa kupitia ufafanuzi wa Kiingereza.`,
-    prob2:`<strong>Msamiati bila muktadha haukaa</strong> — mazoezi ya maneno yaliyotengwa yanakosa madaraja ya kisarufi yanayojenga ufasaha wa kweli.`,
+    prob2:`<strong>Ni rahisi kukumbuka maneno katika muktadha wake.</strong> Sentensi ya mfano inakuonyesha jinsi ya kutumia neno jipya katika mazungumzo.`,
     prob3:`<strong>Mazungumzo ndiyo yanayohusika</strong> — lakini programu nyingi zinaruka hali za ulimwengu halisi kama migahawa, viwanja vya ndege na sehemu za kazi mpaka "unapokuwa wa hali ya juu vya kutosha".`,
     prob4:`<strong>Hakuna njia</strong> — masomo ya nasibu bila muundo wa siku 30 huacha waujuzi wengi wakiwa wamekwama kwa "bonjour" kwa miezi sita.`,
     contrastA:`Bila muktadha wa lugha ya asili, daima unatafsiri.`,
     contrastB:`Na The Cunning Linguist, unafikiri katika lugha.`,
     fc1Title:`Kozi za Muundo wa Siku 30`,
-    fc1Body:`Njia iliyoongozwa kutoka Siku ya 1 hadi mazungumzo ya ujasiri. Maneno 350+, nanga za kisarufi na alama za kila siku — kwa kila jozi ya lugha.`,
+    fc1Body:`Kila siku unaongeza maneno na misemo mipya kwenye msamiati wako.`,
     fc2Title:`Kadi za Kurudia kwa Nafasi`,
     fc2Body:`Sayansi iliyothibitishwa ya kumbukumbu. Kadi zinaonekana unapokaribia kusahau. Mwelekeo hurekebika kulingana na kama unajifunza kwenda au kutoka lugha.`,
     fc3Title:`Hali za Mazungumzo za Kweli`,
-    fc3Body:`Hali 8+ kwa kila jozi: mkahawa, hoteli, kiwanja cha ndege, metro, mkahawa wa chakula, mahali pa kazi na zaidi. Na sauti kwa kila mstari.`,
-    fc4Title:`Jozi 90 za Lugha — Kwa Mwelekeo Wowote`,
-    fc4Body:`Kifaransa → Kihispania. Kireno → Kiitaliano. Kikorea → Kijapani. Jifunze kwa mwelekeo wowote. Si Kiingereza kwanza tu. Mafunzo katika lugha ya asili.`,
-    pairsH2:`Lugha yoyote.<br>Mwelekeo wowote.`,
-    pairsSubText:`Jifunza kutoka lugha yako ya asili — si kupitia Kiingereza kama kati.`,
+    fc3Body:`Jizoeze kuagiza kahawa, kujiandikisha hotelini au kuuliza njia. Wasikilize wazungumzaji wote wawili.`,
+    fc4Title:`Lugha 19`,
+    fc4Body:`Jifunze Kihispania kwa Kifaransa, Kiitaliano kwa Kireno au Kijapani kwa Kikorea.`,
+    pairsH2:`Unataka kujifunza<br>lugha gani?`,
+    pairsSubText:`Chagua lugha unayozungumza ili kuona kozi zinazopatikana.`,
     howEye:`JINSI INAVYOFANYA KAZI`,
     howH2:`Hatua tatu.<br>Siku thelathini.<br><em style="color:var(--gold)">Ufasaha wa kweli.</em>`,
     step1Title:`Chagua jozi yako ya lugha`,
     step1Body:`Chagua lugha yako ya asili na unayotaka kujifunza. Hakuna usajili unaohitajika — anza mara moja kutoka kifaa chochote.`,
     step2Title:`Fuata njia ya siku 30`,
-    step2Body:`Masomo ya kila siku yanajengana. Msamiati, nanga za kisarufi, maswali na hali za mazungumzo — yote katika mfumo wa lugha yako ya asili.`,
-    step3Title:`Fanya mazoezi hadi ikae`,
+    step2Body:`Kila somo linategemea ulichokijifunza siku iliyopita. Jifunze msamiati na sarufi, fanya majaribio mafupi na usikilize mazungumzo.`,
+    step3Title:`Fanya mazoezi ili ukumbuke maneno`,
     step3Body:`Kurudia kwa nafasi kunaonyesha kadi unapokaribia kusahau. Hali ya mazungumzo inakuruhusu kufanya kazi kupitia hali za kweli na sauti kwa kila mstari.`,
     ctaH2:`Ulimwengu unazungumza zaidi ya lugha <em>moja</em>.<br>Wewe pia unapaswa.`,
     ctaBrowse:`Vinjari Jozi za Lugha`,
@@ -2081,30 +2220,30 @@ const SUPP_STRINGS = {
   },
   vi: {
     scaleH:`Ngôn ngữ bạn học từ đó<br>thay đổi tất cả.`,
-    scaleSub:`Mọi ứng dụng đều dạy bạn tiếng Pháp. Hầu như không có ứng dụng nào dạy tiếng Pháp <em>từ tiếng Tây Ban Nha</em>. Ngữ cảnh bằng ngôn ngữ mẹ đẻ là điều giúp từ vựng ghi nhớ.`,
+    scaleSub:`Bạn nói tiếng Tây Ban Nha và muốn học tiếng Pháp? Phần giải thích <em>bằng tiếng Tây Ban Nha</em> giúp bạn liên hệ từ mới với những từ đã biết.`,
     problemEye:`VẤN ĐỀ VỚI VIỆC HỌC NGÔN NGỮ`,
     prob1:`<strong>Duolingo và các đối thủ lấy tiếng Anh làm trung tâm</strong> — ngay cả khi bạn nói tiếng Tây Ban Nha và học tiếng Pháp, bạn vẫn được hướng dẫn qua các định nghĩa tiếng Anh.`,
-    prob2:`<strong>Từ vựng không có ngữ cảnh không ghi nhớ được</strong> — các bài tập từ đơn lẻ bỏ qua các cầu nối ngữ pháp thực sự xây dựng sự trôi chảy.`,
+    prob2:`<strong>Bạn dễ nhớ từ hơn khi học trong ngữ cảnh.</strong> Câu ví dụ cho bạn thấy cách dùng từ mới khi trò chuyện.`,
     prob3:`<strong>Hội thoại mới là điều quan trọng</strong> — nhưng hầu hết các ứng dụng bỏ qua các tình huống thực tế như quán cà phê, sân bay và nơi làm việc cho đến khi bạn "đủ nâng cao".`,
     prob4:`<strong>Không có lộ trình</strong> — các bài học ngẫu nhiên không có cấu trúc 30 ngày khiến hầu hết người học bị mắc kẹt ở "bonjour" trong sáu tháng.`,
     contrastA:`Không có ngữ cảnh ngôn ngữ mẹ đẻ, bạn luôn phải dịch.`,
     contrastB:`Với The Cunning Linguist, bạn suy nghĩ bằng ngôn ngữ đó.`,
     fc1Title:`Khóa học có cấu trúc 30 ngày`,
-    fc1Body:`Lộ trình có hướng dẫn từ Ngày 1 đến hội thoại tự tin. 350+ mục từ vựng, neo ngữ pháp và cột mốc hàng ngày — cho mọi cặp ngôn ngữ.`,
+    fc1Body:`Mỗi ngày, bạn học thêm các từ và cách diễn đạt mới.`,
     fc2Title:`Thẻ ôn tập ngắt quãng`,
     fc2Body:`Khoa học bộ nhớ đã được chứng minh. Thẻ xuất hiện khi bạn sắp quên chúng. Hướng lật thích nghi dựa trên việc bạn đang học đến hay từ một ngôn ngữ.`,
     fc3Title:`Tình huống hội thoại thực tế`,
-    fc3Body:`8+ tình huống mỗi cặp: quán cà phê, khách sạn, sân bay, tàu điện ngầm, nhà hàng, nơi làm việc và nhiều hơn. Với âm thanh mỗi dòng.`,
-    fc4Title:`90 cặp ngôn ngữ — mọi hướng`,
-    fc4Body:`Tiếng Pháp → Tiếng Tây Ban Nha. Tiếng Bồ Đào Nha → Tiếng Ý. Tiếng Hàn → Tiếng Nhật. Học theo mọi hướng. Không chỉ tiếng Anh trước. Giảng dạy bằng ngôn ngữ mẹ đẻ.`,
-    pairsH2:`Ngôn ngữ nào cũng được.<br>Hướng nào cũng được.`,
-    pairsSubText:`Học từ ngôn ngữ mẹ đẻ của bạn — không qua tiếng Anh như một trung gian.`,
+    fc3Body:`Luyện cách gọi cà phê, nhận phòng khách sạn hoặc hỏi đường. Nghe lời thoại của cả hai người.`,
+    fc4Title:`19 ngôn ngữ`,
+    fc4Body:`Học tiếng Tây Ban Nha bằng tiếng Pháp, tiếng Ý bằng tiếng Bồ Đào Nha hoặc tiếng Nhật bằng tiếng Hàn.`,
+    pairsH2:`Bạn muốn học<br>tiếng gì?`,
+    pairsSubText:`Chọn ngôn ngữ bạn nói để xem các khóa học hiện có.`,
     howEye:`CÁCH HOẠT ĐỘNG`,
     howH2:`Ba bước.<br>Ba mươi ngày.<br><em style="color:var(--gold)">Sự trôi chảy thực sự.</em>`,
     step1Title:`Chọn cặp ngôn ngữ của bạn`,
     step1Body:`Chọn ngôn ngữ mẹ đẻ và ngôn ngữ bạn muốn học. Không cần đăng ký — bắt đầu ngay lập tức từ bất kỳ thiết bị nào.`,
     step2Title:`Theo lộ trình 30 ngày`,
-    step2Body:`Các bài học hàng ngày xây dựng lẫn nhau. Từ vựng, neo ngữ pháp, câu đố và tình huống hội thoại — tất cả trong khung ngôn ngữ mẹ đẻ của bạn.`,
+    step2Body:`Mỗi bài học đều tiếp nối bài hôm trước với từ vựng, ngữ pháp, câu đố và hội thoại.`,
     step3Title:`Luyện tập cho đến khi nhớ`,
     step3Body:`Ôn tập ngắt quãng hiển thị thẻ khi bạn sắp quên. Chế độ hội thoại cho phép bạn luyện tập các tình huống thực tế với âm thanh trên mỗi dòng.`,
     ctaH2:`Thế giới nói nhiều hơn <em>một</em> ngôn ngữ.<br>Bạn cũng nên như vậy.`,
@@ -2113,31 +2252,31 @@ const SUPP_STRINGS = {
   },
   id: {
     scaleH:`Bahasa yang kamu pelajari dari<br>mengubah segalanya.`,
-    scaleSub:`Setiap aplikasi mengajari kamu bahasa Prancis. Hampir tidak ada yang mengajarimu bahasa Prancis <em>dari bahasa Spanyol</em>. Konteks dalam bahasa ibu adalah yang membuat kosakata menempel.`,
+    scaleSub:`Kamu bisa berbahasa Spanyol dan ingin belajar bahasa Prancis? Penjelasan <em>dalam bahasa Spanyol</em> membantumu mengaitkan kata baru dengan kata yang sudah kamu kenal.`,
     problemEye:`MASALAH DENGAN BELAJAR BAHASA`,
     prob1:`<strong>Duolingo dan pesaing berpusat pada bahasa Inggris</strong> — bahkan jika kamu berbicara bahasa Spanyol dan belajar bahasa Prancis, kamu dipandu melalui definisi bahasa Inggris.`,
-    prob2:`<strong>Kosakata tanpa konteks tidak menempel</strong> — latihan kata-kata terisolasi melewatkan jembatan tata bahasa yang benar-benar membangun kefasihan.`,
+    prob2:`<strong>Kata lebih mudah diingat dalam konteks.</strong> Contoh kalimat menunjukkan cara menggunakan kata baru dalam percakapan.`,
     prob3:`<strong>Percakapan adalah yang penting</strong> — tapi kebanyakan aplikasi melewati skenario dunia nyata seperti kafe, bandara, dan tempat kerja sampai kamu "cukup mahir".`,
     prob4:`<strong>Tidak ada jalur</strong> — pelajaran acak tanpa struktur 30 hari membuat sebagian besar pelajar terjebak di "bonjour" selama enam bulan.`,
     contrastA:`Tanpa konteks bahasa ibu, kamu selalu menerjemahkan.`,
     contrastB:`Dengan The Cunning Linguist, kamu berpikir dalam bahasa itu.`,
     fc1Title:`Kursus Terstruktur 30 Hari`,
-    fc1Body:`Jalur terpandu dari Hari 1 hingga percakapan yang percaya diri. 350+ item kosakata, jangkar tata bahasa, dan pencapaian harian — untuk setiap pasangan bahasa.`,
+    fc1Body:`Setiap hari, tambahkan kata dan ungkapan baru ke dalam kosakatamu.`,
     fc2Title:`Kartu Flash Pengulangan Terjadwal`,
     fc2Body:`Ilmu memori yang terbukti. Kartu muncul ketika kamu hampir melupakannya. Arah balik menyesuaikan berdasarkan apakah kamu belajar ke atau dari suatu bahasa.`,
     fc3Title:`Skenario Percakapan Nyata`,
-    fc3Body:`8+ skenario per pasangan: kafe, hotel, bandara, metro, restoran, tempat kerja, dan lainnya. Dengan audio per baris agar kamu bisa mendengar setiap respons.`,
-    fc4Title:`90 Pasangan Bahasa — Arah Mana Saja`,
-    fc4Body:`Prancis → Spanyol. Portugis → Italia. Korea → Jepang. Belajar ke arah mana saja. Tidak hanya bahasa Inggris dulu. Pengajaran dalam bahasa ibu sepanjang waktu.`,
-    pairsH2:`Bahasa apa saja.<br>Arah mana saja.`,
-    pairsSubText:`Belajar dari bahasa ibumu — tidak melalui bahasa Inggris sebagai perantara.`,
+    fc3Body:`Berlatihlah memesan kopi, check-in di hotel, atau menanyakan arah. Dengarkan kedua orang yang bercakap-cakap.`,
+    fc4Title:`19 bahasa`,
+    fc4Body:`Pelajari bahasa Spanyol dalam bahasa Prancis, bahasa Italia dalam bahasa Portugis, atau bahasa Jepang dalam bahasa Korea.`,
+    pairsH2:`Bahasa apa yang<br>ingin kamu pelajari?`,
+    pairsSubText:`Pilih bahasa yang kamu kuasai untuk melihat kursus yang tersedia.`,
     howEye:`CARA KERJA`,
     howH2:`Tiga langkah.<br>Tiga puluh hari.<br><em style="color:var(--gold)">Kefasihan nyata.</em>`,
     step1Title:`Pilih pasangan bahasamu`,
     step1Body:`Pilih bahasa ibumu dan bahasa yang ingin kamu pelajari. Tidak perlu mendaftar — mulai langsung dari perangkat apa saja.`,
     step2Title:`Ikuti jalur 30 hari`,
-    step2Body:`Pelajaran harian dibangun satu sama lain. Kosakata, jangkar tata bahasa, kuis, dan skenario percakapan — semuanya dalam kerangka bahasa ibumu.`,
-    step3Title:`Berlatih sampai melekat`,
+    step2Body:`Setiap pelajaran melanjutkan materi hari sebelumnya dengan kosakata, tata bahasa, kuis, dan percakapan.`,
+    step3Title:`Berlatih agar lebih mudah mengingat`,
     step3Body:`Pengulangan terjadwal menampilkan kartu ketika kamu hampir melupakannya. Mode percakapan memungkinkan kamu mengerjakan skenario realistis dengan audio di setiap baris.`,
     ctaH2:`Dunia berbicara lebih dari <em>satu</em> bahasa.<br>Kamu juga seharusnya.`,
     ctaBrowse:`Jelajahi Pasangan Bahasa`,
@@ -2145,10 +2284,33 @@ const SUPP_STRINGS = {
   },
 };
 
+// Use each language's own name in the page menu so users can always find it.
+// Course choices, on the other hand, follow the page's display language.
+const NATIVE_NAMES = {
+  en:'English', fr:'Français', es:'Español', pt:'Português', el:'Ελληνικά', sq:'Shqip',
+  it:'Italiano', ja:'日本語', de:'Deutsch', ko:'한국어', nl:'Nederlands', ru:'Русский',
+  zh:'普通话', ar:'العربية', hi:'हिन्दी', tr:'Türkçe', pl:'Polski', th:'ไทย',
+  sw:'Kiswahili', vi:'Tiếng Việt', id:'Bahasa Indonesia'
+};
+let displayNames = LANG_NAMES;
+function languageName(code) { return displayNames[code] || LANG_NAMES[code]; }
+function landingText(key) {
+  const strings = LANDING_STRINGS[document.documentElement.lang] || LANDING_STRINGS.en;
+  return strings[key] || LANDING_STRINGS.en[key];
+}
+
 function translateLanding(lang) {
-  const _b = LANDING_STRINGS[lang] || LANDING_STRINGS.en;
-  const _s = SUPP_STRINGS[lang] || SUPP_STRINGS.en;
-  const s = Object.assign({}, _b, _s);
+  if (!ALL_LANGS.includes(lang)) lang = 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  displayNames = LANG_NAMES;
+  if (lang !== 'en' && typeof Intl.DisplayNames === 'function') {
+    const names = new Intl.DisplayNames(lang, { type:'language', fallback:'none' });
+    displayNames = Object.fromEntries(ALL_LANGS.map(code =>
+      [code, code === lang ? NATIVE_NAMES[code] : names.of(code) || NATIVE_NAMES[code]]
+    ));
+  }
+  const s = { ...LANDING_STRINGS[lang], ...SUPP_STRINGS[lang] };
   const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   const txt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
   txt('navLanguages', s.navLanguages); txt('navFeatures', s.navFeatures);
@@ -2163,10 +2325,11 @@ function translateLanding(lang) {
   txt('heroCta2a', s.heroCta2); txt('heroCta2b', s.heroCta2);
   txt('featEye', s.featEye); txt('featLabel', s.featLabel);
   txt('pairsPickerLabel', s.pairsPickerLabel);
-  txt('modalTitle', s.modalTitle);
-  txt('modalSrcLabel', s.modalSrcLabel); txt('modalTgtLabel', s.modalTgtLabel);
-  txt('lp-start-btn', s.modalStartBtn);
-  set('modalNoAccount', s.modalNoAccount);
+  updatePickerLabels();
+  txt('footStart', s.start);
+  document.getElementById('nav-src-lang').setAttribute('aria-label', s.pageLanguage);
+  document.querySelector('.lp-close').setAttribute('aria-label', s.close);
+  document.querySelectorAll('.cta-btns button .sb__txt').forEach(el => el.textContent = s.heroCta1);
   txt('ctaSub', s.ctaSub);
   // Full-page i18n — supplemental sections
   set('scaleH', s.scaleH); set('scaleSub', s.scaleSub);
@@ -2185,13 +2348,21 @@ function translateLanding(lang) {
   set('ctaH2', s.ctaH2);
   txt('ctaBrowse1', s.ctaBrowse); txt('ctaBrowse2', s.ctaBrowse);
   txt('quotesLabel', s.quotesLabel);
-  // RTL support for Arabic
-  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  // Refresh even a previously opened picker without losing either selection.
+  for (const id of ['src-lang', 'tgt-lang']) {
+    const el = document.getElementById(id);
+    if (el.options.length) buildDropdown(el, Array.from(el.options, o => o.value), el.value);
+  }
+  if (document.getElementById('tgt-lang').value) updatePickerNote();
+  updateNavCta();
+  buildMarquee();
+  buildSrcPills();
 }
 
 function buildDropdown(el, langs, selected) {
+  const pageMenu = el.id === 'nav-src-lang';
   el.innerHTML = langs.map(l =>
-    `<option value="${l}"${l===selected?' selected':''}>${LANG_FLAGS[l]} ${LANG_NAMES[l]}</option>`
+    `<option value="${l}"${pageMenu ? ' lang="' + l + '"' : ''}${l===selected?' selected':''}>${LANG_FLAGS[l]} ${pageMenu ? NATIVE_NAMES[l] : languageName(l)}</option>`
   ).join('');
 }
 
@@ -2206,12 +2377,28 @@ function onSrcChange() {
   const src = document.getElementById('src-lang').value;
   const tgtEl = document.getElementById('tgt-lang');
   const prev = tgtEl.value;
-  const tgtLangs = ALL_LANGS.filter(l => l !== src);
+  const tgtLangs = pickingTranslator ? ALL_LANGS.filter(l => l !== src)
+    : ALL_LANGS.filter(l => CL_CATALOG.hasCourse(src + '-' + l));
   buildDropdown(tgtEl, tgtLangs, tgtLangs.includes(prev) ? prev : tgtLangs[0]);
-  // Keep nav selector in sync
-  const navSel = document.getElementById('nav-src-lang');
-  if (navSel && [...navSel.options].some(o => o.value === src)) navSel.value = src;
   updatePickerNote();
+}
+
+function pairLabel(src, tgt) {
+  const arrow = document.documentElement.dir === 'rtl' ? '←' : '→';
+  return `${languageName(src)} ${arrow} ${languageName(tgt)}`;
+}
+
+function updatePickerLabels() {
+  const setLabel = (id, courseKey, translatorKey) => {
+    document.getElementById(id).textContent = landingText(pickingTranslator ? translatorKey : courseKey);
+  };
+  setLabel('modalTitle', 'modalTitle', 'translator');
+  setLabel('modalSrcLabel', 'modalSrcLabel', 'translateFrom');
+  setLabel('modalTgtLabel', 'modalTgtLabel', 'translateTo');
+  setLabel('modalSignIn', 'modalSignIn', 'translateSignIn');
+  const savedProgress = document.getElementById('modalNoAccount');
+  savedProgress.hidden = pickingTranslator;
+  savedProgress.textContent = landingText('modalNoAccount');
 }
 
 function updatePickerNote() {
@@ -2219,44 +2406,50 @@ function updatePickerNote() {
   const tgt = document.getElementById('tgt-lang').value;
   const note = document.getElementById('picker-note');
   const btn  = document.getElementById('lp-start-btn');
-  note.innerHTML = `<strong>Ready</strong> · ${LANG_NAMES[src]} → ${LANG_NAMES[tgt]} · 30-day course available`;
-  btn.textContent = `Start ${LANG_NAMES[tgt]} Course →`;
+  note.textContent = pickingTranslator ? pairLabel(src, tgt) : `${pairLabel(src, tgt)} · ${landingText('course')}`;
+  btn.textContent = landingText(pickingTranslator ? 'translator' : 'modalStartBtn');
 }
 
 function startLearning() {
   const src = document.getElementById('src-lang').value;
   const tgt = document.getElementById('tgt-lang').value;
-  try { localStorage.setItem('cll_lang', src + '-' + tgt); } catch(e) {}
-  window.location.href = '/cunninglinguist/learn.html';
+  goToPair(src, tgt, pickingTranslator);
 }
 
-function openPicker() {
+function storedPair(key) {
+  try {
+    const pair = localStorage.getItem(key);
+    if (pair) return CL_CATALOG.resolve(pair);
+  } catch {}
+  return null;
+}
+
+function openPicker(translate = false, preferred = null) {
+  pickingTranslator = translate;
   const overlay = document.getElementById('lpOverlay');
-  // Initialise dropdowns on first open
-  if (!document.getElementById('src-lang').options.length) {
-    buildDropdown(document.getElementById('src-lang'), ALL_LANGS, 'en');
-    buildDropdown(document.getElementById('tgt-lang'), ALL_LANGS.filter(l=>l!=='en'), 'fr');
-    // Restore last saved pair
-    try {
-      const saved = localStorage.getItem('cll_lang');
-      if (saved && saved.includes('-')) {
-        const [s, t] = saved.split('-');
-        const srcEl = document.getElementById('src-lang');
-        const tgtEl = document.getElementById('tgt-lang');
-        if ([...srcEl.options].some(o=>o.value===s)) { srcEl.value = s; onSrcChange(); }
-        if ([...tgtEl.options].some(o=>o.value===t)) { tgtEl.value = t; }
-      }
-    } catch(e) {}
-  }
+  const srcEl = document.getElementById('src-lang');
+  const tgtEl = document.getElementById('tgt-lang');
+  const sources = ALL_LANGS.filter(l => translate || PAIR_DATA[l]?.length);
+  const saved = preferred || (translate && storedPair('cll_translator_pair')) || storedPair('cll_lang');
+  const [src, tgt] = (saved || document.documentElement.lang + '-fr').split('-');
+  const fallback = sources.includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
+  buildDropdown(srcEl, sources, sources.includes(src) ? src : fallback);
+  tgtEl.replaceChildren();
+  onSrcChange();
+  if (Array.from(tgtEl.options).some(o => o.value === tgt)) tgtEl.value = tgt;
   updatePickerNote();
-  overlay.classList.add('is-open');
+  updatePickerLabels();
+  overlay.showModal();
   document.body.style.overflow = 'hidden';
+  srcEl.focus({preventScroll:true});
 }
 
 function closePicker() {
-  document.getElementById('lpOverlay').classList.remove('is-open');
-  document.body.style.overflow = '';
+  document.getElementById('lpOverlay').close();
 }
+document.getElementById('lpOverlay').addEventListener('close', () => {
+  document.body.style.overflow = '';
+});
 
 // Close on backdrop click
 document.getElementById('lpOverlay').addEventListener('click', e => {
@@ -2270,397 +2463,83 @@ document.getElementById('lpOverlay').addEventListener('click', e => {
   if (!btn || !menu) return;
   btn.addEventListener('click', function() {
     btn.classList.toggle('open');
-    menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(menu.classList.toggle('open')));
   });
   // Close menu when a link is clicked
   menu.querySelectorAll('a').forEach(function(link) {
     link.addEventListener('click', function() {
       btn.classList.remove('open');
       menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
     });
   });
 })();
 
-// ── Nav CTA: "Continue Learning Fr → En" if a pair is saved ────────────
-(function updateNavCta() {
-  try {
-    const saved = localStorage.getItem('cll_lang');
-    if (!saved || !saved.includes('-')) return;
-    const [src, tgt] = saved.split('-');
-    const srcName = LANG_FLAGS[src] || src.toUpperCase();
-    const tgtName = LANG_FLAGS[tgt] || tgt.toUpperCase();
-    const btn = document.getElementById('navCta');
-    if (btn) {
-      btn.textContent = `Continue ${srcName} → ${tgtName}`;
-    }
-  } catch(e) {}
-})();
-
-// ── Direct pair navigation ──────────────────────────────────────────────
-// Called by every pair card — sets the correct src-tgt pair then loads learn.html
-function goToPair(src, tgt) {
-  try { localStorage.setItem('cll_lang', src + '-' + tgt); } catch(e) {}
-  window.location.href = '/cunninglinguist/learn.html';
+function updateNavCta() {
+  const saved = storedPair('cll_lang');
+  const resume = CL_CATALOG.hasCourse(saved);
+  for (const id of ['navCta', 'navCtaMobile', 'footStart']) {
+    const link = document.getElementById(id);
+    link.textContent = resume ? landingText('resume') + ' · ' + saved.split('-').map(l => LANG_FLAGS[l]).join(' → ') : landingText('start');
+    link.onclick = resume ? null : e => { e.preventDefault(); openPicker(); };
+  }
+  const hero = document.getElementById('heroCta1a');
+  if (resume) hero.textContent = document.getElementById('navCta').textContent;
+  hero.closest('button').onclick = resume ? () => location.assign('learn.html') : () => openPicker();
+  const translate = document.getElementById('openTranslator');
+  translate.textContent = landingText('translator');
+  const pair = storedPair('cll_translator_pair') || saved;
+  translate.href = pair ? 'learn.html?translate=' + pair : 'learn.html#translator';
+  translate.onclick = pair ? null : e => { e.preventDefault(); openPicker(true); };
 }
-// Close on Escape
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closePicker(); });
+
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  closePicker();
+  updateNavCta();
+});
+
+function goToPair(src, tgt, translate = false) {
+  const key = src + '-' + tgt;
+  if (!(translate ? CL_CATALOG.canTranslate(key) : CL_CATALOG.hasCourse(key))) return;
+  try { localStorage.setItem(translate ? 'cll_translator_pair' : 'cll_lang', key); } catch {}
+  location.href = '/cunninglinguist/learn.html' + (translate ? '?translate=' + key : '');
+}
 
 // ── Hero gentleman subtle float ─────────────────────────────────────────
 const heroGent = document.querySelector('.hero__gentleman');
-if (heroGent) {
+if (heroGent && animatePage) {
   gsap.to(heroGent, { y: -14, duration: 3.5, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 }
 
 // ── Language pairs data ─────────────────────────────────────────────────
-// All 90 combinations across 10 languages
-const PAIR_DATA = {
-  en: [
-    { tgt:'ar', flags:'🇬🇧→🇸🇦', label:'English → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇬🇧→🇩🇪', label:'English → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇬🇧→🇬🇷', label:'English → Greek', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇬🇧→🇪🇸', label:'English → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇬🇧→🇫🇷', label:'English → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇬🇧→🇮🇳', label:'English → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇬🇧→🇮🇹', label:'English → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇬🇧→🇯🇵', label:'English → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇬🇧→🇰🇷', label:'English → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇬🇧→🇳🇱', label:'English → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇬🇧→🇵🇱', label:'English → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇬🇧→🇧🇷', label:'English → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇬🇧→🇷🇺', label:'English → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇬🇧→🇦🇱', label:'English → Albanian', sub:'Full 30-day course' },
-    { tgt:'sw', flags:'🇬🇧→🇰🇪', label:'English → Swahili', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇬🇧→🇹🇷', label:'English → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇬🇧→🇨🇳', label:'English → Mandarin', sub:'Full 30-day course' },
-  ],
-  fr: [
-    { tgt:'ar', flags:'🇫🇷→🇸🇦', label:'French → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇫🇷→🇩🇪', label:'French → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇫🇷→🇬🇷', label:'French → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇫🇷→🇬🇧', label:'French → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇫🇷→🇪🇸', label:'French → Spanish', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇫🇷→🇮🇳', label:'French → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇫🇷→🇮🇹', label:'French → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇫🇷→🇯🇵', label:'French → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇫🇷→🇰🇷', label:'French → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇫🇷→🇳🇱', label:'French → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇫🇷→🇵🇱', label:'French → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇫🇷→🇧🇷', label:'French → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇫🇷→🇷🇺', label:'French → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇫🇷→🇦🇱', label:'French → Albanian', sub:'Full 30-day course' },
-    { tgt:'sw', flags:'🇫🇷→🇰🇪', label:'French → Swahili', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇫🇷→🇹🇷', label:'French → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇫🇷→🇨🇳', label:'French → Mandarin', sub:'Full 30-day course' },
-  ],
-  es: [
-    { tgt:'ar', flags:'🇪🇸→🇸🇦', label:'Spanish → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇪🇸→🇩🇪', label:'Spanish → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇪🇸→🇬🇷', label:'Spanish → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇪🇸→🇬🇧', label:'Spanish → English', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇪🇸→🇫🇷', label:'Spanish → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇪🇸→🇮🇳', label:'Spanish → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇪🇸→🇮🇹', label:'Spanish → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇪🇸→🇯🇵', label:'Spanish → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇪🇸→🇰🇷', label:'Spanish → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇪🇸→🇳🇱', label:'Spanish → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇪🇸→🇵🇱', label:'Spanish → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇪🇸→🇧🇷', label:'Spanish → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇪🇸→🇷🇺', label:'Spanish → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇪🇸→🇦🇱', label:'Spanish → Albanian', sub:'Full 30-day course' },
-    { tgt:'sw', flags:'🇪🇸→🇰🇪', label:'Spanish → Swahili', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇪🇸→🇹🇷', label:'Spanish → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇪🇸→🇨🇳', label:'Spanish → Mandarin', sub:'Full 30-day course' },
-  ],
-  pt: [
-    { tgt:'ar', flags:'🇧🇷→🇸🇦', label:'Portuguese → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇧🇷→🇩🇪', label:'Portuguese → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇧🇷→🇬🇷', label:'Portuguese → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇧🇷→🇬🇧', label:'Portuguese → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇧🇷→🇪🇸', label:'Portuguese → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇧🇷→🇫🇷', label:'Portuguese → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇧🇷→🇮🇳', label:'Portuguese → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇧🇷→🇮🇹', label:'Portuguese → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇧🇷→🇯🇵', label:'Portuguese → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇧🇷→🇰🇷', label:'Portuguese → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇧🇷→🇳🇱', label:'Portuguese → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇧🇷→🇵🇱', label:'Portuguese → Polish', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇧🇷→🇷🇺', label:'Portuguese → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇧🇷→🇦🇱', label:'Portuguese → Albanian', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇧🇷→🇹🇷', label:'Portuguese → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇧🇷→🇨🇳', label:'Portuguese → Mandarin', sub:'Full 30-day course' },
-  ],
-  el: [
-    { tgt:'ar', flags:'🇬🇷→🇸🇦', label:'Greek → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇬🇷→🇩🇪', label:'Greek → German', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇬🇷→🇬🇧', label:'Greek → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇬🇷→🇪🇸', label:'Greek → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇬🇷→🇫🇷', label:'Greek → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇬🇷→🇮🇳', label:'Greek → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇬🇷→🇮🇹', label:'Greek → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇬🇷→🇯🇵', label:'Greek → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇬🇷→🇰🇷', label:'Greek → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇬🇷→🇳🇱', label:'Greek → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇬🇷→🇵🇱', label:'Greek → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇬🇷→🇧🇷', label:'Greek → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇬🇷→🇷🇺', label:'Greek → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇬🇷→🇦🇱', label:'Greek → Albanian', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇬🇷→🇹🇷', label:'Greek → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇬🇷→🇨🇳', label:'Greek → Mandarin', sub:'Full 30-day course' },
-  ],
-  sq: [
-    { tgt:'ar', flags:'🇦🇱→🇸🇦', label:'Albanian → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇦🇱→🇩🇪', label:'Albanian → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇦🇱→🇬🇷', label:'Albanian → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇦🇱→🇬🇧', label:'Albanian → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇦🇱→🇪🇸', label:'Albanian → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇦🇱→🇫🇷', label:'Albanian → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇦🇱→🇮🇳', label:'Albanian → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇦🇱→🇮🇹', label:'Albanian → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇦🇱→🇯🇵', label:'Albanian → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇦🇱→🇰🇷', label:'Albanian → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇦🇱→🇳🇱', label:'Albanian → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇦🇱→🇵🇱', label:'Albanian → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇦🇱→🇧🇷', label:'Albanian → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇦🇱→🇷🇺', label:'Albanian → Russian', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇦🇱→🇹🇷', label:'Albanian → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇦🇱→🇨🇳', label:'Albanian → Mandarin', sub:'Full 30-day course' },
-  ],
-  it: [
-    { tgt:'ar', flags:'🇮🇹→🇸🇦', label:'Italian → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇮🇹→🇩🇪', label:'Italian → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇮🇹→🇬🇷', label:'Italian → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇮🇹→🇬🇧', label:'Italian → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇮🇹→🇪🇸', label:'Italian → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇮🇹→🇫🇷', label:'Italian → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇮🇹→🇮🇳', label:'Italian → Hindi', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇮🇹→🇯🇵', label:'Italian → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇮🇹→🇰🇷', label:'Italian → Korean', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇮🇹→🇵🇱', label:'Italian → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇮🇹→🇧🇷', label:'Italian → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇮🇹→🇷🇺', label:'Italian → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇮🇹→🇦🇱', label:'Italian → Albanian', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇮🇹→🇹🇷', label:'Italian → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇮🇹→🇨🇳', label:'Italian → Mandarin', sub:'Full 30-day course' },
-  ],
-  ja: [
-    { tgt:'ar', flags:'🇯🇵→🇸🇦', label:'Japanese → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇯🇵→🇩🇪', label:'Japanese → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇯🇵→🇬🇷', label:'Japanese → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇯🇵→🇬🇧', label:'Japanese → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇯🇵→🇪🇸', label:'Japanese → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇯🇵→🇫🇷', label:'Japanese → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇯🇵→🇮🇳', label:'Japanese → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇯🇵→🇮🇹', label:'Japanese → Italian', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇯🇵→🇰🇷', label:'Japanese → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇯🇵→🇳🇱', label:'Japanese → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇯🇵→🇵🇱', label:'Japanese → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇯🇵→🇧🇷', label:'Japanese → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇯🇵→🇷🇺', label:'Japanese → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇯🇵→🇦🇱', label:'Japanese → Albanian', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇯🇵→🇹🇷', label:'Japanese → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇯🇵→🇨🇳', label:'Japanese → Mandarin', sub:'Full 30-day course' },
-  ],
-  de: [
-    { tgt:'ar', flags:'🇩🇪→🇸🇦', label:'German → Arabic', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇩🇪→🇬🇷', label:'German → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇩🇪→🇬🇧', label:'German → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇩🇪→🇪🇸', label:'German → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇩🇪→🇫🇷', label:'German → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇩🇪→🇮🇳', label:'German → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇩🇪→🇮🇹', label:'German → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇩🇪→🇯🇵', label:'German → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇩🇪→🇰🇷', label:'German → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇩🇪→🇳🇱', label:'German → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇩🇪→🇵🇱', label:'German → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇩🇪→🇧🇷', label:'German → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇩🇪→🇷🇺', label:'German → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇩🇪→🇦🇱', label:'German → Albanian', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇩🇪→🇹🇷', label:'German → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇩🇪→🇨🇳', label:'German → Mandarin', sub:'Full 30-day course' },
-  ],
-  ko: [
-    { tgt:'ar', flags:'🇰🇷→🇸🇦', label:'Korean → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇰🇷→🇩🇪', label:'Korean → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇰🇷→🇬🇷', label:'Korean → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇰🇷→🇬🇧', label:'Korean → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇰🇷→🇪🇸', label:'Korean → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇰🇷→🇫🇷', label:'Korean → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇰🇷→🇮🇳', label:'Korean → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇰🇷→🇮🇹', label:'Korean → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇰🇷→🇯🇵', label:'Korean → Japanese', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇰🇷→🇳🇱', label:'Korean → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇰🇷→🇵🇱', label:'Korean → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇰🇷→🇧🇷', label:'Korean → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇰🇷→🇷🇺', label:'Korean → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇰🇷→🇦🇱', label:'Korean → Albanian', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇰🇷→🇹🇷', label:'Korean → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇰🇷→🇨🇳', label:'Korean → Mandarin', sub:'Full 30-day course' },
-  ],
-  nl: [
-    { tgt:'ar', flags:'🇳🇱→🇸🇦', label:'Dutch → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇳🇱→🇩🇪', label:'Dutch → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇳🇱→🇬🇷', label:'Dutch → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇳🇱→🇬🇧', label:'Dutch → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇳🇱→🇪🇸', label:'Dutch → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇳🇱→🇫🇷', label:'Dutch → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇳🇱→🇮🇳', label:'Dutch → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇳🇱→🇮🇹', label:'Dutch → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇳🇱→🇯🇵', label:'Dutch → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇳🇱→🇰🇷', label:'Dutch → Korean', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇳🇱→🇵🇱', label:'Dutch → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇳🇱→🇧🇷', label:'Dutch → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇳🇱→🇷🇺', label:'Dutch → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇳🇱→🇦🇱', label:'Dutch → Albanian', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇳🇱→🇹🇷', label:'Dutch → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇳🇱→🇨🇳', label:'Dutch → Mandarin', sub:'Full 30-day course' },
-  ],
-  ru: [
-    { tgt:'ar', flags:'🇷🇺→🇸🇦', label:'Russian → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇷🇺→🇩🇪', label:'Russian → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇷🇺→🇬🇷', label:'Russian → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇷🇺→🇬🇧', label:'Russian → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇷🇺→🇪🇸', label:'Russian → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇷🇺→🇫🇷', label:'Russian → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇷🇺→🇮🇳', label:'Russian → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇷🇺→🇮🇹', label:'Russian → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇷🇺→🇯🇵', label:'Russian → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇷🇺→🇰🇷', label:'Russian → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇷🇺→🇳🇱', label:'Russian → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇷🇺→🇵🇱', label:'Russian → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇷🇺→🇧🇷', label:'Russian → Portuguese', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇷🇺→🇦🇱', label:'Russian → Albanian', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇷🇺→🇹🇷', label:'Russian → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇷🇺→🇨🇳', label:'Russian → Mandarin', sub:'Full 30-day course' },
-  ],
-  zh: [
-    { tgt:'ar', flags:'🇨🇳→🇸🇦', label:'Mandarin → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇨🇳→🇩🇪', label:'Mandarin → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇨🇳→🇬🇷', label:'Mandarin → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇨🇳→🇬🇧', label:'Mandarin → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇨🇳→🇪🇸', label:'Mandarin → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇨🇳→🇫🇷', label:'Mandarin → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇨🇳→🇮🇳', label:'Mandarin → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇨🇳→🇮🇹', label:'Mandarin → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇨🇳→🇯🇵', label:'Mandarin → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇨🇳→🇰🇷', label:'Mandarin → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇨🇳→🇳🇱', label:'Mandarin → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇨🇳→🇵🇱', label:'Mandarin → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇨🇳→🇧🇷', label:'Mandarin → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇨🇳→🇷🇺', label:'Mandarin → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇨🇳→🇦🇱', label:'Mandarin → Albanian', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇨🇳→🇹🇷', label:'Mandarin → Turkish', sub:'Full 30-day course' },
-  ],
-  ar: [
-    { tgt:'de', flags:'🇸🇦→🇩🇪', label:'Arabic → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇸🇦→🇬🇷', label:'Arabic → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇸🇦→🇬🇧', label:'Arabic → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇸🇦→🇪🇸', label:'Arabic → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇸🇦→🇫🇷', label:'Arabic → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇸🇦→🇮🇳', label:'Arabic → Hindi', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇸🇦→🇮🇹', label:'Arabic → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇸🇦→🇯🇵', label:'Arabic → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇸🇦→🇰🇷', label:'Arabic → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇸🇦→🇳🇱', label:'Arabic → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇸🇦→🇵🇱', label:'Arabic → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇸🇦→🇧🇷', label:'Arabic → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇸🇦→🇷🇺', label:'Arabic → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇸🇦→🇦🇱', label:'Arabic → Albanian', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇸🇦→🇹🇷', label:'Arabic → Turkish', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇸🇦→🇨🇳', label:'Arabic → Mandarin', sub:'Full 30-day course' },
-  ],
-  hi: [
-    { tgt:'de', flags:'🇮🇳→🇩🇪', label:'Hindi → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇮🇳→🇬🇷', label:'Hindi → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇮🇳→🇬🇧', label:'Hindi → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇮🇳→🇪🇸', label:'Hindi → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇮🇳→🇫🇷', label:'Hindi → French', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇮🇳→🇮🇹', label:'Hindi → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇮🇳→🇯🇵', label:'Hindi → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇮🇳→🇰🇷', label:'Hindi → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇮🇳→🇳🇱', label:'Hindi → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇮🇳→🇵🇱', label:'Hindi → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇮🇳→🇧🇷', label:'Hindi → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇮🇳→🇷🇺', label:'Hindi → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇮🇳→🇦🇱', label:'Hindi → Albanian', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇮🇳→🇨🇳', label:'Hindi → Mandarin', sub:'Full 30-day course' },
-  ],
-  tr: [
-    { tgt:'ar', flags:'🇹🇷→🇸🇦', label:'Turkish → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇹🇷→🇩🇪', label:'Turkish → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇹🇷→🇬🇷', label:'Turkish → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇹🇷→🇬🇧', label:'Turkish → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇹🇷→🇪🇸', label:'Turkish → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇹🇷→🇫🇷', label:'Turkish → French', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇹🇷→🇮🇹', label:'Turkish → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇹🇷→🇯🇵', label:'Turkish → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇹🇷→🇰🇷', label:'Turkish → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇹🇷→🇳🇱', label:'Turkish → Dutch', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇹🇷→🇵🇱', label:'Turkish → Polish', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇹🇷→🇧🇷', label:'Turkish → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇹🇷→🇷🇺', label:'Turkish → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇹🇷→🇦🇱', label:'Turkish → Albanian', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇹🇷→🇨🇳', label:'Turkish → Mandarin', sub:'Full 30-day course' },
-  ],
-  pl: [
-    { tgt:'ar', flags:'🇵🇱→🇸🇦', label:'Polish → Arabic', sub:'Full 30-day course' },
-    { tgt:'de', flags:'🇵🇱→🇩🇪', label:'Polish → German', sub:'Full 30-day course' },
-    { tgt:'el', flags:'🇵🇱→🇬🇷', label:'Polish → Greek', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇵🇱→🇬🇧', label:'Polish → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇵🇱→🇪🇸', label:'Polish → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇵🇱→🇫🇷', label:'Polish → French', sub:'Full 30-day course' },
-    { tgt:'hi', flags:'🇵🇱→🇮🇳', label:'Polish → Hindi', sub:'Full 30-day course' },
-    { tgt:'id', flags:'🇵🇱→🇮🇩', label:'Polish → Indonesian', sub:'Full 30-day course' },
-    { tgt:'it', flags:'🇵🇱→🇮🇹', label:'Polish → Italian', sub:'Full 30-day course' },
-    { tgt:'ja', flags:'🇵🇱→🇯🇵', label:'Polish → Japanese', sub:'Full 30-day course' },
-    { tgt:'ko', flags:'🇵🇱→🇰🇷', label:'Polish → Korean', sub:'Full 30-day course' },
-    { tgt:'nl', flags:'🇵🇱→🇳🇱', label:'Polish → Dutch', sub:'Full 30-day course' },
-    { tgt:'pt', flags:'🇵🇱→🇧🇷', label:'Polish → Portuguese', sub:'Full 30-day course' },
-    { tgt:'ru', flags:'🇵🇱→🇷🇺', label:'Polish → Russian', sub:'Full 30-day course' },
-    { tgt:'sq', flags:'🇵🇱→🇦🇱', label:'Polish → Albanian', sub:'Full 30-day course' },
-    { tgt:'sw', flags:'🇵🇱→🇰🇪', label:'Polish → Swahili', sub:'Full 30-day course' },
-    { tgt:'th', flags:'🇵🇱→🇹🇭', label:'Polish → Thai', sub:'Full 30-day course' },
-    { tgt:'tr', flags:'🇵🇱→🇹🇷', label:'Polish → Turkish', sub:'Full 30-day course' },
-    { tgt:'vi', flags:'🇵🇱→🇻🇳', label:'Polish → Vietnamese', sub:'Full 30-day course' },
-    { tgt:'zh', flags:'🇵🇱→🇨🇳', label:'Polish → Mandarin', sub:'Full 30-day course' },
-  ],
-  th: [
-    { tgt:'pl', flags:'🇹🇭→🇵🇱', label:'Thai → Polish', sub:'Full 30-day course' },
-  ],
-  sw: [
-    { tgt:'de', flags:'🇰🇪→🇩🇪', label:'Swahili → German', sub:'Full 30-day course' },
-    { tgt:'en', flags:'🇰🇪→🇬🇧', label:'Swahili → English', sub:'Full 30-day course' },
-    { tgt:'es', flags:'🇰🇪→🇪🇸', label:'Swahili → Spanish', sub:'Full 30-day course' },
-    { tgt:'fr', flags:'🇰🇪→🇫🇷', label:'Swahili → French', sub:'Full 30-day course' },
-    { tgt:'pl', flags:'🇰🇪→🇵🇱', label:'Swahili → Polish', sub:'Full 30-day course' },
-  ],
-  vi: [
-    { tgt:'pl', flags:'🇻🇳→🇵🇱', label:'Vietnamese → Polish', sub:'Full 30-day course' },
-  ],
-  id: [
-    { tgt:'pl', flags:'🇮🇩→🇵🇱', label:'Indonesian → Polish', sub:'Full 30-day course' },
-  ],
-};
+const PAIR_DATA = Object.fromEntries(Object.entries(CL_CATALOG.courses).map(([src, targets]) =>
+  [src, targets.map(tgt => ({ tgt, flags: LANG_FLAGS[src] + '→' + LANG_FLAGS[tgt] }))]
+));
 
-// ── Build marquee (all pairs, duplicated for seamless CSS loop) ─────────
-(function buildMarquee() {
+function buildMarquee() {
   const allPairs = Object.entries(PAIR_DATA).flatMap(([src, targets]) =>
-    targets.map(p => `<span class="marquee-chip"><span>${p.flags}</span>${p.label}</span>`)
+    targets.map(p => `<span class="marquee-chip"><span dir="ltr">${p.flags}</span>${pairLabel(src, p.tgt)}</span>`)
   );
   const html = [...allPairs, ...allPairs].join(''); // duplicate for loop
   document.getElementById('marqueeTrack').innerHTML = html;
-})();
+}
 
 // ── Build source pills ──────────────────────────────────────────────────
-(function buildSrcPills() {
+function buildSrcPills() {
   const pillsEl = document.getElementById('srcPills');
-  pillsEl.innerHTML = ALL_LANGS.map((l, i) =>
-    `<button class="src-pill${i===0?' active':''}" data-src="${l}" onclick="selectSrc('${l}')">${LANG_FLAGS[l]} ${LANG_NAMES[l]}</button>`
+  const src = pillsEl.querySelector('.active')?.dataset.src || 'en';
+  pillsEl.innerHTML = ALL_LANGS.filter(l => PAIR_DATA[l]?.length).map(l =>
+    `<button class="src-pill" data-src="${l}" onclick="selectSrc('${l}')">${LANG_FLAGS[l]} ${languageName(l)}</button>`
   ).join('');
-  renderTargets('en');
-})();
+  selectSrc(src);
+}
 
 function selectSrc(src) {
-  document.querySelectorAll('.src-pill').forEach(p => p.classList.toggle('active', p.dataset.src === src));
+  document.querySelectorAll('.src-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.src === src);
+    p.setAttribute('aria-pressed', String(p.dataset.src === src));
+  });
   renderTargets(src);
 }
 
@@ -2672,8 +2551,8 @@ function renderTargets(src) {
         onclick="event.preventDefault();goToPair('${src}','${p.tgt}')"
         class="tgt-card"
         style="animation-delay:${i * 0.03}s">
-      <span class="tgt-flags">${p.flags}</span>
-      <div><div class="tgt-label">${p.label}</div><div class="tgt-sub">${p.sub}</div></div>
+      <span class="tgt-flags" dir="ltr" aria-hidden="true">${p.flags}</span>
+      <div><div class="tgt-label">${pairLabel(src, p.tgt)}</div><div class="tgt-sub">${landingText('course')}</div></div>
     </a>`
   ).join('');
 }
@@ -2681,6 +2560,7 @@ function renderTargets(src) {
 // ── GSAP Effect 4: How It Works — logo bloom + steps fly from right ─────
 // The hero-dark wordmark fades in as a ghostly backdrop.
 // The three step cards then fly in from the right, one at a time.
+if (animatePage) {
 const howTl = gsap.timeline({
   scrollTrigger: {
     trigger: '#howSection',
@@ -2751,6 +2631,8 @@ gsap.from('#monocleQuotes .monocle-quote', {
   scrollTrigger: { trigger: '#monocleQuotesSection', start: 'top 78%' }
 });
 
+}
+
 // ── Nav language selector: populate + restore ─────────────────────────
 (function initNavLangSelector() {
   const navSel = document.getElementById('nav-src-lang');
@@ -2762,6 +2644,9 @@ gsap.from('#monocleQuotes .monocle-quote', {
   } catch(e) {}
   if ([...navSel.options].some(o => o.value === landingLang)) navSel.value = landingLang;
   translateLanding(landingLang);
+  const pair = new URLSearchParams(location.search).get('translate');
+  if (CL_CATALOG.canTranslate(pair)) openPicker(true, pair);
+  else if (location.hash === '#languages') openPicker();
 })();
 </script>
 </body>

@@ -8,7 +8,7 @@ vocab: [
 { de: "Hallo", pt: "olá", ipa: "o-LA" },
 { de: "Guten Morgen", pt: "bom dia", ipa: "bom Dschia" },
 { de: "Guten Tag", pt: "boa tarde", ipa: "BO-a TAR-dschi" },
-{ de: "Guten Abend/Nacht", pt: "boa noite", ipa: "BO-a NOJ-tschi" },
+{ de: "Guten Abend / Gute Nacht", pt: "boa noite", ipa: "BO-a NOJ-tschi" },
 { de: "Tschüss", pt: "tchau", ipa: "tschau" },
 { de: "bitte", pt: "por favor", ipa: "por fa-WOR" },
 { de: "danke", pt: "obrigado", ipa: "o-bri-GA-du" },
@@ -17,11 +17,11 @@ vocab: [
 { de: "nein", pt: "não", ipa: "naung" }
 ],
 phrases: [
-"Olá, tudo bem?",
-"Bom dia!",
-"Muito obrigado.",
-"Por favor, fale devagar.",
-"Desculpe, não entendo."
+{ de: "Hallo, alles gut?", pt: "Olá, tudo bem?" },
+{ de: "Guten Morgen!", pt: "Bom dia!" },
+{ de: "Vielen Dank.", pt: "Muito obrigado." },
+{ de: "Bitte sprechen Sie langsam.", pt: "Por favor, fale devagar." },
+{ de: "Entschuldigung, ich verstehe das nicht.", pt: "Desculpe, não entendo." }
 ],
 grammar: "Im Portugiesischen werden Subjektpronomen oft weggelassen, weil die Verbform schon die Person zeigt. Für den Anfang kannst du aber eu, você und nós benutzen.",
 practice: "Begrüße drei Personen auf Portugiesisch, bedanke dich und bitte jemanden, langsam zu sprechen."
@@ -44,11 +44,11 @@ vocab: [
 { de: "Freude", pt: "prazer", ipa: "pra-SER" }
 ],
 phrases: [
-"Como você se chama?",
-"Eu me chamo Anna.",
-"De onde você é?",
-"Eu sou da Alemanha.",
-"Prazer em conhecer você."
+{ de: "Wie heißt du?", pt: "Como você se chama?" },
+{ de: "Ich heiße Anna.", pt: "Eu me chamo Anna." },
+{ de: "Woher kommst du?", pt: "De onde você é?" },
+{ de: "Ich komme aus Deutschland.", pt: "Eu sou da Alemanha." },
+{ de: "Freut mich, dich kennenzulernen.", pt: "Prazer em conhecer você." }
 ],
 grammar: "Für Herkunft benutzt man de oder da/do. Da bedeutet de + a, do bedeutet de + o: sou da Alemanha, sou do Brasil.",
 practice: "Schreibe fünf kurze Sätze: deinen Namen, deine Herkunft, deine Stadt und zwei höfliche Antworten."
@@ -71,11 +71,11 @@ vocab: [
 { de: "hier", pt: "aqui", ipa: "a-KI" }
 ],
 phrases: [
-"O que é isso?",
-"Onde fica o hotel?",
-"Quando abre?",
-"Como se diz isso em português?",
-"Qual é o seu nome?"
+{ de: "Was ist das?", pt: "O que é isso?" },
+{ de: "Wo ist das Hotel?", pt: "Onde fica o hotel?" },
+{ de: "Wann macht es auf?", pt: "Quando abre?" },
+{ de: "Wie sagt man das auf Portugiesisch?", pt: "Como se diz isso em português?" },
+{ de: "Wie ist Ihr Name?", pt: "Qual é o seu nome?" }
 ],
 grammar: "Fragewörter stehen meist am Anfang der Frage. In der gesprochenen Sprache bleibt die Wortstellung oft ähnlich wie im Aussagesatz.",
 practice: "Bilde je eine Frage mit o que, onde, quando, como und qual."
@@ -98,11 +98,11 @@ vocab: [
 { de: "zehn", pt: "dez", ipa: "des" }
 ],
 phrases: [
-"Eu quero dois cafés.",
-"São dez reais.",
-"Tenho uma reserva.",
-"Um momento, por favor.",
-"Quantos são?"
+{ de: "Ich hätte gern zwei Kaffee.", pt: "Eu quero dois cafés." },
+{ de: "Das macht zehn Reais.", pt: "São dez reais." },
+{ de: "Ich habe eine Reservierung.", pt: "Tenho uma reserva." },
+{ de: "Einen Moment, bitte.", pt: "Um momento, por favor." },
+{ de: "Wie viele sind es?", pt: "Quantos são?" }
 ],
 grammar: "Um und dois verändern sich nach dem Geschlecht: um café, uma água; dois cafés, duas águas.",
 practice: "Zähle laut von 0 bis 20 und formuliere drei Bestellungen mit einer Zahl."
@@ -125,11 +125,11 @@ vocab: [
 { de: "spät", pt: "tarde", ipa: "TAR-dschi" }
 ],
 phrases: [
-"Que horas são?",
-"Hoje é segunda-feira.",
-"A reunião é amanhã.",
-"Chego cedo.",
-"É muito tarde."
+{ de: "Wie spät ist es?", pt: "Que horas são?" },
+{ de: "Heute ist Montag.", pt: "Hoje é segunda-feira." },
+{ de: "Die Besprechung ist morgen.", pt: "A reunião é amanhã." },
+{ de: "Ich komme früh an.", pt: "Chego cedo." },
+{ de: "Es ist sehr spät.", pt: "É muito tarde." }
 ],
 grammar: "Für Uhrzeiten benutzt man é für ein Uhr und são für mehrere Stunden: é uma hora, são duas horas.",
 practice: "Schreibe deinen Wochenplan mit drei Tagen und drei Uhrzeiten auf Portugiesisch."
@@ -152,11 +152,11 @@ vocab: [
 { de: "Frau", pt: "mulher", ipa: "mu-LJER" }
 ],
 phrases: [
-"Esta é minha família.",
-"Ele é meu irmão.",
-"Ela é minha amiga.",
-"Você tem filhos?",
-"Minha mãe mora aqui."
+{ de: "Das ist meine Familie.", pt: "Esta é minha família." },
+{ de: "Er ist mein Bruder.", pt: "Ele é meu irmão." },
+{ de: "Sie ist eine Freundin von mir.", pt: "Ela é minha amiga." },
+{ de: "Hast du Kinder?", pt: "Você tem filhos?" },
+{ de: "Meine Mutter wohnt hier.", pt: "Minha mãe mora aqui." }
 ],
 grammar: "Besitz wird mit meu/minha und seu/sua ausgedrückt. Die Form richtet sich nach dem besessenen Wort: meu pai, minha mãe.",
 practice: "Beschreibe vier Personen aus deiner Familie oder deinem Freundeskreis mit je einem portugiesischen Satz."
@@ -179,11 +179,11 @@ vocab: [
 { de: "klar", pt: "claro", ipa: "KLA-ru" }
 ],
 phrases: [
-"Eu falo um pouco de português.",
-"Você pode repetir?",
-"Não entendi.",
-"Está claro.",
-"Vamos praticar de novo."
+{ de: "Ich spreche ein bisschen Portugiesisch.", pt: "Eu falo um pouco de português." },
+{ de: "Können Sie das wiederholen?", pt: "Você pode repetir?" },
+{ de: "Das habe ich nicht verstanden.", pt: "Não entendi." },
+{ de: "Das ist klar.", pt: "Está claro." },
+{ de: "Üben wir noch einmal.", pt: "Vamos praticar de novo." }
 ],
 grammar: "Poder ist ein nützliches Modalverb: você pode repetir? bedeutet kannst du/können Sie wiederholen?",
 practice: "Führe einen Mini-Dialog mit Begrüßung, Name, Herkunft, einer Frage und einer Bitte um Wiederholung."
@@ -206,11 +206,11 @@ vocab: [
 { de: "Bohnen", pt: "feijão", ipa: "fej-SCHAUNG" }
 ],
 phrases: [
-"Eu quero um café.",
-"Você tem água sem gás?",
-"A comida está boa.",
-"Sem queijo, por favor.",
-"Quero pão com manteiga."
+{ de: "Ich hätte gern einen Kaffee.", pt: "Eu quero um café." },
+{ de: "Haben Sie stilles Wasser?", pt: "Você tem água sem gás?" },
+{ de: "Das Essen schmeckt gut.", pt: "A comida está boa." },
+{ de: "Ohne Käse, bitte.", pt: "Sem queijo, por favor." },
+{ de: "Ich hätte gern Brot mit Butter.", pt: "Quero pão com manteiga." }
 ],
 grammar: "Querer bedeutet wollen/möchten. Höflicher klingt eu gostaria de, aber eu quero ist im Alltag verständlich und direkt.",
 practice: "Schreibe eine einfache Café-Bestellung mit einem Getränk, einem Essen und einer Bitte."
@@ -233,11 +233,11 @@ vocab: [
 { de: "Kellner", pt: "garçom", ipa: "gar-SSONG" }
 ],
 phrases: [
-"Posso ver o cardápio?",
-"Quero um café pequeno.",
-"Tem leite?",
-"A conta, por favor.",
-"Pode ser sem açúcar?"
+{ de: "Kann ich die Speisekarte sehen?", pt: "Posso ver o cardápio?" },
+{ de: "Ich hätte gern einen kleinen Kaffee.", pt: "Quero um café pequeno." },
+{ de: "Haben Sie Milch?", pt: "Tem leite?" },
+{ de: "Die Rechnung, bitte.", pt: "A conta, por favor." },
+{ de: "Geht das auch ohne Zucker?", pt: "Pode ser sem açúcar?" }
 ],
 grammar: "Posso bedeutet ich kann/darf. Posso ver o cardápio? ist eine höfliche und praktische Frage.",
 practice: "Erstelle einen Dialog mit fünf Zeilen zwischen Gast und Kellner in einem Café."
@@ -260,11 +260,11 @@ vocab: [
 { de: "stark", pt: "forte", ipa: "FOR-tschi" }
 ],
 phrases: [
-"Eu gosto de café.",
-"Não gosto de comida apimentada.",
-"Prefiro chá.",
-"Está muito gostoso.",
-"Você gosta de peixe?"
+{ de: "Ich mag Kaffee.", pt: "Eu gosto de café." },
+{ de: "Ich mag kein scharfes Essen.", pt: "Não gosto de comida apimentada." },
+{ de: "Ich trinke lieber Tee.", pt: "Prefiro chá." },
+{ de: "Das schmeckt sehr gut.", pt: "Está muito gostoso." },
+{ de: "Magst du Fisch?", pt: "Você gosta de peixe?" }
 ],
 grammar: "Nach gostar steht de: gosto de café, gosto de música. Die Verneinung steht einfach davor: não gosto de café.",
 practice: "Schreibe fünf Sätze über Essen und Getränke: drei Dinge, die du magst, und zwei, die du nicht magst."
@@ -287,11 +287,11 @@ vocab: [
 { de: "Glas", pt: "copo", ipa: "KO-pu" }
 ],
 phrases: [
-"Tenho uma reserva para duas pessoas.",
-"Qual é o prato do dia?",
-"Quero a entrada primeiro.",
-"Pode trazer mais água?",
-"Estava excelente."
+{ de: "Ich habe für zwei Personen reserviert.", pt: "Tenho uma reserva para duas pessoas." },
+{ de: "Was ist das Tagesgericht?", pt: "Qual é o prato do dia?" },
+{ de: "Ich hätte gern zuerst die Vorspeise.", pt: "Quero a entrada primeiro." },
+{ de: "Können Sie noch etwas Wasser bringen?", pt: "Pode trazer mais água?" },
+{ de: "Es war ausgezeichnet.", pt: "Estava excelente." }
 ],
 grammar: "Para wird oft für Zweck oder Anzahl verwendet: reserva para duas pessoas, água para a mesa.",
 practice: "Formuliere eine Reservierung und eine Bestellung für zwei Personen."
@@ -314,11 +314,11 @@ vocab: [
 { de: "Tüte", pt: "sacola", ipa: "sa-KO-la" }
 ],
 phrases: [
-"Quanto custa?",
-"Quero um quilo de tomate.",
-"Está muito caro.",
-"Tem sacola?",
-"Vou levar estes."
+{ de: "Wie viel kostet das?", pt: "Quanto custa?" },
+{ de: "Ich hätte gern ein Kilo Tomaten.", pt: "Quero um quilo de tomate." },
+{ de: "Das ist sehr teuer.", pt: "Está muito caro." },
+{ de: "Haben Sie eine Tüte?", pt: "Tem sacola?" },
+{ de: "Ich nehme diese hier.", pt: "Vou levar estes." }
 ],
 grammar: "Quanto custa? fragt nach dem Preis im Singular. Quanto custam? benutzt man bei mehreren Dingen.",
 practice: "Schreibe ein Marktgespräch mit Preisfrage, Menge und Kaufentscheidung."
@@ -341,11 +341,11 @@ vocab: [
 { de: "Quittung", pt: "recibo", ipa: "he-SSI-bu" }
 ],
 phrases: [
-"Posso pagar com cartão?",
-"Você aceita dinheiro?",
-"Preciso do recibo.",
-"Fica cinquenta reais.",
-"Pode ficar com o troco."
+{ de: "Kann ich mit Karte bezahlen?", pt: "Posso pagar com cartão?" },
+{ de: "Nehmen Sie Bargeld?", pt: "Você aceita dinheiro?" },
+{ de: "Ich brauche die Quittung.", pt: "Preciso do recibo." },
+{ de: "Das macht fünfzig Reais.", pt: "Fica cinquenta reais." },
+{ de: "Sie können das Wechselgeld behalten.", pt: "Pode ficar com o troco." }
 ],
 grammar: "Com bedeutet mit: com cartão, com dinheiro. Em dinheiro bedeutet bar/in Bargeld.",
 practice: "Übe fünf Geldbeträge laut und schreibe drei Bezahlsätze auf Portugiesisch."
@@ -368,11 +368,11 @@ vocab: [
 { de: "nichts", pt: "nada", ipa: "NA-da" }
 ],
 phrases: [
-"Quero comprar frutas.",
-"Vou levar dois.",
-"Pode trazer a conta?",
-"Quero mais água.",
-"Não preciso de nada."
+{ de: "Ich möchte Obst kaufen.", pt: "Quero comprar frutas." },
+{ de: "Ich nehme zwei.", pt: "Vou levar dois." },
+{ de: "Können Sie die Rechnung bringen?", pt: "Pode trazer a conta?" },
+{ de: "Ich hätte gern noch etwas Wasser.", pt: "Quero mais água." },
+{ de: "Ich brauche nichts.", pt: "Não preciso de nada." }
 ],
 grammar: "Vou + Infinitiv drückt eine nahe Zukunft aus: vou comprar, vou pagar, vou levar.",
 practice: "Schreibe einen kompletten Ablauf: im Café bestellen, nach dem Preis fragen, bezahlen und sich bedanken."
@@ -395,11 +395,11 @@ vocab: [
 { de: "Karte/Plan", pt: "mapa", ipa: "MA-pa" }
 ],
 phrases: [
-"Onde fica a estação?",
-"Preciso de uma passagem.",
-"Este ônibus vai para o centro?",
-"Vou de táxi.",
-"Pode mostrar no mapa?"
+{ de: "Wo ist der Bahnhof?", pt: "Onde fica a estação?" },
+{ de: "Ich brauche eine Fahrkarte.", pt: "Preciso de uma passagem." },
+{ de: "Fährt dieser Bus ins Zentrum?", pt: "Este ônibus vai para o centro?" },
+{ de: "Ich fahre mit dem Taxi.", pt: "Vou de táxi." },
+{ de: "Können Sie mir das auf der Karte zeigen?", pt: "Pode mostrar no mapa?" }
 ],
 grammar: "Ir para bedeutet zu einem Ziel gehen/fahren. Ir de beschreibt das Verkehrsmittel: vou para o centro, vou de ônibus.",
 practice: "Beschreibe, wie du vom Flughafen ins Zentrum kommst, mit mindestens vier portugiesischen Sätzen."
@@ -422,11 +422,11 @@ vocab: [
 { de: "Zentrum", pt: "centro", ipa: "SSEN-tru" }
 ],
 phrases: [
-"Vire à esquerda.",
-"Vire à direita.",
-"Siga em frente.",
-"Fica perto daqui.",
-"O banco fica ao lado da farmácia."
+{ de: "Biegen Sie links ab.", pt: "Vire à esquerda." },
+{ de: "Biegen Sie rechts ab.", pt: "Vire à direita." },
+{ de: "Gehen Sie geradeaus.", pt: "Siga em frente." },
+{ de: "Es ist ganz in der Nähe.", pt: "Fica perto daqui." },
+{ de: "Die Bank ist neben der Apotheke.", pt: "O banco fica ao lado da farmácia." }
 ],
 grammar: "Ficar wird oft für die Lage eines Ortes benutzt: onde fica? fica perto, fica à direita.",
 practice: "Gib jemandem eine Wegbeschreibung von drei Schritten mit esquerda, direita und em frente."
@@ -449,11 +449,11 @@ vocab: [
 { de: "Dusche", pt: "chuveiro", ipa: "schu-WEJ-ru" }
 ],
 phrases: [
-"Tenho uma reserva.",
-"Meu nome é Müller.",
-"Posso ver o quarto?",
-"O chuveiro não funciona.",
-"O café da manhã está incluído?"
+{ de: "Ich habe eine Reservierung.", pt: "Tenho uma reserva." },
+{ de: "Mein Name ist Müller.", pt: "Meu nome é Müller." },
+{ de: "Kann ich das Zimmer sehen?", pt: "Posso ver o quarto?" },
+{ de: "Die Dusche funktioniert nicht.", pt: "O chuveiro não funciona." },
+{ de: "Ist das Frühstück inbegriffen?", pt: "O café da manhã está incluído?" }
 ],
 grammar: "Não funciona ist eine sehr nützliche Struktur für Probleme mit Geräten oder Einrichtungen.",
 practice: "Schreibe einen Check-in-Dialog mit Reservierung, Pass und Frage zum Frühstück."
@@ -476,11 +476,11 @@ vocab: [
 { de: "Ankunft", pt: "chegada", ipa: "sche-GA-da" }
 ],
 phrases: [
-"Onde é o portão dez?",
-"Meu voo está atrasado?",
-"Tenho uma mala.",
-"Esta é minha bagagem de mão.",
-"Preciso passar pela alfândega?"
+{ de: "Wo ist Gate zehn?", pt: "Onde é o portão dez?" },
+{ de: "Hat mein Flug Verspätung?", pt: "Meu voo está atrasado?" },
+{ de: "Ich habe einen Koffer.", pt: "Tenho uma mala." },
+{ de: "Das ist mein Handgepäck.", pt: "Esta é minha bagagem de mão." },
+{ de: "Muss ich durch den Zoll?", pt: "Preciso passar pela alfândega?" }
 ],
 grammar: "Meu/minha richtet sich nach dem Substantiv: meu voo, minha mala, minha bagagem.",
 practice: "Formuliere fünf Sätze für den Flughafen: Gate, Gepäck, Pass, Verspätung und Ausgang."
@@ -503,11 +503,11 @@ vocab: [
 { de: "Urlaub", pt: "férias", ipa: "FE-ri-as" }
 ],
 phrases: [
-"Vou visitar o museu.",
-"Vamos ficar três dias.",
-"Amanhã vou ao centro.",
-"Você vem comigo?",
-"Na semana que vem, viajo."
+{ de: "Ich werde das Museum besuchen.", pt: "Vou visitar o museu." },
+{ de: "Wir bleiben drei Tage.", pt: "Vamos ficar três dias." },
+{ de: "Morgen fahre ich ins Zentrum.", pt: "Amanhã vou ao centro." },
+{ de: "Kommst du mit?", pt: "Você vem comigo?" },
+{ de: "Nächste Woche verreise ich.", pt: "Na semana que vem, viajo." }
 ],
 grammar: "Die nahe Zukunft wird mit ir + Infinitiv gebildet: vou visitar, vamos ficar, eles vão viajar.",
 practice: "Schreibe deinen idealen Reisetag mit fünf Sätzen im Muster vou + Infinitiv."
@@ -530,11 +530,11 @@ vocab: [
 { de: "Adresse", pt: "endereço", ipa: "en-de-RE-ssu" }
 ],
 phrases: [
-"Preciso de ajuda.",
-"Estou perdido.",
-"Meu celular está quebrado.",
-"A loja está fechada.",
-"Qual é o endereço?"
+{ de: "Ich brauche Hilfe.", pt: "Preciso de ajuda." },
+{ de: "Ich habe mich verirrt.", pt: "Estou perdido." },
+{ de: "Mein Handy ist kaputt.", pt: "Meu celular está quebrado." },
+{ de: "Das Geschäft ist geschlossen.", pt: "A loja está fechada." },
+{ de: "Wie lautet die Adresse?", pt: "Qual é o endereço?" }
 ],
 grammar: "Estar beschreibt Zustände und vorübergehende Situationen: estou perdido, está quebrado, está fechado.",
 practice: "Schreibe drei Problemsätze und drei höfliche Bitten um Hilfe."
@@ -557,11 +557,11 @@ vocab: [
 { de: "reisen", pt: "viajar", ipa: "wi-a-SCHAR" }
 ],
 phrases: [
-"Quando o trem chega?",
-"Onde posso trocar dinheiro?",
-"Pode chamar um táxi?",
-"Preciso encontrar meu hotel.",
-"Vou esperar aqui."
+{ de: "Wann kommt der Zug an?", pt: "Quando o trem chega?" },
+{ de: "Wo kann ich Geld wechseln?", pt: "Onde posso trocar dinheiro?" },
+{ de: "Können Sie ein Taxi rufen?", pt: "Pode chamar um táxi?" },
+{ de: "Ich muss mein Hotel finden.", pt: "Preciso encontrar meu hotel." },
+{ de: "Ich warte hier.", pt: "Vou esperar aqui." }
 ],
 grammar: "Posso + Infinitiv und pode + Infinitiv sind sehr flexibel: posso entrar? pode chamar? pode mostrar?",
 practice: "Schreibe eine Reisesituation vom Ankommen am Flughafen bis zum Hotel mit mindestens sechs portugiesischen Sätzen."
@@ -584,11 +584,11 @@ vocab: [
 { de: "weiß", pt: "branco", ipa: "BRAN-ku" }
 ],
 phrases: [
-"Qual é o seu tamanho?",
-"Tem esta camisa em azul?",
-"Quero experimentar.",
-"Está muito grande.",
-"Está perfeito."
+{ de: "Welche Größe tragen Sie?", pt: "Qual é o seu tamanho?" },
+{ de: "Gibt es dieses Hemd in Blau?", pt: "Tem esta camisa em azul?" },
+{ de: "Ich möchte es anprobieren.", pt: "Quero experimentar." },
+{ de: "Es ist viel zu groß.", pt: "Está muito grande." },
+{ de: "Es passt perfekt.", pt: "Está perfeito." }
 ],
 grammar: "Adjektive stehen oft nach dem Substantiv und passen sich an: camisa azul, sapato preto, calça preta.",
 practice: "Beschreibe drei Kleidungsstücke mit Farbe und Größe auf Portugiesisch."
@@ -611,11 +611,11 @@ vocab: [
 { de: "Geschenk", pt: "presente", ipa: "pre-SEN-tschi" }
 ],
 phrases: [
-"Estou procurando um presente.",
-"Tem desconto?",
-"Onde fica o provador?",
-"Vou comprar esta camisa.",
-"Tem outro tamanho?"
+{ de: "Ich suche ein Geschenk.", pt: "Estou procurando um presente." },
+{ de: "Gibt es einen Rabatt?", pt: "Tem desconto?" },
+{ de: "Wo ist die Umkleidekabine?", pt: "Onde fica o provador?" },
+{ de: "Ich kaufe dieses Hemd.", pt: "Vou comprar esta camisa." },
+{ de: "Haben Sie eine andere Größe?", pt: "Tem outro tamanho?" }
 ],
 grammar: "Estou procurando bedeutet ich suche gerade. Es ist höflich und natürlich in Geschäften.",
 practice: "Schreibe einen Einkaufsdialog mit Suche, Größe, Anprobe, Preis und Kauf."
@@ -638,11 +638,11 @@ vocab: [
 { de: "besser", pt: "melhor", ipa: "me-LJOR" }
 ],
 phrases: [
-"Estou com dor de cabeça.",
-"Tenho febre.",
-"Preciso de um remédio.",
-"Sou alérgico a isso.",
-"Onde fica a farmácia?"
+{ de: "Ich habe Kopfschmerzen.", pt: "Estou com dor de cabeça." },
+{ de: "Ich habe Fieber.", pt: "Tenho febre." },
+{ de: "Ich brauche ein Medikament.", pt: "Preciso de um remédio." },
+{ de: "Ich bin dagegen allergisch.", pt: "Sou alérgico a isso." },
+{ de: "Wo ist die Apotheke?", pt: "Onde fica a farmácia?" }
 ],
 grammar: "Für Beschwerden benutzt man oft estar com oder ter: estou com dor, tenho febre.",
 practice: "Formuliere vier Sätze für eine Apotheke: Symptom, Dauer, Allergie und Bitte um Hilfe."
@@ -659,17 +659,17 @@ vocab: [
 { de: "Polizei", pt: "polícia", ipa: "po-LI-ssja" },
 { de: "Unfall", pt: "acidente", ipa: "a-ssi-DEN-tschi" },
 { de: "Diebstahl", pt: "roubo", ipa: "HO-bu" },
-{ de: "Pass", pt: "documento", ipa: "do-ku-MEN-tu" },
+{ de: "Ausweis / Dokument", pt: "documento", ipa: "do-ku-MEN-tu" },
 { de: "Telefon", pt: "telefone", ipa: "te-le-FO-ni" },
 { de: "Adresse", pt: "endereço", ipa: "en-de-RE-ssu" },
 { de: "schnell", pt: "rápido", ipa: "HA-pi-du" }
 ],
 phrases: [
-"É uma emergência.",
-"Chame a polícia, por favor.",
-"Preciso de uma ambulância.",
-"Perdi meu documento.",
-"Meu endereço é este."
+{ de: "Es ist ein Notfall.", pt: "É uma emergência." },
+{ de: "Rufen Sie bitte die Polizei.", pt: "Chame a polícia, por favor." },
+{ de: "Ich brauche einen Krankenwagen.", pt: "Preciso de uma ambulância." },
+{ de: "Ich habe meinen Ausweis verloren.", pt: "Perdi meu documento." },
+{ de: "Das ist meine Adresse.", pt: "Meu endereço é este." }
 ],
 grammar: "Der Imperativ kann direkt klingen, ist in Notfällen aber passend: chame a polícia, ligue agora.",
 practice: "Schreibe einen kurzen Notruf mit Problem, Ort, benötigter Hilfe und Telefonnummer."
@@ -692,11 +692,11 @@ vocab: [
 { de: "beschäftigt", pt: "ocupado", ipa: "o-ku-PA-du" }
 ],
 phrases: [
-"Como está o tempo?",
-"Hoje está quente.",
-"Eu trabalho muito.",
-"Gosto de música brasileira.",
-"No fim de semana, descanso."
+{ de: "Wie ist das Wetter?", pt: "Como está o tempo?" },
+{ de: "Heute ist es heiß.", pt: "Hoje está quente." },
+{ de: "Ich arbeite viel.", pt: "Eu trabalho muito." },
+{ de: "Ich mag brasilianische Musik.", pt: "Gosto de música brasileira." },
+{ de: "Am Wochenende ruhe ich mich aus.", pt: "No fim de semana, descanso." }
 ],
 grammar: "No fim de semana bedeutet am Wochenende. Für Routinen benutzt man oft das Präsens: trabalho, descanso, estudo.",
 practice: "Schreibe sechs Small-Talk-Sätze über Wetter, Arbeit, Musik und Wochenende."
@@ -719,11 +719,11 @@ vocab: [
 { de: "wichtig", pt: "importante", ipa: "im-por-TAN-tschi" }
 ],
 phrases: [
-"Eu acho isso interessante.",
-"Estou feliz hoje.",
-"Fico nervoso no aeroporto.",
-"Isso é importante para mim.",
-"Você acredita nisso?"
+{ de: "Ich finde das interessant.", pt: "Eu acho isso interessante." },
+{ de: "Heute bin ich glücklich.", pt: "Estou feliz hoje." },
+{ de: "Am Flughafen werde ich nervös.", pt: "Fico nervoso no aeroporto." },
+{ de: "Das ist mir wichtig.", pt: "Isso é importante para mim." },
+{ de: "Glaubst du das?", pt: "Você acredita nisso?" }
 ],
 grammar: "Achar wird im Alltag häufig für ich finde/ich denke benutzt: acho bom, acho interessante.",
 practice: "Schreibe fünf Sätze: zwei Meinungen, zwei Gefühle und eine Frage."
@@ -746,11 +746,11 @@ vocab: [
 { de: "ich mochte", pt: "gostei", ipa: "gos-TEJ" }
 ],
 phrases: [
-"Ontem fui ao mercado.",
-"Comprei uma camisa.",
-"Gostei muito da comida.",
-"Vi um filme brasileiro.",
-"Semana passada viajei."
+{ de: "Gestern bin ich auf den Markt gegangen.", pt: "Ontem fui ao mercado." },
+{ de: "Ich habe ein Hemd gekauft.", pt: "Comprei uma camisa." },
+{ de: "Das Essen hat mir sehr gut geschmeckt.", pt: "Gostei muito da comida." },
+{ de: "Ich habe einen brasilianischen Film gesehen.", pt: "Vi um filme brasileiro." },
+{ de: "Letzte Woche bin ich verreist.", pt: "Semana passada viajei." }
 ],
 grammar: "Viele Vergangenheitsformen musst du einzeln lernen. Für den Anfang sind fui, fiz, comi, comprei und gostei besonders nützlich.",
 practice: "Schreibe einen kurzen Bericht über gestern mit fünf einfachen Vergangenheitsformen."
@@ -773,11 +773,11 @@ vocab: [
 { de: "also/dann", pt: "então", ipa: "en-TAUNG" }
 ],
 phrases: [
-"Eu gosto de português, mas é difícil.",
-"Falo devagar porque estou aprendendo.",
-"Também quero praticar.",
-"Às vezes não entendo.",
-"Então, vamos continuar."
+{ de: "Ich mag Portugiesisch, aber es ist schwierig.", pt: "Eu gosto de português, mas é difícil." },
+{ de: "Ich spreche langsam, weil ich noch lerne.", pt: "Falo devagar porque estou aprendendo." },
+{ de: "Ich möchte auch üben.", pt: "Também quero praticar." },
+{ de: "Manchmal verstehe ich etwas nicht.", pt: "Às vezes não entendo." },
+{ de: "Also, machen wir weiter.", pt: "Então, vamos continuar." }
 ],
 grammar: "Mit e, mas, porque, também und então kannst du kurze Sätze natürlich verbinden und längere Gespräche führen.",
 practice: "Verbinde zehn kurze Sätze zu fünf längeren Sätzen mit e, mas, porque, também und então."
@@ -800,11 +800,11 @@ vocab: [
 { de: "weiter", pt: "continuar", ipa: "kon-ti-nu-AR" }
 ],
 phrases: [
-"Quero continuar aprendendo.",
-"Cometo erros, mas pratico.",
-"Meu objetivo é falar melhor.",
-"Esta conversa foi útil.",
-"Estou pronto para viajar."
+{ de: "Ich möchte weiterlernen.", pt: "Quero continuar aprendendo." },
+{ de: "Ich mache Fehler, aber ich übe.", pt: "Cometo erros, mas pratico." },
+{ de: "Mein Ziel ist es, besser zu sprechen.", pt: "Meu objetivo é falar melhor." },
+{ de: "Dieses Gespräch war hilfreich.", pt: "Esta conversa foi útil." },
+{ de: "Ich bin bereit für die Reise.", pt: "Estou pronto para viajar." }
 ],
 grammar: "Der wichtigste Schritt ist Kombination: Präsens, nahe Zukunft, einfache Vergangenheit, Fragen und Höflichkeitsformen zusammen benutzen.",
 practice: "Führe ein freies Gespräch mit mindestens zwölf portugiesischen Sätzen über dich, deine Reisepläne, Essen, Einkaufen und eine frühere Erfahrung."

@@ -1,6 +1,6 @@
 // ============================================================
 // Cunning Linguist — Supabase Sync Layer
-// Loaded before app.js. Exposes window.cllSync.
+// Loaded after app.js. Exposes window.cllSync.
 // Gracefully falls back to localStorage if Supabase unreachable.
 // ============================================================
 
@@ -15,6 +15,8 @@
   let sb        = null;
   let user      = null;
   let pushTimer = null;
+  let progressReady = false;
+  let authVersion = 0;
 
   // ── Init — loads Supabase CDN lazily so it never blocks the page ──
   function init() {
@@ -36,17 +38,34 @@
     if (typeof supabase === 'undefined') return;
     sb = supabase.createClient(SB_URL, SB_ANON);
 
-    sb.auth.onAuthStateChange(async (event, session) => {
-      const wasLoggedIn = !!user;
+    sb.auth.onAuthStateChange((event, session) => {
+      const previousId = user?.id;
       user = session?.user || null;
+      const changed = previousId !== user?.id;
+      if (changed) {
+        authVersion++;
+        progressReady = false;
+        clearTimeout(pushTimer);
+      }
       updateAuthUI();
 
-      if (event === 'PASSWORD_RECOVERY' || (event === 'SIGNED_IN' && LINK_TYPE && !wasLoggedIn)) {
+      if (event === 'PASSWORD_RECOVERY' || (event === 'SIGNED_IN' && LINK_TYPE && changed)) {
         const m = document.getElementById('auth-setpw-modal');
         if (m) m.style.display = 'flex';
       }
-      if (event === 'SIGNED_IN' && !wasLoggedIn) {
-        await syncOnLogin();
+      if (changed && user && ['SIGNED_IN', 'INITIAL_SESSION', 'PASSWORD_RECOVERY'].includes(event)) {
+        // Supabase can hold the session lock until this callback returns.
+        const version = authVersion;
+        setTimeout(async () => {
+          if (version !== authVersion || !user) return;
+          try {
+            await syncOnLogin(version, event === 'SIGNED_IN');
+          } catch {
+            if (version !== authVersion) return;
+            progressReady = false;
+            toast('Sync unavailable. Progress stays on this device. Reload to retry.');
+          }
+        }, 0);
       }
       if (event === 'SIGNED_OUT') {
         toast('Signed out — progress is saved locally.', 3000);
@@ -97,6 +116,12 @@
     merged.currentDay = Math.max(local.currentDay || 1, remote.currentDay || 1);
     merged.streak     = Math.max(local.streak     || 0, remote.streak     || 0);
 
+    if (remote.lastVisit && (!local.lastVisit || Date.parse(remote.lastVisit) > Date.parse(local.lastVisit))) {
+      merged.lastVisit = remote.lastVisit;
+      // Rebuild lastSessionDay from the more recent visit in app.js.
+      merged.lastSessionDay = undefined;
+    }
+
     // masteredVocab / needWorkVocab — max count per word
     const mv = Object.assign({}, local.masteredVocab || {});
     for (const [k, v] of Object.entries(remote.masteredVocab || {})) {
@@ -122,16 +147,20 @@
   }
 
   // ── Push progress to Supabase (debounced 2s) ─────────────────
-  function pushProgress(lang, state) {
-    if (!sb || !user) return;
+  function pushProgress(lang, state, immediate = false) {
+    if (!sb || !user || !progressReady) return;
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(async () => {
-      const row = Object.assign({ user_id: user.id }, stateToRow(lang, state));
+    const userId = user.id;
+    const write = async () => {
+      if (user?.id !== userId) return;
+      const row = Object.assign({ user_id: userId }, stateToRow(lang, state));
       const { error } = await sb
         .from('cl_user_progress')
         .upsert(row, { onConflict: 'user_id,lang' });
       if (error) console.warn('cllSync push error:', error.message);
-    }, 2000);
+    };
+    if (immediate) return write();
+    pushTimer = setTimeout(write, 2000);
   }
 
   // ── Pull progress for a language ─────────────────────────────
@@ -143,33 +172,57 @@
       .eq('user_id', user.id)
       .eq('lang', lang)
       .maybeSingle();
-    if (error || !data) return null;
+    if (error) throw error;
+    if (!data) return null;
     return rowToState(data);
+  }
+
+  // Historic single-code keys describe English → target. In the database,
+  // "english" is the English side whenever present, otherwise the source.
+  // Keeping that convention also keeps existing user_id,lang,english keys.
+  function translationPair(lang) {
+    return lang.includes('-') ? lang.split('-') : ['en', lang];
+  }
+
+  function savedCard(lang, item) {
+    const [source, target] = translationPair(lang);
+    const word = item.word || item[target] || item.fr || '';
+    // Older cross-language cards used fr for the target and en for the
+    // meaning, even for French → Portuguese, where fr now means the source.
+    const legacyFrench = source === 'fr' && target !== 'en' && !item[target];
+    const meaning = (!legacyFrench && item[source]) ||
+      (target === 'en' ? item.fr : item.en) || '';
+    return { ...item, word, fr: word, en: meaning, [source]: meaning, [target]: word };
   }
 
   // ── Push a translator card to Supabase ───────────────────────
   async function pushTranslation(lang, item) {
     if (!sb || !user) return;
-    await sb.from('cl_saved_translations').upsert({
+    const [source, target] = translationPair(lang);
+    const card = savedCard(lang, item);
+    if (!card.word || !card[source]) return;
+    const { error } = await sb.from('cl_saved_translations').upsert({
       user_id:     user.id,
       lang,
-      english:     item.en       || '',
-      translation: item.fr       || '',
+      english:     target === 'en' ? card.word : card[source],
+      translation: target === 'en' ? card[source] : card.word,
       ipa:         item.ipa      || null,
       phonetic:    item.phonetic || null,
     }, { onConflict: 'user_id,lang,english' });
+    if (error) console.warn('cllSync card push error:', error.message);
   }
 
   // ── Pull saved translations ───────────────────────────────────
   async function pullTranslations(lang) {
     if (!sb || !user) return [];
-    const { data } = await sb
+    const { data, error } = await sb
       .from('cl_saved_translations')
       .select('*')
       .eq('user_id', user.id)
       .eq('lang', lang)
       .order('saved_at', { ascending: false });
-    return (data || []).map(r => ({
+    if (error) throw error;
+    return (data || []).map(r => savedCard(lang, {
       fr:       r.translation,
       en:       r.english,
       ipa:      r.ipa      || '',
@@ -179,48 +232,55 @@
     }));
   }
 
-  // ── Sync on login: merge remote + local, reload if changed ───
-  async function syncOnLogin() {
-    const lang = (typeof currentLang !== 'undefined') ? currentLang : 'fr';
-    const key  = lang + (
-      { fr:'_learner_v1', es:'_learner_v1', it:'_learner_v1', pt:'_learner_v1',
-        el:'_learner_v1', sq:'_learner_v1', ja:'_learner_v1', de:'_learner_v1' }[lang] || '_learner_v1'
-    ).replace('_learner', '');
+  function mergeSavedCards(lang, local, remote) {
+    const [source, target] = translationPair(lang);
+    const cards = local.map(item => savedCard(lang, item));
+    const existing = new Map(cards.map(card => [card.word, card]));
+    const added = [];
+    for (const card of remote) {
+      const match = existing.get(card.word);
+      if (!match) {
+        added.push(card);
+        existing.set(card.word, card);
+      } else if (target === 'en' && match[source] === match.word && card[source] && card[source] !== card.word) {
+        // Earlier English-target saves sometimes duplicated the English
+        // output on both sides. Prefer the copy with the original input.
+        match[source] = card[source];
+      }
+    }
+    return [...added, ...cards];
+  }
 
-    // Resolve actual storage key via app.js helper if available
+  // Merge in place so sign-in never interrupts an in-flight translation.
+  async function syncOnLogin(version, explicit) {
+    const lang = (typeof currentLang !== 'undefined') ? currentLang : 'fr';
     const storageKey = (typeof getStorageKey === 'function') ? getStorageKey()
       : lang + '_learner_v1';
 
-    let local = {};
-    try { local = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (e) {}
-
-    const remote = await pullProgress(lang);
-
-    if (!remote) {
-      // First ever login — push local state up, no reload needed
-      pushProgress(lang, local);
-      toast(`✓ Signed in as ${user.email.split('@')[0]}. Progress synced.`);
-      updateAuthUI();
+    // Cards save immediately, while progress is debounced. A new device may
+    // find cards before the progress row has ever been written.
+    const [remote, remoteTrans] = await Promise.all([pullProgress(lang), pullTranslations(lang)]);
+    if (version !== authVersion || !user) return;
+    const local = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    progressReady = true;
+    if (!remote && !remoteTrans.length) {
+      if (explicit) pushProgress(lang, local);
       return;
     }
 
-    // Merge saved translations
-    const remoteTrans = await pullTranslations(lang);
-    if (remoteTrans.length) {
-      const localSaved   = Array.isArray(local.savedVocab) ? local.savedVocab : [];
-      const existingKeys = new Set(localSaved.map(v => v.fr));
-      const newItems     = remoteTrans.filter(v => !existingKeys.has(v.fr));
-      local.savedVocab   = [...newItems, ...localSaved];
+    // Respect an explicit local course reset and locally unsaved cards.
+    if (explicit) delete local.resetLocally;
+    const progress = local.resetLocally ? {} : remote || {};
+    const merged = mergeStates({ ...rowToState({ current_day: 1 }), ...local }, progress);
+    const localSaved = Array.isArray(local.savedVocab) ? local.savedVocab : [];
+    const removed = new Set(local.removedCardWords || []);
+    const toRestore = local.resetLocally ? [] : remoteTrans.filter(card => !removed.has(card.word));
+    merged.savedVocab = mergeSavedCards(lang, localSaved, toRestore);
+    if (JSON.stringify(local) !== JSON.stringify(merged)) {
+      localStorage.setItem(storageKey, JSON.stringify(merged));
+      window.applySyncedProgress?.(merged);
     }
-
-    const merged = mergeStates(local, remote);
-    localStorage.setItem(storageKey, JSON.stringify(merged));
-
-    toast(`✓ Signed in as ${user.email.split('@')[0]}. Progress synced across devices!`);
-    updateAuthUI();
-
-    // Reload to apply merged state
-    setTimeout(() => window.location.reload(), 1200);
+    if (explicit && !remote) await pushProgress(lang, merged, true);
   }
 
   // ── Auth actions ─────────────────────────────────────────────
@@ -236,6 +296,7 @@
 
   async function signInWithGoogle() {
     if (!sb) return;
+    window.preserveTranslatorDraft?.();
     await sb.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: window.location.href },
@@ -252,6 +313,7 @@
 
   // ── Auth UI ───────────────────────────────────────────────────
   function updateAuthUI() {
+    window.dispatchEvent(new Event('cll-auth-change'));
     const btn = document.getElementById('auth-btn');
     if (!btn) return;
     if (user) {
@@ -261,7 +323,7 @@
       btn.classList.add('signed-in');
       btn.title = `Signed in as ${user.email} — click to manage`;
     } else {
-      btn.textContent = 'Sign In';
+      btn.textContent = labels.signIn;
       btn.classList.remove('signed-in');
       btn.title = 'Sign in to sync progress across devices';
     }
@@ -270,15 +332,32 @@
   function showAuthModal() {
     if (user) { showSignedInModal(); return; }
     const modal = document.getElementById('auth-modal');
-    if (modal) modal.style.display = 'flex';
+    if (!modal) return;
+    const translator = document.body.classList.contains('in-translator');
+    modal.dir = currentSource() === 'ar' ? 'rtl' : 'ltr';
+    const fields = {
+      '#auth-title': translator ? labels.signInToTranslate : labels.signIn,
+      '#auth-tab-signin, #auth-btn-signin': labels.signIn,
+      '#auth-tab-signup, #auth-btn-signup': labels.invite,
+      'label[for^="auth-email-"]': labels.email,
+      'label[for="auth-pw-signin"]': labels.password,
+      'label[for="auth-code-signin"]': labels.code,
+      'label[for="auth-name-signup"]': labels.name,
+      '.auth-divider': labels.or, '#auth-btn-sendcode': labels.emailCode,
+      '#auth-btn-verifycode': labels.verify, '#auth-panel-signup .auth-sub': labels.inviteNote
+    };
+    for (const [selector, value] of Object.entries(fields)) {
+      modal.querySelectorAll(selector).forEach(el => el.textContent = value);
+    }
     clearAuthMsg();
     // Default to sign-in tab
     switchAuthTab('signin');
+    modal.showModal();
   }
 
   function closeAuthModal() {
     const modal = document.getElementById('auth-modal');
-    if (modal) modal.style.display = 'none';
+    if (modal?.open) modal.close();
     const m2 = document.getElementById('auth-signedin-modal');
     if (m2) m2.style.display = 'none';
   }
@@ -318,7 +397,7 @@
     if (!email || !password) { errEl.textContent = 'Please fill in both fields.'; return; }
     btn.disabled = true; btn.textContent = 'Signing in…';
     const { error } = await signIn(email, password);
-    btn.disabled = false; btn.textContent = 'Sign in';
+    btn.disabled = false; btn.textContent = labels.signIn;
     if (error) { errEl.textContent = error.message; return; }
     closeAuthModal();
   };
@@ -335,7 +414,7 @@
     if (!sb) { errEl.textContent = 'Sync is offline. Try again in a minute.'; return; }
     btn.disabled = true; btn.textContent = 'Sending…';
     const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
-    btn.disabled = false; btn.textContent = 'Email me a new code';
+    btn.disabled = false; btn.textContent = labels.emailCode;
     if (error) {
       errEl.textContent = /signup|not found|not allowed/i.test(error.message)
         ? "That email doesn't have an account yet. Request an invite."
@@ -357,7 +436,7 @@
     if (!email || token.length !== 6) { errEl.textContent = 'Enter your email and the 6-digit code.'; return; }
     btn.disabled = true; btn.textContent = 'Signing in…';
     const { error } = await sb.auth.verifyOtp({ email, token, type: 'email' });
-    btn.disabled = false; btn.textContent = 'Sign in with code';
+    btn.disabled = false; btn.textContent = labels.verify;
     if (error) { errEl.textContent = 'That code didn’t work. Use the newest one, or email yourself a new code.'; return; }
     closeAuthModal();
   };
@@ -373,7 +452,7 @@
     if (!email) { errEl.textContent = 'Enter your email.'; return; }
     btn.disabled = true; btn.textContent = 'Sending…';
     const r = await window.cllRequestInvite({ email, name, website });
-    btn.disabled = false; btn.textContent = 'Request an invite';
+    btn.disabled = false; btn.textContent = labels.invite;
     if (r.error) { errEl.textContent = r.error; return; }
     errEl.style.color = '#7ecb8a';
     errEl.textContent = "✓ Got it. We'll email you an invite.";

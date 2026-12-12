@@ -206,23 +206,17 @@ const PAIRS = {
              translatorSubtitle:'Türkçe bir kelime veya cümle yazın. İngilizce çeviri, IPA ve telaffuz rehberi alın.' },
 };
 
-// ── Auto-generate cross pairs (non-English ↔ non-English) ───────────────────
-// These use the target-language course as fallback until a native lesson plan
-// (e.g. js/course-es-fr.js) is loaded, at which point getCourseData() upgrades
-// automatically. Cross pairs are intentionally NOT shown on the landing page
-// until a native course file exists — surfaced progressively as content ships.
-(function() {
-  const NON_EN = ['fr','es','sq','it','pt','el','ja','de','ko','nl','ru','zh','ar','hi','tr','pl','sw','id','vi','th'];
-  NON_EN.forEach(src => {
-    NON_EN.forEach(tgt => {
+// Keep existing account and storage keys, then fill every other Translator pair.
+CL_CATALOG.languages.forEach(src => {
+    CL_CATALOG.languages.forEach(tgt => {
       if (src === tgt) return;
       const key = `${src}-${tgt}`;
       if (PAIRS[key]) return; // already defined
       PAIRS[key] = {
         source: src,
         target: tgt,
-        courseKey: tgt,
-        nativeCourse: false, // flipped to true when js/course-{key}.js is loaded
+        courseKey: tgt === 'en' ? src : tgt,
+        nativeCourse: CL_CATALOG.hasCourse(key),
         storageKey:  `${src}_${tgt}_learner_v1`,
         recentKey:   `${src}_${tgt}_translator_recent`,
         subtitle:    `${LANGS[src].label} → ${LANGS[tgt].label}`,
@@ -232,15 +226,14 @@ const PAIRS = {
       };
     });
   });
-})();
 
-// Migrate old single-code lang keys (e.g. 'fr') → pair keys (e.g. 'en-fr')
-function migrateLangKey(val) {
-  if (!val) return 'en-fr';
-  if (val.includes('-') && PAIRS[val]) return val; // already a valid pair key
-  return PAIRS['en-' + val] ? 'en-' + val : 'en-fr'; // fr → en-fr, unknown → en-fr
+const currentLang = window.cllPair;
+const labels = TRANSLATOR_LABELS[currentSource()];
+function languageName(code) {
+  try { return new Intl.DisplayNames([currentSource()], { type: 'language' }).of(code); }
+  catch { return LANGS[code].label; }
 }
-let currentLang = migrateLangKey(localStorage.getItem('cll_lang'));
+document.documentElement.lang = currentSource();
 
 // ============================================================
 // INTERNATIONALISATION — UI strings keyed by source language
@@ -1372,7 +1365,7 @@ function updateNavLabels() {
     const view = b === 'today' ? defaultView() : b;
     if (b !== 'more') btn.dataset.view = view;
     const label = btn.querySelector('.bn-label');
-    if (label) label.textContent = b === 'today' ? t('nav_today') : b === 'more' ? t('nav_more') : t(navMap[b]);
+    if (label) label.textContent = b === 'today' ? labels.today : b === 'more' ? labels.more : t(navMap[b]);
   });
   document.querySelectorAll('.more-sheet button[data-view]').forEach(btn => {
     const key = navMap[btn.dataset.view];
@@ -1418,7 +1411,8 @@ function getFrontWord(v) {
 // For cross pairs: v[sourceCode]. For en-X forward: v.en. Falls back to English.
 function getBackWord(v) {
   const src = currentSource();
-  if (src === 'en') return v.en || '';
+  // Older fr→X translator cards stored their source in en and their target in fr.
+  if (src === 'en' || (src === 'fr' && v.source === 'translator' && !isTargetEnglish() && !v[currentTarget()])) return v.en || '';
   return v[src] || v.en || '';
 }
 // Back word without a trailing note like "(you'll hear this)" or "(polite)":
@@ -1436,43 +1430,39 @@ function getSpeakWord(v) {
   return isTargetEnglish() ? (v.en || '') : getNative(v);
 }
 
+// Course exports have three formats. Only use the requested pair's script.
 function getCourseData(pairKey) {
-  // 1. Try pair-specific course file first (e.g. COURSE_ES_FR for native es→fr plan)
-  const pairVar  = 'COURSE_'  + pairKey.toUpperCase().replace('-', '_');
-  const convoVar = 'CONVERSATIONS_' + pairKey.toUpperCase().replace('-', '_');
-  if (window[pairVar]) {
-    // Use pair-specific conversations if they exist; otherwise fall back to base-language conversations
-    let convos = window[convoVar];
-    if (!convos) {
-      // Use direct variable refs — const vars don't attach to window
-      const ck2 = (PAIRS[pairKey] || PAIRS['en-fr']).courseKey;
-      if (ck2 === 'es') convos = typeof CONVERSATIONS_ES !== 'undefined' ? CONVERSATIONS_ES : [];
-      else if (ck2 === 'sq') convos = typeof CONVERSATIONS_SQ !== 'undefined' ? CONVERSATIONS_SQ : [];
-      else if (ck2 === 'it') convos = typeof CONVERSATIONS_IT !== 'undefined' ? CONVERSATIONS_IT : [];
-      else if (ck2 === 'pt') convos = typeof CONVERSATIONS_PT !== 'undefined' ? CONVERSATIONS_PT : [];
-      else if (ck2 === 'el') convos = typeof CONVERSATIONS_EL !== 'undefined' ? CONVERSATIONS_EL : [];
-      else if (ck2 === 'ja') convos = typeof CONVERSATIONS_JA !== 'undefined' ? CONVERSATIONS_JA : [];
-      else if (ck2 === 'de') convos = typeof CONVERSATIONS_DE !== 'undefined' ? CONVERSATIONS_DE : [];
-      else if (ck2 === 'ko') convos = typeof CONVERSATIONS_KO !== 'undefined' ? CONVERSATIONS_KO : [];
-      else convos = typeof CONVERSATIONS_FR !== 'undefined' ? CONVERSATIONS_FR : [];
-    }
-    return { course: window[pairVar], convos: convos || [] };
+  if (!CL_CATALOG.hasCourse(pairKey) && !CL_CATALOG.dialoguesOnly.includes(pairKey)) return {course: [], convos: []};
+  const suffix = pairKey.toUpperCase().replace('-', '_');
+  if (window['COURSE_' + suffix]) {
+    return normalizeCourse(pairKey, window['COURSE_' + suffix], window['CONVERSATIONS_' + suffix]);
   }
-
-  // 2. Fall back to target-language course
-  const ck = (PAIRS[pairKey] || PAIRS['en-fr']).courseKey;
-  if (ck === 'es') return { course: COURSE_ES, convos: CONVERSATIONS_ES };
-  if (ck === 'sq') return { course: COURSE_SQ, convos: CONVERSATIONS_SQ };
-  if (ck === 'it') return { course: COURSE_IT, convos: CONVERSATIONS_IT };
-  if (ck === 'pt') return { course: COURSE_PT, convos: CONVERSATIONS_PT };
-  if (ck === 'el') return { course: COURSE_EL, convos: CONVERSATIONS_EL };
-  if (ck === 'ja') return { course: COURSE_JA, convos: CONVERSATIONS_JA };
-  if (ck === 'de') return { course: COURSE_DE, convos: CONVERSATIONS_DE };
-  if (ck === 'ko') return { course: COURSE_KO, convos: CONVERSATIONS_KO };
-  return { course: COURSE_FR, convos: CONVERSATIONS_FR };
+  if (typeof COURSE_DATA !== 'undefined' && COURSE_DATA.src + '-' + COURSE_DATA.tgt === pairKey) {
+    return normalizeCourse(pairKey, COURSE_DATA.days, []);
+  }
+  // The first nine courses are top-level const exports, not window properties.
+  const original = {
+    'en-fr': () => [COURSE_FR, CONVERSATIONS_FR],
+    'en-es': () => [COURSE_ES, CONVERSATIONS_ES],
+    'en-sq': () => [COURSE_SQ, CONVERSATIONS_SQ],
+    'en-it': () => [COURSE_IT, CONVERSATIONS_IT],
+    'en-pt': () => [COURSE_PT, CONVERSATIONS_PT],
+    'en-el': () => [COURSE_EL, CONVERSATIONS_EL],
+    'en-ja': () => [COURSE_JA, CONVERSATIONS_JA],
+    'en-de': () => [COURSE_DE, CONVERSATIONS_DE],
+    'en-ko': () => [COURSE_KO, CONVERSATIONS_KO]
+  };
+  return normalizeCourse(pairKey, ...(original[pairKey]?.() || [[], []]));
 }
-let COURSE = getCourseData(currentLang).course;
-let CONVERSATIONS = getCourseData(currentLang).convos;
+const { course: COURSE, convos: CONVERSATIONS } = getCourseData(currentLang);
+document.body.classList.toggle('translator-only', !COURSE.length);
+if (!COURSE.length && CONVERSATIONS.length) {
+  document.body.classList.add('has-dialogues');
+  const button = document.querySelector('[data-bnav="today"]');
+  button.dataset.bnav = 'conversations';
+  button.querySelector('.bn-icon').textContent = '🗣';
+}
+if (!CONVERSATIONS.length) document.querySelectorAll('[data-view="conversations"]').forEach(b => b.hidden = true);
 
 function getStorageKey() { return currentPair().storageKey; }
 function getRecentKey()  { return currentPair().recentKey; }
@@ -1527,7 +1517,11 @@ function saveState() {
 // Own key per pair (cll_srs_<pair>), separate from the synced progress object.
 function getSrsKey() { return 'cll_srs_' + currentLang; }
 // Reset this pair: progress, review cards and the Today session.
-function resetPairProgress() { [getStorageKey(), getSrsKey(), getTodayKey()].forEach(function (k) { localStorage.removeItem(k); }); location.reload(); }
+function resetPairProgress() {
+  [getStorageKey(), getSrsKey(), getTodayKey()].forEach(k => localStorage.removeItem(k));
+  localStorage.setItem(getStorageKey(), JSON.stringify({ ...loadState(), resetLocally:true }));
+  location.reload();
+}
 function loadSrs() {
   let st = null;
   try { st = JSON.parse(localStorage.getItem(getSrsKey()) || 'null'); } catch (e) {}
@@ -1552,13 +1546,13 @@ function isKeyMastered(key) { return CLSRS.isMastered(srs, key); }
 
 // Honest streak: only a finished session (Today, or a completed lesson on
 // pairs without Today) moves it; a broken chain shows 0.
-function updateStreak() {
+function updateStreak(persist = true) {
   if (state.lastSessionDay === undefined) {
     const lv = state.lastVisit ? Date.parse(state.lastVisit) : NaN;
     state.lastSessionDay = isNaN(lv) ? null : CLSRS.dayKey(lv);
   }
   const live = CLSRS.liveStreak(state, Date.now());
-  if (live !== state.streak) { state.streak = live; saveState(); }
+  if (live !== state.streak) { state.streak = live; if (persist) saveState(); }
 }
 function finishStreakDay() {
   const r = CLSRS.finishSessionDay(state, Date.now());
@@ -1585,40 +1579,9 @@ updateStreak();
 // LANGUAGE SWITCHING
 // ============================================================
 function setLanguage(lang) {
-  if (!PAIRS[lang] || lang === currentLang) return;
-  currentLang = lang;
+  if (!CL_CATALOG.hasCourse(lang) || lang === currentLang) return;
   localStorage.setItem('cll_lang', lang);
-  const data = getCourseData(lang);
-  COURSE = data.course;
-  CONVERSATIONS = data.convos;
-  state = loadState();
-  if (!Array.isArray(state.savedVocab)) state.savedVocab = [];
-  if (!Array.isArray(state.shownMilestones)) state.shownMilestones = [];
-  if (!Array.isArray(state.learnedCards)) state.learnedCards = [];
-  srs = loadSrs();
-  todaySession = null;
-  updateStreak();
-  // Reset translator state for new language
-  translatorState.lastResult = null;
-  translatorState.recent = loadRecent();
-  translatorState.error = null;
-  // Reset flash/quiz state
-  flashState = { pool: [], later: 0, practiceAll: false, index: 0, flipped: false, scope: 'learned', ipaMode: 'show' };
-  quizState = { questions:[], current:0, score:0, answered:false };
-  // Update header subtitle
-  const subtitleEl = document.getElementById('lang-subtitle');
-  const taglineEl  = document.getElementById('lang-tagline');
-  if (subtitleEl) subtitleEl.textContent = currentPair().subtitle;
-  if (taglineEl)  taglineEl.textContent  = currentPair().tagline;
-  // Update header color theme
-  updateHeaderTheme(lang);
-  // Track language switch in GA4
-  if (typeof gtag === 'function') {
-    gtag('event', 'language_switch', { language: lang });
-  }
-  refreshStats();
-  updateNavLabels();
-  setView(defaultView());
+  location.assign('/cunninglinguist/learn.html');
 }
 
 // ============================================================
@@ -1699,33 +1662,14 @@ function saveTranslationCard(translation) {
   if (!translation || !translation.word) return false;
   const wordKey = translation.word;
   if (isCardSaved(wordKey)) return false;
-  let card;
-  if (isTargetEnglish()) {
-    // X→EN: wordKey = English output, translation.input = native language input
-    // getFrontWord needs native field (v[ck]), getBackWord needs v.en (English)
-    const ck = currentPair().courseKey;
-    card = {
-      word: wordKey,           // English (used for dedup)
-      fr: wordKey,             // legacy fallback
-      en: wordKey,             // English for getBackWord
-      [ck]: translation.input || '', // native language in the right courseKey field
-      ipa: translation.ipa || '',
-      phonetic: translation.phonetic || '',
-      savedAt: Date.now(),
-      source: 'translator'
-    };
-  } else {
-    // EN→X: wordKey = target language output, translation.input = English input
-    card = {
-      word: wordKey,
-      fr: wordKey,
-      en: translation.input || '',
-      ipa: translation.ipa || '',
-      phonetic: translation.phonetic || '',
-      savedAt: Date.now(),
-      source: 'translator'
-    };
-  }
+  const meaning = translation.meaning || translation.input || '';
+  const card = {
+    word: wordKey, fr: wordKey, en: meaning,
+    [currentSource()]: meaning, [currentTarget()]: wordKey,
+    ipa: translation.ipa || '', phonetic: translation.phonetic || '',
+    savedAt: Date.now(), source: 'translator'
+  };
+  if (state.removedCardWords) state.removedCardWords = state.removedCardWords.filter(word => word !== wordKey);
   state.savedVocab.unshift(card);
   saveState();
   if (todaySupported()) { CLSRS.introduce(srs, studyKey(card), Date.now()); saveSrs(); } // into review now
@@ -1734,6 +1678,7 @@ function saveTranslationCard(translation) {
   return true;
 }
 function removeSavedCard(wordKey) {
+  state.removedCardWords = [...new Set([...(state.removedCardWords || []), wordKey])];
   state.savedVocab = state.savedVocab.filter(v => (v.word || v.fr) !== wordKey);
   delete state.masteredVocab[wordKey];
   delete state.needWorkVocab[wordKey];
@@ -1775,6 +1720,10 @@ function setActiveNav(view) {
   document.querySelectorAll('.more-sheet button[data-view]').forEach(b => {
     b.classList.toggle('active', b.dataset.view === view);
   });
+  document.querySelectorAll('nav [data-view], [data-bnav], .more-sheet [data-view]').forEach(b => {
+    if (b.classList.contains('active')) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
 }
 function toggleMoreSheet(open) {
   const sheet = document.getElementById('more-sheet');
@@ -1795,7 +1744,7 @@ function renderLessonView(dayNum) {
     if (!d) return `<div class="day-nav-card ghost"></div>`;
     const done     = state.completedDays.includes(d.day);
     const mastered = isDayMastered(d.day);
-    const label    = role === 'prev' ? t('nav_yesterday') : role === 'next' ? t('nav_tomorrow') : t('nav_today');
+    const label    = role === 'prev' ? t('nav_yesterday') : role === 'next' ? t('nav_tomorrow') : labels.today;
     const status   = mastered ? `<div class="card-check card-mastered">${t('tag_mastered')}</div>`
                    : done     ? `<div class="card-check">${t('lesson_completed')}</div>`
                    : '';
@@ -1826,15 +1775,15 @@ function renderLessonView(dayNum) {
     <div class="vocab-grid">
       ${day.vocab.map(v => `
         <div class="vocab-cell">
-          <div class="vocab-card" onclick="this.classList.toggle('flipped')" title="Click to flip">
+          <div class="vocab-card" role="button" tabindex="0" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.classList.toggle('flipped'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
             <div class="vocab-flip">
               <div class="vocab-face vocab-front">
-                <div class="fr">${getFrontWord(v)}</div>
+                <div class="fr" lang="${currentTarget()}" dir="auto">${getFrontWord(v)}</div>
                 ${isTargetEnglish() ? '' : `<div class="ipa">${v.phonetic || v.ipa || ''}</div>`}
                 <div class="vocab-flip-hint">${t('lesson_tap_reveal')}</div>
               </div>
               <div class="vocab-face vocab-back">
-                <div class="en">${getBackWord(v)}</div>
+                <div class="en" lang="${currentSource()}" dir="auto">${getBackWord(v)}</div>
                 ${isTargetEnglish() ? `<div class="ipa">${v.phonetic || v.ipa || ''}</div>` : ''}
               </div>
             </div>
@@ -1844,7 +1793,7 @@ function renderLessonView(dayNum) {
       `).join('')}
     </div>
 
-    <h3>${t('lesson_key_phrases')}</h3>
+    ${day.phrases.length ? `<h3>${t('lesson_key_phrases')}</h3>` : ''}
     <div class="phrase-list">
       ${day.phrases.map(p => `
         <div class="phrase">
@@ -1870,10 +1819,10 @@ function renderLessonView(dayNum) {
     </div>
     ${day.parisTip ? `<div class="grammar-box paris-tip"><p>${day.parisTip}</p></div>` : ''}` : ''}
 
-    <h3>${t('lesson_grammar_tip')}</h3>
+    ${day.grammar ? `<h3>${t('lesson_grammar_tip')}</h3>
     <div class="grammar-box">
       <p>${day.grammar}</p>
-    </div>
+    </div>` : ''}
 
     ${day.practice && day.practice.length ? `
     <h3>${t('lesson_practice')}</h3>
@@ -1882,7 +1831,7 @@ function renderLessonView(dayNum) {
         ${day.practice.map(p => `<li>${p}</li>`).join('')}
       </ol>
     </div>` : day.tip ? `
-    <h3>Cultural Tip</h3>
+    <h3>${t('lesson_cultural_tip')}</h3>
     <div class="grammar-box">
       <p>${day.tip}</p>
     </div>` : ''}
@@ -1954,6 +1903,7 @@ function uncompleteDay(dayNum, stayInAll) {
 let flashState = { pool: [], later: 0, practiceAll: false, index: 0, flipped: false, scope: 'learned', ipaMode: 'show' };
 
 function renderFlashcardView() {
+  if (!COURSE.length) flashState.scope = 'saved';
   rebuildFlashPool();
   renderFlashcardCard();
 }
@@ -1973,7 +1923,7 @@ function renderFlashcardCard() {
       return;
     }
     const emptyMsg = flashState.scope === 'saved'
-      ? t('flash_empty_saved')
+      ? `<button type="button" class="complete-btn" onclick="setView('translator')">${t('nav_translator')} → ${labels.save}</button>`
       : t('flash_empty_day1');
     content.innerHTML = `
       <h2>${t('nav_flashcards')}</h2>
@@ -1994,15 +1944,13 @@ function renderFlashcardCard() {
   const showIpa = flashState.ipaMode === 'show';
   const ipa = card.phonetic || card.ipa || '';
   const dayLabel = card.personal ? '<span class="personal-badge">👤 About You</span>'
-    : card.day === 'saved' ? '(Saved word)' : `(Day ${card.day})`;
+    : card.day === 'saved' ? labels.saved : `(${t('day_label')} ${card.day})`;
   const nativeWord = getNative(card);
   const speakText  = getSpeakWord(card);
-  const speakBtn = `<button class="speak-btn" onclick="event.stopPropagation();speakWord('${speakText.replace(/'/g,"\\'")}','${currentTarget()}')" title="Hear pronunciation">🔊</button>`;
-  // Front = target language (getFrontWord). Back = source language (getBackWord).
-  // IPA lives with the target word (always front side per spec).
-  const frontWord = getFrontWord(card);
-  const backWord  = getBackWord(card);
-  const frontIpa  = ipa;
+  const speakBtn = `<button class="speak-btn" onclick="event.stopPropagation();speakWord(${escapeHtml(JSON.stringify(speakText))},'${currentTarget()}')" title="${labels.hear}">🔊</button>`;
+  const frontWord = escapeHtml(getFrontWord(card));
+  const backWord  = escapeHtml(getBackWord(card));
+  const frontIpa  = escapeHtml(ipa);
   const backIpa   = '';
   // Front/back content depends on IPA mode
   const frontContent = flashState.flipped
@@ -2060,7 +2008,7 @@ function rebuildFlashPool() {
   }
   // Inject personal phrases at the front if profile is set
   const profile = loadProfile();
-  if (profile && (profile.name || profile.city)) {
+  if (isSourceEnglish() && flashState.scope !== 'saved' && profile && (profile.name || profile.city)) {
     const gen = PERSONAL_PHRASES[currentPair().courseKey];
     if (gen) {
       const personal = gen(profile.name || 'me', profile.city || 'my city')
@@ -2312,7 +2260,7 @@ function answerTypeIt() {
   if (q.answered) return;
   const typed = (q.typed || '').trim();
   if (!typed) return;
-  const g = CLSRS.gradeAnswer(typed, q.correct, { lang: q.answerLang || 'en' });
+  const g = CLSRS.gradeAnswer(typed, q.correct, { lang: q.answerLang || 'en', alts: q.alts });
   q.isCorrect = g.ok;
   q.nudge = g.nudge;
   q.expected = g.expected;
@@ -2484,6 +2432,7 @@ function generateQuiz() {
           : t('quiz_what_does', getFrontWord(item), sourceLabel),
         correct: produce ? getFrontWord(item) : getBackWord(item),
         answerLang: produce ? currentTarget() : currentSource(),
+        alts: produce ? item.alt : undefined,
         phonetic: produce ? (item.phonetic || item.ipa || '') : '',
         answered: false,
         isCorrect: false,
@@ -2703,115 +2652,181 @@ function renderProgressView() {
 }
 
 // TRANSLATOR
-let translatorState = { lastResult: null, recent: loadRecent(), loading: false, error: null, dir: 'to', needAuth: false };
+// Preserve the active draft across an account redirect in this tab.
+const draftKey = 'cll_draft_' + currentLang;
+const resumeTranslation = (() => {
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(draftKey));
+    sessionStorage.removeItem(draftKey);
+    return draft;
+  } catch { return null; }
+})();
+const translatorState = {
+  lastResult: null, recent: loadRecent(), loading: false, error: null, needAuth: false,
+  dir: resumeTranslation?.dir === 'heard' ? 'heard' : 'to',
+  drafts: resumeTranslation?.drafts || { to: '', heard: '' }, request: null
+};
+function preserveTranslatorDraft() {
+  if (currentView !== 'translator') return;
+  const {dir, drafts} = translatorState;
+  try { sessionStorage.setItem(draftKey, JSON.stringify({dir, drafts})); } catch {}
+}
 function translatorSignedIn() { return !!window.cllSync?.getUser?.(); }
-function setTranslatorDir(d) {
-  translatorState.dir = d === 'heard' ? 'heard' : 'to';
-  translatorState.lastResult = null;
-  translatorState.error = null;
+function refreshTranslatorAuth() {
+  const signedIn = translatorSignedIn();
+  translatorState.needAuth = !signedIn;
+  if (currentView !== 'translator') return;
+  const btn = document.getElementById('translate-btn');
+  if (!btn || translatorState.loading) return;
+  btn.textContent = signedIn ? labels.translate : labels.signInToTranslate;
+  btn.parentElement.classList.toggle('translator-auth', !signedIn);
+  updateTranslatorInput();
+}
+window.addEventListener('cll-auth-change', refreshTranslatorAuth);
+function resetTranslation() {
+  translatorState.request?.abort();
+  Object.assign(translatorState, { request: null, loading: false, error: null, lastResult: null });
+}
+function setTranslatorDir(dir) {
+  if (dir === translatorState.dir) return;
+  resetTranslation();
+  translatorState.dir = dir === 'heard' ? 'heard' : 'to';
   renderTranslatorView();
+  document.querySelector('.translator-dir .active')?.focus({preventScroll:true});
 }
 function loadRecent() {
-  try { return JSON.parse(localStorage.getItem(getRecentKey()) || '[]'); }
-  catch { return []; }
-}
-function saveRecent() {
-  localStorage.setItem(getRecentKey(), JSON.stringify(translatorState.recent.slice(0, 12)));
-}
-
-function renderTranslatorView() {
-  const r = translatorState.lastResult;
-  const err = translatorState.error;
-  const recent = translatorState.recent;
-  const pair = currentPair();
-  const heard = translatorState.dir === 'heard';
-  const src = currentSource().toUpperCase(), tgt = currentTarget().toUpperCase();
-  const needAuth = translatorState.needAuth || !translatorSignedIn();
-  const shown = r && r.dir === 'heard' ? (r.meaning || r.word) : r?.word;
-  content.innerHTML = `
-    <h2>${t('trans_title')}</h2>
-    <p class="subtitle">${isCrossPair() ? t('trans_subtitle_cross', LANGS[currentSource()].label, LANGS[currentTarget()].label) : pair.translatorSubtitle}</p>
-    <div class="translator-dir">
-      <button type="button" class="${heard ? '' : 'active'}" onclick="setTranslatorDir('to')">${src} → ${tgt}</button>
-      <button type="button" class="${heard ? 'active' : ''}" onclick="setTranslatorDir('heard')">${tgt} → ${src}</button>
-    </div>
-    <form class="translator-form" onsubmit="event.preventDefault();doTranslate()">
-      <input id="translate-input" type="text" placeholder="${heard ? '' : pair.inputPlaceholder}" ${heard ? `lang="${currentTarget()}"` : ''} autofocus
-             value="${(r?.input || '').replace(/"/g, '&quot;')}">
-      <button id="translate-btn" type="submit" ${translatorState.loading?'disabled':''}>
-        ${translatorState.loading ? `<span class="loader"></span>${t('trans_loading')}` : t('trans_btn')}
-      </button>
-    </form>
-
-    ${needAuth ? `<div class="translator-auth"><button type="button" class="save-btn" onclick="window.cllSync?.showAuthModal?.()">Sign in</button></div>` : ''}
-    ${err ? `<div class="translator-error">${escapeHtml(err)}</div>` : ''}
-
-    ${r ? `
-      <div class="translator-result">
-        ${r.gender ? `<span class="gender-tag">${r.gender === 'm' ? t('trans_masculine') : r.gender === 'f' ? t('trans_feminine') : r.gender}</span>` : ''}
-        <div class="french-word">${escapeHtml(shown)}</div>
-        ${r.dir === 'heard' && r.meaning ? `<div class="heard-word">${escapeHtml(r.word)}</div>` : ''}
-        ${r.ipa ? `<div class="ipa">${escapeHtml(r.ipa)}</div>` : ''}
-        ${r.phonetic ? `<div class="phonetic">${escapeHtml(r.phonetic)}</div>` : ''}
-        <div class="translator-actions">
-          <button class="play-btn" onclick="speakWord(${JSON.stringify(r.word).replace(/"/g, '&quot;')})"> 
-${t('trans_hear')}
-          </button>
-          <button class="save-btn ${isCardSaved(r.word) ? 'saved' : ''}"
-                  onclick="toggleSaveCard()"
-                  id="save-card-btn">
-            ${isCardSaved(r.word) ? t('trans_saved_btn') : t('trans_save')}
-          </button>
-        </div>
-        ${r.literal ? `<div class="literal-note">📝 ${escapeHtml(r.literal)}</div>` : ''}
-        ${r.example ? `
-          <div class="example-box">
-            <div class="example-fr">${escapeHtml(r.example)}</div>
-            ${r.exampleEn ? `<div class="example-en">${escapeHtml(r.exampleEn)}</div>` : ''}
-          </div>
-        ` : ''}
-      </div>
-    ` : ''}
-
-    <p class="translator-tip">${t('trans_tip')}</p>
-
-    ${state.savedVocab.length > 0 ? `
-      <div class="saved-summary">
-        <h4>${t('trans_saved_cards')} ${state.savedVocab.length}</h4>
-        <div class="saved-list">
-          ${state.savedVocab.slice(0, 6).map(v => `
-            <div class="saved-chip" title="${escapeHtml(v.en)}">
-              <span>${escapeHtml(v.word || v.fr || getNative(v))}</span>
-              <button class="chip-x" onclick="removeSavedCard(${JSON.stringify(v.word || v.fr).replace(/"/g, '&quot;')});renderTranslatorView()" title="Remove">×</button>
-            </div>
-          `).join('')}
-          ${state.savedVocab.length > 6 ? `<span class="saved-more">+${state.savedVocab.length - 6} more</span>` : ''}
-        </div>
-      </div>
-    ` : ''}
-
-    ${recent.length > 0 ? `
-      <div class="recent-translations">
-        <h4>${t('trans_recent')}</h4>
-        ${recent.map((item, i) => `
-          <div class="recent-item" onclick="loadRecentTranslation(${i})">
-            <div class="input-text">${escapeHtml(item.input)}</div>
-            <div class="output-text">→ ${escapeHtml(item.dir === 'heard' ? (item.result?.meaning || item.word) : (item.word || item.french))}</div>
-          </div>
-        `).join('')}
-      </div>
-    ` : ''}
-  `;
-  // restore focus to input if not loading
-  if (!translatorState.loading) {
-    setTimeout(() => {
-      const inp = document.getElementById('translate-input');
-      if (inp && document.activeElement === document.body) inp.focus();
-    }, 50);
-  }
+  try {
+    const items = JSON.parse(localStorage.getItem(getRecentKey()));
+    return Array.isArray(items) ? items.filter(Boolean).slice(0, 12) : [];
+  } catch { return []; }
 }
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function updateTranslatorInput() {
+  const input = document.getElementById('translate-input');
+  const value = input.value;
+  const len = value.trim().length;
+  translatorState.drafts[translatorState.dir] = value;
+  const tooLong = len > 200;
+  document.getElementById('translate-count').textContent = len + ' / 200';
+  document.getElementById('translate-limit').hidden = !tooLong;
+  document.getElementById('translate-clear').hidden = !value || translatorState.loading;
+  input.setAttribute('aria-invalid', String(tooLong));
+  document.getElementById('translate-btn').disabled = translatorState.loading || tooLong ||
+    (!len && !translatorState.needAuth && translatorSignedIn());
+}
+function renderTranslatorView() {
+  const {lastResult:r, error, recent, loading, drafts, dir} = translatorState;
+  const heard = dir === 'heard';
+  const src = currentSource(), tgt = currentTarget();
+  const [from, to] = heard ? [tgt, src] : [src, tgt];
+  const needAuth = translatorState.needAuth || !translatorSignedIn();
+  const shown = heard ? (r?.meaning || r?.word) : r?.word;
+  const saved = r && isCardSaved(r.word);
+  const direction = (a,b) => `<bdi>${escapeHtml(languageName(a))}</bdi> → <bdi>${escapeHtml(languageName(b))}</bdi>`;
+  content.innerHTML = `
+    <section class="translate-panel" dir="${src === 'ar' ? 'rtl' : 'ltr'}">
+      <div class="translator-heading">
+        <h2>${t('nav_translator')}</h2>
+        <a href="/cunninglinguist/?translate=${currentLang}">${labels.change}</a>
+      </div>
+      <div class="translator-dir" dir="ltr" role="group" aria-label="${t('nav_translator')}">
+        ${[[src, tgt, 'to'], [tgt, src, 'heard']].map(([a,b,d]) => `
+          <button type="button" aria-pressed="${dir === d}" class="${dir === d ? 'active' : ''}" onclick="setTranslatorDir('${d}')">
+            <span aria-hidden="true">${a.toUpperCase()} → ${b.toUpperCase()}</span>
+            <small>${direction(a,b)}</small>
+          </button>`).join('')}
+      </div>
+      <form class="translator-form" onsubmit="event.preventDefault();doTranslate()">
+        <div class="translator-entry">
+          <textarea id="translate-input" dir="auto" lang="${from}" rows="2" aria-label="${escapeHtml(languageName(from))}" aria-describedby="translate-count translate-limit" placeholder="${labels.placeholder}" ${loading ? 'readonly' : ''}></textarea>
+          <div class="translator-tools">
+            <button type="button" id="translate-clear" aria-label="${labels.clear}" hidden>×</button>
+            <span id="translate-count" dir="ltr"></span>
+          </div>
+        </div>
+        <div id="translate-limit" role="alert" hidden>${labels.limit}</div>
+        <div class="${needAuth ? 'translator-auth' : ''}">
+          <button id="translate-btn" type="submit" ${loading ? 'disabled' : ''}>
+            ${loading ? (UI_STRINGS[src]?.trans_loading || labels.translate + '…') : needAuth ? labels.signInToTranslate : labels.translate}
+          </button>
+        </div>
+      </form>
+      ${error ? `<div class="translator-error" role="alert">${escapeHtml(error)}</div>` : ''}
+      ${r ? `
+        <section class="translator-result" aria-live="polite">
+          ${r.gender ? `<span class="gender-tag">${r.gender === 'm' ? t('trans_masculine') : r.gender === 'f' ? t('trans_feminine') : escapeHtml(r.gender)}</span>` : ''}
+          <div class="french-word" lang="${to}" dir="auto" tabindex="-1">${escapeHtml(shown)}</div>
+          ${heard && r.meaning ? `<div class="heard-word" lang="${tgt}" dir="auto">${escapeHtml(r.word)}</div>` : ''}
+          ${r.ipa ? `<div class="ipa" dir="ltr">${escapeHtml(r.ipa)}</div>` : ''}
+          ${r.phonetic ? `<div class="phonetic" dir="auto">${escapeHtml(r.phonetic)}</div>` : ''}
+          <div class="translator-actions">
+            <button class="play-btn" id="hear-result" aria-label="${labels.hear} · ${escapeHtml(languageName(tgt))}">${labels.hear}${heard ? ' · ' + tgt.toUpperCase() : ''}</button>
+            <button class="play-btn" id="copy-result" aria-live="polite">${labels.copy}</button>
+            <button class="save-btn ${saved ? 'saved' : ''}" aria-pressed="${!!saved}" aria-label="${saved ? labels.saved : labels.save} · ${t('nav_flashcards')}" id="save-card-btn" onclick="toggleSaveCard()">${saved ? '✓ ' + labels.saved : labels.save}</button>
+          </div>
+          ${r.literal ? `<div class="literal-note" dir="auto">${escapeHtml(r.literal)}</div>` : ''}
+          ${r.example ? `<div class="example-box">
+            <div class="example-fr" lang="${tgt}" dir="auto">${escapeHtml(r.example)}</div>
+            <div class="example-en" lang="${src}" dir="auto">${escapeHtml(r.exampleEn)}</div>
+          </div>` : ''}
+        </section>` : ''}
+      ${state.savedVocab.length ? `<button type="button" class="saved-link" onclick="flashState.scope='saved';setView('flashcards')">${t('flash_saved_words')} (${state.savedVocab.length}) →</button>` : ''}
+      ${recent.length ? `<section class="recent-translations">
+        <h4>${labels.recent}</h4>
+        ${recent.map((item,i) => `<button type="button" class="recent-item" onclick="loadRecentTranslation(${i})">
+          <bdi class="input-text">${escapeHtml(item.input)}</bdi>
+          <span aria-hidden="true">${src === 'ar' ? '←' : '→'}</span>
+          <bdi class="output-text">${escapeHtml(item.dir === 'heard' ? (item.result?.meaning || item.word) : (item.word || item.french))}</bdi>
+        </button>`).join('')}
+      </section>` : ''}
+    </section>
+  `;
+  const input = document.getElementById('translate-input');
+  input.value = drafts[dir] || '';
+  input.addEventListener('input', () => {
+    translatorState.lastResult = translatorState.error = null;
+    content.querySelector('.translator-result')?.remove();
+    content.querySelector('.translator-error')?.remove();
+    updateTranslatorInput();
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+    e.preventDefault();
+    input.form.requestSubmit();
+  });
+  document.getElementById('translate-clear').onclick = () => {
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+    input.focus();
+  };
+  updateTranslatorInput();
+  if (r) {
+    document.getElementById('hear-result').onclick = () => speakWord(r.word, tgt);
+    document.getElementById('copy-result').onclick = async e => {
+      const button = e.currentTarget;
+      try {
+        await navigator.clipboard.writeText(shown);
+        button.textContent = labels.copied;
+        setTimeout(() => { button.textContent = labels.copy; }, 1800);
+      } catch {
+        const word = content.querySelector('.french-word');
+        if (word) window.getSelection()?.selectAllChildren(word);
+      }
+    };
+  }
+}
+function showTranslationResult() {
+  if (currentView !== 'translator') return;
+  renderTranslatorView();
+  const result = content.querySelector('.translator-result, .translator-error');
+  if (!result) return;
+  result.querySelector('.french-word')?.focus({preventScroll:true});
+  const actions = result.querySelector('.translator-actions') || result;
+  if (result.getBoundingClientRect().top < 0 || actions.getBoundingClientRect().bottom > innerHeight - 90) {
+    result.scrollIntoView({block:'start'});
+  }
 }
 // Copy for the AI guard's refusals (/api/translate and /api/converse; talk.js uses it too).
 const AI_GUARD_MSG = {
@@ -2819,87 +2834,73 @@ const AI_GUARD_MSG = {
   suspended: 'This account is paused. Email help@cannoncodeconnect.com.'
 };
 async function doTranslate() {
-  const inp = document.getElementById('translate-input');
-  const text = (inp?.value || '').trim();
-  if (!text || translatorState.loading) return;
-  primeSpeech(); // inside the tap, before the await, so auto-play works on iOS
-  if (!translatorSignedIn()) {
-    translatorState.needAuth = true;
-    renderTranslatorView();
+  const text = document.getElementById('translate-input').value.trim();
+  if (translatorState.loading || text.length > 200) return;
+  if (translatorState.needAuth || !translatorSignedIn()) {
     window.cllSync?.showAuthModal?.();
     return;
   }
-  const dir = translatorState.dir === 'heard' ? 'heard' : 'to';
-  translatorState.loading = true;
-  translatorState.error = null;
-  translatorState.needAuth = false;
+  if (!text) return;
+  const dir = translatorState.dir;
+  translatorState.drafts[dir] = text;
+  const request = new AbortController();
+  Object.assign(translatorState, {request, loading:true, error:null, lastResult:null});
   renderTranslatorView();
+  const timer = setTimeout(() => request.abort(), 30000);
   try {
-    const token = await window.cllSync?.getAccessToken?.();
-    if (!token) { translatorState.needAuth = true; throw new Error('Sign in required'); }
-    const r = await fetch('/cunninglinguist/api/translate', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token },
-      body: JSON.stringify({ text, lang: currentTarget(), sourceLang: currentSource(), dir })
+    const token = await window.cllSync.getAccessToken();
+    if (request !== translatorState.request) return;
+    if (!token) { translatorState.needAuth = true; throw new Error(labels.signInToTranslate); }
+    const res = await fetch('/cunninglinguist/api/translate', {
+      method: 'POST', signal: request.signal,
+      headers: {'content-type':'application/json', authorization:'Bearer ' + token},
+      body: JSON.stringify({text, lang:currentTarget(), sourceLang:currentSource(), dir})
     });
-    if (!r.ok) {
-      const err = await r.json().catch(() => ({}));
-      if (r.status === 401) translatorState.needAuth = true;
-      if (AI_GUARD_MSG[err.code]) throw Object.assign(new Error(AI_GUARD_MSG[err.code]), { plain: true });
-      throw new Error(err.error || `HTTP ${r.status}`);
-    }
-    const data = await r.json();
-    data.input = text;
-    data.dir = dir;
-    translatorState.lastResult = data;
-    // Recent keeps the whole result so tapping it shows it again without a call
+    const data = await res.json().catch(() => ({}));
+    if (request !== translatorState.request) return;
+    if (res.status === 401) translatorState.needAuth = true;
+    if (!res.ok && Object.hasOwn(AI_GUARD_MSG, data.code)) throw Object.assign(new Error(AI_GUARD_MSG[data.code]), {plain:true});
+    if (!res.ok || !data.word || !data.meaning) throw new Error(data.error || String(res.status));
+    const result = { ...data, input:text, dir };
+    translatorState.lastResult = result;
     translatorState.recent = [
-      { input: text, word: data.word, dir, result: data },
+      {input:text, word:data.word, dir, result},
       ...translatorState.recent.filter(x => !(x.input === text && (x.dir || 'to') === dir))
     ].slice(0, 12);
-    saveRecent();
+    try { localStorage.setItem(getRecentKey(), JSON.stringify(translatorState.recent)); } catch {}
   } catch (e) {
-    translatorState.error = e.plain ? e.message : `${t('trans_error')} ${e.message}.`;
+    if (request === translatorState.request) translatorState.error = e.plain ? e.message : t('trans_error') + ' ' + e.message;
   } finally {
-    translatorState.loading = false;
-    renderTranslatorView();
-    // Auto-play the result
-    if (translatorState.lastResult && !translatorState.error) {
-      setTimeout(() => { const lr = translatorState.lastResult; if (lr) speakWord(lr.word); }, 200);
+    clearTimeout(timer);
+    if (request === translatorState.request) {
+      translatorState.request = null;
+      translatorState.loading = false;
+      showTranslationResult();
     }
   }
 }
 function loadRecentTranslation(i) {
   const item = translatorState.recent[i];
   if (!item) return;
+  resetTranslation();
   const dir = item.dir === 'heard' ? 'heard' : 'to';
   translatorState.dir = dir;
-  translatorState.error = null;
-  translatorState.lastResult = item.result
-    ? { ...item.result, input: item.input, dir }
-    : { input: item.input, word: item.word || item.french, dir };
-  renderTranslatorView();
+  translatorState.drafts[dir] = item.input;
+  translatorState.lastResult = {word:item.word || item.french, ...item.result, input:item.input, dir};
+  showTranslationResult();
 }
 function toggleSaveCard() {
   const r = translatorState.lastResult;
-  if (!r || !r.word) return;
-  const wasSaved = isCardSaved(r.word);
-  if (wasSaved) {
+  if (!r?.word) return;
+  if (isCardSaved(r.word)) {
     removeSavedCard(r.word);
     showToast(t('toast_removed'));
   } else {
-    saveTranslationCard(r.dir === 'heard' && r.meaning ? { ...r, input: r.meaning } : r);
+    saveTranslationCard(r);
     showToast(t('toast_saved'));
   }
   renderTranslatorView();
-  // brief animation hint
-  setTimeout(() => {
-    const btn = document.getElementById('save-card-btn');
-    if (btn) {
-      btn.classList.add('flash');
-      setTimeout(() => btn.classList.remove('flash'), 500);
-    }
-  }, 50);
+  document.getElementById('save-card-btn')?.focus({preventScroll:true});
 }
 function showToast(msg, duration = 2600) {
   const existing = document.querySelector('.toast');
@@ -3138,7 +3139,7 @@ function updateReviewBadge() {
 // ============================================================
 const TODAY_PAIRS = ['en-fr'];
 function todaySupported() { return TODAY_PAIRS.includes(currentLang); }
-function defaultView() { return todaySupported() ? 'today' : 'lesson'; }
+function defaultView() { return !COURSE.length ? 'translator' : todaySupported() ? 'today' : 'lesson'; }
 function getTodayKey() { return 'cll_today_' + currentLang; }
 let todaySession = null;
 let todayPaused = true; // a saved session opens on the start screen with Resume
@@ -3728,6 +3729,10 @@ function hideLessonBanner() {
 
 let currentView = null;
 function setView(view) {
+  if (!COURSE.length && view !== 'flashcards' && view !== 'conversations') view = 'translator';
+  if (view === 'conversations' && !CONVERSATIONS.length) view = defaultView();
+  document.body.classList.toggle('in-translator', view === 'translator');
+  if (currentView && currentView !== view) window.scrollTo(0, 0);
   if (view === 'today' && !todaySupported()) view = 'lesson';
   if (view === 'listen' && !listenSupported()) view = defaultView();
   if (view === 'talk' && !(typeof talkSupported === 'function' && talkSupported())) view = defaultView();
@@ -3768,6 +3773,29 @@ document.querySelectorAll('.more-sheet button[data-view]').forEach(b => {
   b.addEventListener('click', () => setView(b.dataset.view));
 });
 
+// Refresh restored cards without reloading the page or losing keyboard focus.
+function applySyncedProgress(merged) {
+  const previousDay = state.currentDay;
+  Object.assign(state, merged);
+  updateStreak(false);
+  refreshStats();
+  if (currentView === 'translator') {
+    const input = document.getElementById('translate-input');
+    const selection = document.activeElement === input && input && [input.selectionStart, input.selectionEnd];
+    renderTranslatorView();
+    if (selection) {
+      const next = document.getElementById('translate-input');
+      next.focus({preventScroll:true});
+      next.setSelectionRange(...selection);
+    }
+  } else if (currentView === 'lesson' && state.currentDay !== previousDay) {
+    renderLessonView(state.currentDay);
+  } else if (currentView === 'progress' || currentView === 'all' ||
+             (currentView === 'flashcards' && !flashState.pool.length)) {
+    setView(currentView);
+  }
+}
+
 // Initial render
 refreshStats();
 updateHeaderTheme(currentLang);
@@ -3778,10 +3806,13 @@ if (typeof gtag === 'function') {
 // Sync header subtitle on load
 const subtitleEl = document.getElementById('lang-subtitle');
 const taglineEl  = document.getElementById('lang-tagline');
-if (subtitleEl) subtitleEl.textContent = currentPair().subtitle;
+if (subtitleEl) subtitleEl.textContent = languageName(currentSource()) + ' → ' + languageName(currentTarget());
+document.querySelector('.change-lang-link').textContent = labels.change;
 if (taglineEl)  taglineEl.textContent  = currentPair().tagline;
 updateNavLabels();
-setView(defaultView());
+document.getElementById('auth-btn').textContent = labels.signIn;
+const params = new URLSearchParams(location.search);
+setView(params.has('translate') || location.hash === '#translator' || resumeTranslation ? 'translator' : defaultView());
 
 // ============================================================
 // USER PROFILE — personalized phrases & greeting
@@ -3910,7 +3941,11 @@ function closeProfileModal() {
   let skipped = false;
   try { skipped = localStorage.getItem(PROFILE_SKIP_KEY) === '1'; } catch (e) {}
   if (!profile) {
-    if (!skipped) setTimeout(() => showProfileModal(), 1400);
+    if (!skipped && isSourceEnglish() && currentView !== 'translator' && !params.has('signin')) {
+      setTimeout(() => {
+        if (currentView === defaultView() && document.activeElement === document.body && !document.querySelector('#auth-modal[open], .auth-overlay[style*="flex"]')) showProfileModal();
+      }, 1400);
+    }
   } else {
     updateProfileUI(profile);
   }

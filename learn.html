@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Cunning Linguist — Learn French</title>
+<title>The Cunning Linguist — Lessons &amp; Translator</title>
 <link rel="icon" type="image/x-icon" href="/cunninglinguist/assets/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/cunninglinguist/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/cunninglinguist/assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/cunninglinguist/assets/apple-touch-icon.png">
-<meta property="og:title" content="The Cunning Linguist — Learn French">
+<meta property="og:title" content="The Cunning Linguist — Lessons &amp; Translator">
 <meta property="og:description" content="Your personalized language coach. 30 days to real confidence.">
-<meta property="og:image" content="/cunninglinguist/assets/og-image.jpg">
+<meta property="og:image" content="https://apps.cannoncodeconnect.com/.netlify/images?url=/cunninglinguist/assets/og-image.jpg&amp;w=1200&amp;h=1200&amp;fit=cover&amp;fm=jpg&amp;q=82">
 <meta property="og:type" content="website">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4TK17SVJWQ"></script>
@@ -1220,47 +1220,78 @@
     border-radius: 6px;
     transition: width 0.5s;
   }
-  .translator-form {
-    display: flex;
-    gap: 10px;
-    margin: 16px 0 24px;
-    flex-wrap: wrap;
+  .in-translator main { min-height: 0; padding: clamp(16px, 3vw, 32px); }
+  .translate-panel { max-width: 760px; margin: auto; overflow-wrap: anywhere; }
+  .translator-heading, .translator-tools {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
   }
-  .translator-form input {
-    flex: 1;
-    min-width: 240px;
-    padding: 14px 16px;
-    border: 2px solid #ddd;
-    border-radius: 10px;
-    font-size: 16px;
-    transition: border-color 0.15s;
+  .translator-heading { margin-bottom: 12px; }
+  .translator-heading h2 { margin: 0; font-size: clamp(28px, 4vw, 36px); line-height: 1.05; }
+  .translator-heading a, .saved-link {
+    color: #765515; font: 600 13px/1.35 "Inter", sans-serif; text-decoration: underline;
+    text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px;
+    background: none; border: 0; cursor: pointer; text-align: end;
   }
-  .translator-form input:focus {
-    outline: none;
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(212,175,55,0.15);
+  .saved-link { margin-top: 6px; }
+  .translator-dir { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 14px; }
+  .translator-dir button {
+    min-height: 58px; padding: 10px 6px; line-height: 1.25;
+    background: transparent; border: 1px solid #c7bfae; border-radius: 12px;
+    font-family: inherit; font-size: 15px; font-weight: 700; color: #353332; cursor: pointer;
   }
-  .translator-form button {
-    background: linear-gradient(135deg, var(--ink), var(--ink-soft));
-    color: var(--gold);
-    border: 1px solid rgba(212,175,55,0.4);
-    padding: 14px 28px;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.15s;
+  .translator-dir button:hover { border-color: #7d601e; }
+  .translator-dir button.active { background: var(--ink-soft); color: var(--gold-light); border-color: var(--ink-soft); }
+  .translator-dir small { display: block; font-size: 12px; font-weight: 500; margin-top: 3px; }
+  .translator-dir button.active small { color: var(--cream); }
+  .translator-entry {
+    display: flex; gap: 4px; background: #fff; border: 1px solid #b9af98;
+    border-radius: 12px; overflow: hidden;
   }
-  .translator-form button:hover { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: var(--ink); }
-  .translator-form button:disabled { background: #ccc; color: #999; border-color: #ccc; cursor: not-allowed; }
+  .translator-entry:focus-within { outline: 2px solid #96711a; outline-offset: 1px; }
+  .translator-entry textarea {
+    background: transparent; font: inherit; font-size: 18px; line-height: 1.45; color: var(--ink);
+    padding: 14px; flex: 1; min-width: 0; min-height: 88px; resize: vertical; border: 0; outline: 0;
+  }
+  .translator-entry textarea::placeholder { color: #716c64; }
+  .translator-tools { flex-direction: column; justify-content: flex-end; padding: 2px 10px 10px; gap: 6px; }
+  #translate-clear { color: #58534b; font-size: 25px; background: transparent; border: none; width: 44px; height: 44px; cursor: pointer; }
+  #translate-count { color: #655f55; font-size: 12px; font-variant-numeric: tabular-nums; }
+  #translate-limit { color: #922929; font-size: 14px; margin: 8px 0; }
+  #translate-btn {
+    display: block; width: 100%; margin: 12px 0 0; min-height: 48px; border: 1px solid #be9529;
+    background: linear-gradient(100deg,#dcb545,#f4d779); color: var(--ink);
+    font: inherit; font-size: 16px; font-weight: 700; padding: 10px; border-radius: 11px; cursor: pointer;
+  }
+  #translate-btn:hover { background: #f1cf67; }
+  #translate-btn:disabled { background: #ebe2cc; color: #6c6249; border-color: #ddd2b8; cursor: default; }
+  .translator-result { scroll-margin-top: 12px; }
+  .translator-result .french-word:focus { outline: none; }
+  .translator-result .heard-word { color: var(--cream); font-size: 18px; margin-bottom: 8px; }
+  .translator-actions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 16px; }
+  .translator-actions button {
+    justify-content: center; padding: 9px 4px; font: inherit; font-size: 14px; font-weight: 600;
+    border: 1px solid #766f5d; background: #302f33; min-height: 46px; overflow-wrap: anywhere;
+  }
+  .translator-actions button:hover { background: #434146; }
+  #hear-result { color: var(--gold-light); border-color: #af9036; }
+  .translator-actions .saved { background: #24553a; border-color: #87c39d; }
+  .translator-error { background: #fff0ee; border-left: 4px solid #c0392b; color: #962923; padding: 16px; border-radius: 8px; margin-top: 16px; }
+  .recent-translations { margin-top: 18px; }
+  .recent-translations h4 { font-size: 14px; color: #514a3c; margin-bottom: 8px; }
+  .recent-item {
+    display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px; align-items: center;
+    background: transparent; color: #48433c; text-align: start; width: 100%; padding: 12px 4px;
+    min-height: 48px; border: none; border-top: 1px solid #ded6c4; cursor: pointer; font: inherit; font-size: 14px;
+  }
+  .recent-item:hover { background: #f3ecd8; }
+  .recent-item .output-text { color: #5d4315; font-weight: 600; }
   .translator-result {
     background: linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%);
     border: 1px solid rgba(212,175,55,0.35);
     color: var(--cream);
     border-radius: 16px;
     padding: 32px;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 30px rgba(212,175,55,0.08);
+    box-shadow: 0 6px 20px rgba(28,21,6,0.15);
     margin-top: 16px;
   }
   .translator-result .french-word {
@@ -1310,12 +1341,6 @@
   }
   .translator-result .example-fr { font-size: 16px; font-weight: 600; }
   .translator-result .example-en { font-size: 13px; opacity: 0.85; margin-top: 4px; }
-  .translator-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 4px;
-  }
   .play-btn, .save-btn {
     background: rgba(255,255,255,0.2);
     color: white;
@@ -1336,63 +1361,6 @@
     border-color: rgba(45,138,62,1);
   }
   .save-btn.saved:hover { background: rgba(45,138,62,0.95); }
-  .save-btn.flash {
-    animation: pulse-save 0.5s ease;
-  }
-  @keyframes pulse-save {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
-  }
-  .saved-summary {
-    margin-top: 24px;
-    padding: 16px 18px;
-    background: #f5f6fa;
-    border-radius: 12px;
-    border-left: 4px solid #2d8a3e;
-  }
-  .saved-summary h4 {
-    color: #2d8a3e;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-  }
-  .saved-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-  .saved-chip {
-    background: white;
-    border: 1px solid #d4ead7;
-    padding: 6px 6px 6px 12px;
-    border-radius: 16px;
-    font-size: 14px;
-    color: #0055A4;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .chip-x {
-    background: #f5d6d6;
-    border: none;
-    color: #b22;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: bold;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-  }
-  .chip-x:hover { background: #efbcbc; }
-  .saved-more { color: #666; font-size: 13px; font-style: italic; }
   .toast {
     position: fixed;
     bottom: 24px;
@@ -1414,49 +1382,6 @@
   @keyframes toast-out {
     to { opacity: 0; transform: translate(-50%, 20px); }
   }
-  .translator-dir { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-  .translator-dir button { min-height: 44px; border-radius: 10px; border: 1.5px solid var(--ink); background: white; color: var(--ink); font-weight: 700; font-size: 15px; font-family: inherit; cursor: pointer; }
-  .translator-dir button.active { background: var(--ink); color: var(--gold-light); }
-  .translator-auth { display: flex; justify-content: center; margin: 10px 0; }
-  .heard-word { font-size: 18px; color: var(--muted); margin-top: 4px; }
-  .translator-error {
-    background: #fdf2f4;
-    border-left: 4px solid #c0392b;
-    color: #a33;
-    padding: 16px;
-    border-radius: 8px;
-    margin-top: 16px;
-  }
-  .translator-tip {
-    color: #666;
-    font-size: 13px;
-    margin-top: 18px;
-    line-height: 1.5;
-  }
-  .recent-translations {
-    margin-top: 32px;
-  }
-  .recent-translations h4 {
-    color: #555;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-  }
-  .recent-item {
-    background: #f5f6fa;
-    padding: 10px 14px;
-    border-radius: 8px;
-    margin-bottom: 6px;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .recent-item:hover { background: #fffbf0; }
-  .recent-item .input-text { font-weight: 500; }
-  .recent-item .output-text { color: var(--gold-dark); font-weight: 600; font-family: "Cormorant Garamond", serif; font-size: 16px; }
   .loader {
     display: inline-block;
     width: 16px;
@@ -1567,36 +1492,6 @@
   }
   .card-mastered { color: var(--gold-dark) !important; font-weight: 600; font-size: 11px; }
 
-  .saved-summary {
-    margin-top: 24px;
-    padding: 16px 18px;
-    background: white;
-    border-radius: 12px;
-    border-left: 4px solid var(--gold);
-    box-shadow: 0 2px 8px rgba(212,175,55,0.08);
-  }
-  .saved-summary h4 {
-    color: var(--gold-dark);
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-    font-family: inherit;
-  }
-  .saved-chip {
-    background: white;
-    border: 1px solid rgba(212,175,55,0.3);
-    padding: 6px 6px 6px 12px;
-    border-radius: 16px;
-    font-size: 14px;
-    color: var(--ink);
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-family: "Cormorant Garamond", serif;
-    font-size: 16px;
-  }
   .learn-subtitle { color: rgba(248,243,231,0.6) !important; }
   .learn-subtitle span { color: rgba(248,243,231,0.4) !important; }
   @media (max-width: 600px) {
@@ -2133,6 +2028,90 @@
   transition: background 0.2s; margin-top: 6px;
 }
 .auth-signout-btn:hover { background: rgba(240,128,128,0.22); }
+
+[hidden] { display: none !important; }
+#content { overflow-wrap: anywhere; }
+.title-native, .vocab-flip-hint, .vocab-card .ipa { color: #715617; opacity: 1; }
+.day-nav-card, .cmodal-native { min-width: 0; }
+.vocab-card:focus-visible { outline-offset: 2px; }
+.auth-overlay { padding: 12px; }
+#auth-modal { width:100%; height:100dvh; max-height:none; max-width:none; margin:0; border:0; }
+#auth-modal:not([open]) { display:none; }
+body:has(#auth-modal[open]) { overflow:hidden; }
+.auth-card { max-height: calc(100dvh - 24px); overflow-y: auto; padding: 26px 22px; overflow-wrap: anywhere; }
+.auth-card h2 { padding-inline-end: 36px; margin-bottom: 12px; font-size: 25px; line-height: 1.15; }
+.auth-close { top: 8px; right: auto; inset-inline-end: 8px; width: 44px; height: 44px; color: #e7dfcf; }
+.auth-card .auth-sub, .auth-field label, .auth-tab, .auth-divider { color: #cec9bd; }
+.auth-tab, .auth-submit-btn, .auth-google-btn { min-height: 44px; }
+.auth-tab { flex: 1; padding: 8px 4px; }
+.auth-field input { font-size: 16px; }
+.auth-card :focus-visible { outline-color: #e6c558; }
+.in-translator #auth-modal .sync-message { display:none; }
+.in-translator .app { flex: 1; }
+body.in-translator { display: flex; flex-direction: column; }
+body.in-translator .app { width: 100%; }
+body > footer { color: #b5b1a7 !important; }
+@media (max-width:600px) {
+  .day-nav-trio .day-nav-card.today :is(.card-title,.card-title-native) { display:none; }
+  .day-nav-trio .day-nav-card { padding: 8px 4px; flex-basis: 28%; }
+  .day-nav-trio .day-nav-card.today { flex: 1; }
+  .day-nav-trio .day-nav-card .card-day { margin:0; }
+  .day-nav-trio { margin: 0 0 12px; }
+  .vocab-grid { grid-template-columns: minmax(0,1fr); }
+  .vocab-cell { min-width:0; }
+  .title-native { font-size: .9em; }
+  #lesson-banner-wrap { margin: 8px 0 16px !important; }
+}
+header { gap: 12px; padding: 16px; }
+header > div:first-child > div { min-width: 0; flex-shrink: 1 !important; }
+.learn-subtitle span { color: #efeada !important; }
+#lang-tagline { display: none; }
+.change-lang-link { color: var(--gold-light); text-underline-offset: 3px; }
+.stat { min-width: 0; padding: 10px; flex: 1; }
+.stat-label { color: #e0dbd1; white-space: normal; overflow-wrap: anywhere; }
+.stats { width: 37%; flex-wrap: nowrap; gap: 6px; }
+.auth-btn, .profile-btn { min-height: 44px; background-color: #1d1c1ee8; border-color: #caa747; color: #ffdf7d; }
+.auth-btn { max-width: 130px; white-space: normal; overflow-wrap: anywhere; font-weight: 600; }
+.profile-btn { width: 44px; }
+nav { flex-wrap: wrap; overflow: visible; }
+nav button { min-height: 44px; padding: 8px; color: #e6dfd0; white-space: normal; overflow-wrap: anywhere; flex: 1 0 auto; font-size: 13px; }
+:focus-visible { outline: 3px solid #987225; outline-offset: 2px; }
+header :focus-visible, nav :focus-visible, .translator-result :focus-visible, .bottom-nav :focus-visible { outline-color: #f8d463; }
+.translator-only .stats, .translator-only .profile-btn,
+.translator-only nav button:not([data-view="translator"]):not([data-view="flashcards"]):not([data-view="conversations"]),
+.translator-only .bottom-nav :is([data-bnav="today"],[data-bnav="more"]),
+.translator-only .flash-select, .translator-only .flash-sidebar-label:first-of-type,
+.translator-only .filter-bar, .translator-only main > .subtitle,
+.in-translator header .change-lang-link { display: none; }
+.translator-only .bottom-nav { grid-template-columns: 1fr 1fr; }
+.translator-only.has-dialogues .bottom-nav { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.translator-only.has-dialogues .bottom-nav [data-bnav="conversations"] { display:flex; }
+.flash-main, .word, .ipa-large { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 601px) and (max-width: 930px) {
+  .stats { width: 100%; order: 3; }
+  .in-translator .stats { display: none; }
+}
+@media (max-width: 600px) {
+  header { padding: 12px; gap: 10px; }
+  header > div:first-child > a { max-width: 100%; }
+  header > div:first-child > a img { max-height: 52px; }
+  header > div:first-child > div { display: none !important; }
+  .stats { width: 100%; }
+  .stat { padding: 8px 2px; }
+  .auth-btn { max-width: 105px; padding: 6px 10px; }
+  .in-translator .stats { display: none; }
+  .translator-result { padding: 18px 16px; }
+  .translator-result .french-word { font-size: clamp(26px,8vw,36px); line-height: 1.12; }
+  .translator-result .ipa, .translator-result .phonetic { font-size: 16px; }
+  .translator-result .phonetic { margin-bottom: 8px; }
+  .translator-actions { gap: 6px; }
+  .translator-actions button { font-size: 13px; }
+  .translator-heading a { max-width: 48%; }
+  .translator-heading h2 { font-size: 27px; }
+  .translator-entry textarea { padding: 12px; font-size: 16px; }
+  .more-sheet.open { max-height: 70dvh; overflow-y: auto; }
+  .bottom-nav .bn-label { white-space: normal; overflow-wrap: anywhere; }
+}
 </style>
 </head>
 <body>
@@ -2150,7 +2129,7 @@
           <span id="lang-tagline" style="font-size:11px;color:rgba(248,243,231,0.4);">30 days to café-confidence</span><br>
           <span id="profile-greeting" style="font-size:11px;color:rgba(212,175,55,0.75);display:none;"></span>
         </div>
-        <a href="/cunninglinguist/" class="change-lang-link">← Change language</a>
+        <a href="/cunninglinguist/#languages" class="change-lang-link">← Change language</a>
       </div>
     </div>
     <div class="header-auth">
@@ -2219,11 +2198,11 @@
 </div>
 
 <!-- Sign In / Sign Up modal -->
-<div class="auth-overlay" id="auth-modal" style="display:none" onclick="if(event.target===this)window.cllAuthCloseModal()">
+<dialog class="auth-overlay" id="auth-modal" aria-modal="true" aria-labelledby="auth-title" onclick="if(event.target===this)window.cllAuthCloseModal()">
   <div class="auth-card">
-    <button class="auth-close" onclick="window.cllAuthCloseModal()">×</button>
-    <h2>Sync your progress</h2>
-    <p class="auth-sub">Sign in to keep your progress across all your devices.</p>
+    <button class="auth-close" aria-label="Close" onclick="window.cllAuthCloseModal()">×</button>
+    <h2 id="auth-title">Sign in</h2>
+    <p class="auth-sub sync-message">Sign in to keep your progress across all your devices.</p>
     <div class="auth-tabs">
       <button class="auth-tab active" id="auth-tab-signin" onclick="window.cllAuthSwitchTab('signin')">Sign in</button>
       <button class="auth-tab" id="auth-tab-signup" onclick="window.cllAuthSwitchTab('signup')">Request an invite</button>
@@ -2249,7 +2228,7 @@
         </div>
         <button class="auth-submit-btn" id="auth-btn-verifycode" onclick="window.cllAuthVerifyCode()">Sign in with code</button>
       </div>
-      <div class="auth-error" id="auth-error-signin"></div>
+      <div class="auth-error" role="status" id="auth-error-signin"></div>
     </div>
 
     <!-- Request an invite panel (accounts are invite-only) -->
@@ -2263,12 +2242,12 @@
         <label for="auth-name-signup">Name <span style="color:rgba(248,243,231,0.35);font-size:11px;">(optional)</span></label>
         <input type="text" id="auth-name-signup" autocomplete="name" maxlength="120">
       </div>
-      <input type="text" id="auth-website-signup" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <input type="text" id="auth-website-signup" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
       <button class="auth-submit-btn" id="auth-btn-signup" onclick="window.cllAuthSubmitSignUp()">Request an invite</button>
-      <div class="auth-error" id="auth-error-signup"></div>
+      <div class="auth-error" role="status" id="auth-error-signup"></div>
     </div>
   </div>
-</div>
+</dialog>
 
 <!-- Set a password (shown after an invite or reset link) -->
 <div class="auth-overlay" id="auth-setpw-modal" style="display:none">
@@ -2280,14 +2259,14 @@
       <input type="password" id="auth-pw-new" placeholder="••••••••" autocomplete="new-password">
     </div>
     <button class="auth-submit-btn" id="auth-btn-setpw" onclick="window.cllAuthSetPassword()">Save password</button>
-    <div class="auth-error" id="auth-error-setpw"></div>
+    <div class="auth-error" role="status" id="auth-error-setpw"></div>
   </div>
 </div>
 
 <!-- Signed-in account modal -->
 <div class="auth-overlay" id="auth-signedin-modal" style="display:none" onclick="if(event.target===this)window.cllAuthCloseModal()">
   <div class="auth-card" style="max-width:320px;text-align:center;">
-    <button class="auth-close" onclick="window.cllAuthCloseModal()">×</button>
+    <button class="auth-close" aria-label="Close" onclick="window.cllAuthCloseModal()">×</button>
     <h2>Your account</h2>
     <div class="auth-si-info">
       <div class="auth-si-avatar">✓</div>
@@ -2299,52 +2278,20 @@
 </div>
 
 <script src="/cunninglinguist/js/invite.js"></script>
+<script src="/cunninglinguist/js/catalog.js"></script>
 <script>
-// Load only the active pair's course file (not all 289, 18.7 MB), then app.js and
-// supabase-sync.js, in order. Pair rules mirror PAIRS, migrateLangKey() and
-// getCourseData() in app.js; index.html sets cll_lang and reloads this page.
+// A Translator deep link can use another pair without replacing a learner's course.
 (function () {
-  // Pairs whose js/course-<pair>.js defines var COURSE_<PAIR> (read via window[...]).
-  var PAIR_FILES = ' ' +
-    'ar-de ar-el ar-en ar-es ar-fr ar-hi ar-it ar-ja ar-ko ar-nl ar-pl ar-pt ar-ru ar-sq ar-tr ar-zh ' +
-    'de-ar de-el de-en de-es de-fr de-hi de-it de-ja de-ko de-nl de-pl de-pt de-ru de-sq de-tr de-zh ' +
-    'el-ar el-de el-en el-es el-fr el-hi el-it el-ja el-ko el-nl el-pl el-pt el-ru el-sq el-tr el-zh ' +
-    'en-ar en-hi en-nl en-pl en-ru en-sw en-tr en-zh es-ar es-de es-el es-en es-fr es-hi es-it es-ja ' +
-    'es-ko es-nl es-pl es-pt es-ru es-sq es-sw es-tr es-zh fr-ar fr-de fr-el fr-en fr-es fr-hi fr-it ' +
-    'fr-ja fr-ko fr-nl fr-pl fr-pt fr-ru fr-sq fr-sw fr-tr fr-zh hi-de hi-el hi-en hi-es hi-fr hi-it ' +
-    'hi-ja hi-ko hi-nl hi-pl hi-pt hi-ru hi-sq hi-zh id-pl it-ar it-de it-el it-en it-es it-fr it-hi ' +
-    'it-ja it-ko it-pl it-pt it-ru it-sq it-tr it-zh ja-ar ja-de ja-el ja-en ja-es ja-fr ja-hi ja-it ' +
-    'ja-ko ja-nl ja-pl ja-pt ja-ru ja-sq ja-tr ja-zh ko-ar ko-de ko-el ko-en ko-es ko-fr ko-hi ko-it ' +
-    'ko-ja ko-nl ko-pl ko-pt ko-ru ko-sq ko-tr ko-zh nl-ar nl-de nl-el nl-en nl-es nl-fr nl-hi nl-it ' +
-    'nl-ja nl-ko nl-pl nl-pt nl-ru nl-sq nl-tr nl-zh pl-ar pl-de pl-el pl-en pl-es pl-fr pl-hi pl-id ' +
-    'pl-it pl-ja pl-ko pl-nl pl-pt pl-ru pl-sq pl-sw pl-th pl-tr pl-vi pl-zh pt-ar pt-de pt-el pt-en ' +
-    'pt-es pt-fr pt-hi pt-it pt-ja pt-ko pt-nl pt-pl pt-ru pt-sq pt-tr pt-zh ru-ar ru-de ru-el ru-en ' +
-    'ru-es ru-fr ru-hi ru-it ru-ja ru-ko ru-nl ru-pl ru-pt ru-sq ru-tr ru-zh sq-ar sq-de sq-el sq-en ' +
-    'sq-es sq-fr sq-hi sq-it sq-ja sq-ko sq-nl sq-pl sq-pt sq-ru sq-tr sq-zh sw-de sw-en sw-es sw-fr ' +
-    'sw-pl th-pl tr-ar tr-de tr-el tr-en tr-es tr-fr tr-it tr-ja tr-ko tr-nl tr-pl tr-pt tr-ru tr-sq ' +
-    'tr-zh vi-pl zh-ar zh-de zh-el zh-en zh-es zh-fr zh-hi zh-it zh-ja zh-ko zh-nl zh-pl zh-pt zh-ru ' +
-    'zh-sq zh-tr ' +
-    '';
-  var NON_EN = ['fr','es','sq','it','pt','el','ja','de','ko','nl','ru','zh','ar','hi','tr','pl','sw','id','vi','th'];
-  var WITH_EN = ['fr','es','sq','it','pt','el','ja','de','ko','nl','ru','zh','ar','hi','tr'];
-  // Targets with their own base course (course-en-<t>.js, const COURSE_<T>); others fall back to French.
-  var BASE = ['fr','es','sq','it','pt','el','ja','de','ko'];
-  function isPair(k) {
-    var p = String(k || '').split('-');
-    if (p.length !== 2 || p[0] === p[1]) return false;
-    if (p[0] === 'en') return WITH_EN.indexOf(p[1]) > -1;
-    if (p[1] === 'en') return WITH_EN.indexOf(p[0]) > -1;
-    return NON_EN.indexOf(p[0]) > -1 && NON_EN.indexOf(p[1]) > -1;
-  }
-  var raw = null;
-  try { raw = localStorage.getItem('cll_lang'); } catch (e) {}
-  var pair = !raw ? 'en-fr' : (raw.indexOf('-') > -1 && isPair(raw)) ? raw : isPair('en-' + raw) ? 'en-' + raw : 'en-fr';
-  var tgt = pair.split('-')[1];
-  var course = PAIR_FILES.indexOf(' ' + pair + ' ') > -1 ? pair : 'en-' + (BASE.indexOf(tgt) > -1 ? tgt : 'fr');
-  ['course-' + course, 'srs', 'audio', 'scenes-fr', 'talk', 'app', 'supabase-sync'].forEach(function (name) {
-    var s = document.createElement('script');
+  const requested = new URLSearchParams(location.search).get('translate');
+  let saved;
+  try { saved = localStorage.getItem('cll_lang'); } catch (e) {}
+  const pair = window.cllPair = CL_CATALOG.canTranslate(requested) ? requested : CL_CATALOG.resolve(saved);
+  const files = ['course-format', 'translator-labels', 'srs', 'audio', 'scenes-fr', 'talk', 'app', 'supabase-sync'];
+  if (CL_CATALOG.hasCourse(pair) || CL_CATALOG.dialoguesOnly.includes(pair)) files.unshift('course-' + pair);
+  files.forEach(name => {
+    const s = document.createElement('script');
     s.src = '/cunninglinguist/js/' + name + '.js';
-    s.async = false; // run in insertion order
+    s.async = false;
     document.body.appendChild(s);
   });
 })();
@@ -2355,7 +2302,7 @@
   &nbsp;·&nbsp;
   <a href="/cunninglinguist/privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Privacy Policy</a>
   &nbsp;·&nbsp;
-  <a href="/cunninglinguist/tos.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Terms of Service</a>
+  <a href="/cunninglinguist/tos.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Terms of Service</a> · v__BUILD__
 </footer>
 </body>
 </html>
