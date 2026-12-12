@@ -3,11 +3,13 @@
 // Every outside call is stubbed: globalThis.fetch answers Supabase /auth/v1/user
 // and api.anthropic.com from hand-written fixtures and throws on anything else;
 // the usage store is an in-memory fake (or a broken one for the fail-open path).
+// Resend (usage notices) is stubbed too, and the guard's clock is a fake.
 // Run: node tests/ai-functions.mjs   (no network, no paid calls)
 import assert from 'node:assert/strict';
 
 process.env.ANTHROPIC_API_KEY = 'test-anthropic-key-not-real';
 delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+delete process.env.CL_RESEND_API_KEY;
 
 const G = await import('../netlify/lib/ai-guard.js');
 const converse = (await import('../netlify/functions/converse.js')).default;
@@ -35,9 +37,12 @@ globalThis.fetch = async (url, init = {}) => {
     const r = anthropicReply();
     return new Response(JSON.stringify(r.body), { status: r.status || 200 });
   }
+  if (url === 'https://api.resend.com/emails') return resendReply(init);
   throw new Error('unexpected fetch ' + url);
 };
+let resendReply = null; // (init) => Response
 const anthropicCalls = () => calls.filter(c => c.url.includes('anthropic.com'));
+const notices = () => calls.filter(c => c.url.includes('resend.com')).map(c => JSON.parse(c.init.body));
 const msg = (obj, extra) => ({ status: 200, body: { id: 'msg_test', model: extra?.model || 'claude-sonnet-5-5', stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: typeof obj === 'string' ? obj : JSON.stringify(obj) }], usage: { input_tokens: 1200, output_tokens: 300 }, ...(extra || {}) } });
 
 // ── usage stores ─────────────────────────────────────────────
@@ -91,8 +96,20 @@ const DEBRIEF_OUT = { summary_en: 'You ordered and paid.', goal_done: true, corr
 const TRANS_OUT = { word: 'un croissant', meaning: 'a croissant', ipa: '/kʁwa.sɑ̃/', phonetic: 'krwah-SAHN', gender: 'm', literal: '', example: 'Un croissant, s\'il vous plaît.', exampleEn: 'A croissant, please.' };
 
 let failures = 0, passes = 0;
+// Fake clocks. BASE is mid-morning UTC so a test never crosses midnight.
+// stepClock: every read moves on `step` ms (so back-to-back requests look like
+// a person's pace). T / setT: a hand-moved clock.
+const BASE = Date.parse('2026-12-12T09:00:00Z');
+const stepClock = (step) => { let t = BASE - step; return () => (t += step); };
+let T = BASE;
+const handClock = () => { T = BASE; G.setClock(() => T); };
+const todayKey = () => USER.id + ':' + G.dayKey(T);
+
 async function check(name, fn) {
   calls = []; G.resetMemUsage(); G.setUsageStore(memStore());
+  G.setClock(stepClock(3500));
+  delete process.env.CL_RESEND_API_KEY;
+  resendReply = () => new Response(JSON.stringify({ id: 'email_test' }), { status: 200 });
   anthropicReply = () => msg(TURN_OUT);
   spyLogs();
   try { await fn(); unspy(); passes++; console.log('ok   ' + name); }
@@ -146,8 +163,10 @@ await check('counter key is <userId>:<YYYY-MM-DD> and increments only that kind'
   const st = memStore(); G.setUsageStore(st);
   const r = await converse(req('/api/converse', TURN_BODY));
   assert.equal(r.status, 200);
-  const key = USER.id + ':' + new Date().toISOString().slice(0, 10);
-  assert.deepEqual(JSON.parse(st.m.get(key)), { converse: 1, translate: 0 });
+  const key = USER.id + ':' + G.dayKey(BASE);
+  const d = JSON.parse(st.m.get(key));
+  assert.equal(d.converse, 1);
+  assert.equal(d.translate, 0);
   assert.equal((await r.json()).left, 59);
 });
 await check('converse at cap (60) → 429, no Anthropic call', async () => {
@@ -167,7 +186,7 @@ await check('translate at cap (100) → 429; converse still allowed', async () =
 });
 await check("yesterday's count doesn't carry over", async () => {
   const st = memStore(); G.setUsageStore(st);
-  const yesterday = G.dayKey(Date.now() - 86400000);
+  const yesterday = G.dayKey(BASE - 86400000);
   st.m.set(USER.id + ':' + yesterday, JSON.stringify({ converse: 60, translate: 100 }));
   assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
 });
@@ -389,6 +408,312 @@ await check('no reference to the service role key or app_metadata in the functio
     const src = readFileSync(new URL('../' + f, import.meta.url), 'utf8');
     assert.ok(!/SERVICE_ROLE|service_role|app_metadata|admin\/users/.test(src), f);
   }
+});
+
+// ── spend, notices, rapid calls, suspension ─────────────────
+const KEY_ON = () => { process.env.CL_RESEND_API_KEY = 're_test_not_real'; };
+const dayRec = (st, k) => JSON.parse(st.m.get(k || todayKey()) || 'null');
+const seed = (st, v, k) => st.m.set(k || todayKey(), JSON.stringify(v));
+const BIG = { usage: { input_tokens: 0, output_tokens: 26000 } }; // $0.26 on Sonnet 5.5
+
+await check('thresholds exported next to CAPS', async () => {
+  assert.equal(G.HALF_SHARE, 0.5);
+  assert.equal(G.HALF_USD, 0.5);
+  assert.deepEqual(G.RAPID, { shortMs: 10000, shortMax: 8, longMs: 60000, longMax: 20, keep: 60 });
+  assert.equal(G.STRIKES_TO_SUSPEND, 5);
+  assert.equal(G.NOTICE_TIMEOUT_MS, 3000);
+});
+await check('spend accumulates across calls and endpoints (list price)', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock();
+  for (let i = 0; i < 3; i++) { T += 5000; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200); }
+  const c1 = G.costUsd('claude-sonnet-5-5', { input_tokens: 1200, output_tokens: 300 });
+  assert.ok(Math.abs(dayRec(st).usd - 3 * c1) < 1e-9, 'usd ' + dayRec(st).usd);
+  anthropicReply = () => msg(TRANS_OUT, { model: 'claude-haiku-5-5' });
+  T += 5000; assert.equal((await translate(req('/api/translate', { text: 'croissant' }))).status, 200);
+  const c2 = G.costUsd('claude-haiku-5-5', { input_tokens: 1200, output_tokens: 300 });
+  assert.ok(Math.abs(dayRec(st).usd - (3 * c1 + c2)) < 1e-9);
+  // an AI error that still billed tokens counts too
+  anthropicReply = () => msg('x', { stop_reason: 'refusal' });
+  T += 5000; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 502);
+  assert.ok(Math.abs(dayRec(st).usd - (4 * c1 + c2)) < 1e-9);
+});
+await check('half notice at 30 converse: once, not twice in a day, again the next day', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock(); KEY_ON();
+  seed(st, { converse: 28, translate: 0 });
+  T += 5000; await converse(req('/api/converse', TURN_BODY));
+  assert.equal(notices().length, 0, 'no notice at 29');
+  T += 5000; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
+  assert.equal(notices().length, 1, 'notice at 30');
+  const n = notices()[0];
+  assert.equal(n.subject, "Cunning Linguist usage: " + USER.email + " at half today's limit");
+  assert.equal(n.from, 'Cunning Linguist <noreply@cannoncodeconnect.com>');
+  assert.deepEqual(n.to, ['jimmy@cannoncodeconnect.com']);
+  assert.match(n.html, /Converse today: 30 \/ 60/);
+  assert.match(n.html, /Translate today: 0 \/ 100/);
+  assert.match(n.html, /Estimated spend today: \$\d+\.\d\d/);
+  for (let i = 0; i < 3; i++) { T += 5000; await converse(req('/api/converse', TURN_BODY)); }
+  assert.equal(notices().length, 1, 'never twice in a day');
+  // next UTC day
+  T = BASE + 86400000; seed(st, { converse: 29, translate: 0 });
+  await converse(req('/api/converse', TURN_BODY));
+  assert.equal(notices().length, 2, 'again the next day');
+});
+await check('half notice at 50 translate', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock(); KEY_ON();
+  anthropicReply = () => msg(TRANS_OUT, { model: 'claude-haiku-5-5' });
+  seed(st, { converse: 0, translate: 48 });
+  T += 5000; await translate(req('/api/translate', { text: 'croissant' }));
+  assert.equal(notices().length, 0);
+  T += 5000; await translate(req('/api/translate', { text: 'croissant' }));
+  assert.equal(notices().length, 1);
+  assert.match(notices()[0].html, /Translate today: 50 \/ 100/);
+});
+await check('half notice at $0.50 of spend (before any count threshold), once', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock(); KEY_ON();
+  anthropicReply = () => msg(TURN_OUT, BIG);
+  T += 5000; await converse(req('/api/converse', TURN_BODY));
+  assert.equal(notices().length, 0, '$0.26');
+  T += 5000; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
+  assert.equal(notices().length, 1, '$0.52');
+  assert.match(notices()[0].subject, /at half today's limit/);
+  assert.match(notices()[0].html, /Estimated spend today: \$0\.52/);
+  assert.match(notices()[0].html, /Converse today: 2 \/ 60/);
+  T += 5000; await converse(req('/api/converse', TURN_BODY));
+  assert.equal(notices().length, 1);
+  assert.equal(dayRec(st).sent.half, true);
+});
+await check('cap notice fires once when the cap is hit', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock(); KEY_ON();
+  seed(st, { converse: 59, translate: 0, sent: { half: true } });
+  T += 5000; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
+  assert.equal(notices().length, 1);
+  assert.equal(notices()[0].subject, "Cunning Linguist usage: " + USER.email + " hit today's limit");
+  assert.match(notices()[0].html, /Converse today: 60 \/ 60/);
+  for (let i = 0; i < 3; i++) { T += 5000; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 429); }
+  assert.equal(notices().length, 1);
+});
+await check('9th attempt inside 10 s → 429 slow_down, one strike, no quota, no Anthropic call', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock();
+  for (let i = 0; i < 8; i++) { T += 1000; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200, 'call ' + (i + 1)); }
+  T += 1000;
+  const r = await translate(req('/api/translate', { text: 'croissant' })); // both endpoints count together
+  assert.equal(r.status, 429);
+  assert.deepEqual(await r.json(), { error: 'Slow down a moment', code: 'slow_down' });
+  const d = dayRec(st);
+  assert.equal(d.strikes, 1);
+  assert.equal(d.converse, 8);
+  assert.equal(d.translate, 0);
+  assert.equal(anthropicCalls().length, 8);
+  assert.equal(d.ts.length, 9, 'refused attempts are kept too');
+});
+await check('21st attempt inside 60 s → 429 slow_down, one strike, no quota', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock();
+  for (let i = 0; i < 20; i++) { T += 2900; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200, 'call ' + (i + 1)); }
+  T += 2900;
+  const r = await converse(req('/api/converse', TURN_BODY));
+  assert.equal(r.status, 429);
+  assert.equal((await r.json()).code, 'slow_down');
+  assert.equal(dayRec(st).strikes, 1);
+  assert.equal(dayRec(st).converse, 20);
+  assert.equal(anthropicCalls().length, 20);
+});
+await check('5 strikes → ban written, one suspended notice, then 403 suspended', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock(); KEY_ON();
+  const codes = [];
+  for (let i = 0; i < 13; i++) { T += 100; const r = await converse(req('/api/converse', TURN_BODY)); codes.push(r.status + ':' + ((await r.json()).code || '')); }
+  assert.deepEqual(codes.slice(8), ['429:slow_down', '429:slow_down', '429:slow_down', '429:slow_down', '403:suspended']);
+  const ban = JSON.parse(st.m.get('ban:' + USER.id));
+  assert.equal(ban.reason, 'rapid_calls');
+  assert.equal(ban.email, USER.email);
+  assert.equal(ban.strikes, 5);
+  assert.ok(!Number.isNaN(Date.parse(ban.at)));
+  const sus = notices().filter(n => /suspended/.test(n.subject));
+  assert.equal(sus.length, 1);
+  assert.equal(sus[0].subject, 'Cunning Linguist suspended: ' + USER.email);
+  assert.ok(sus[0].html.includes('Say &quot;unsuspend') || sus[0].html.includes('Say "unsuspend ' + USER.email + ' on Cunning Linguist" to lift it.'));
+  T += 60000;
+  const r = await converse(req('/api/converse', TURN_BODY));
+  assert.equal(r.status, 403);
+  assert.equal(notices().filter(n => /suspended/.test(n.subject)).length, 1, 'no second notice');
+  assert.equal(anthropicCalls().length, 8);
+});
+await check('banned account → 403 suspended on both endpoints, no Anthropic call, no quota', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock();
+  st.m.set('ban:' + USER.id, JSON.stringify({ at: '2026-12-01T00:00:00Z', reason: 'manual', email: USER.email, strikes: 0 }));
+  for (const r of [await converse(req('/api/converse', TURN_BODY)), await translate(req('/api/translate', { text: 'x' }))]) {
+    assert.equal(r.status, 403);
+    assert.deepEqual(await r.json(), { error: 'Account paused', code: 'suspended' });
+  }
+  assert.equal(anthropicCalls().length, 0);
+  assert.equal(st.m.get(todayKey()), undefined, 'no day record written');
+});
+await check('lifted ban (key deleted) → allowed again in the same instance', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock();
+  st.m.set('ban:' + USER.id, JSON.stringify({ reason: 'manual' }));
+  assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 403);
+  st.m.delete('ban:' + USER.id);
+  T += 5000;
+  assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
+});
+await check('ban read fails → allowed, one log line; a ban held in memory still applies', async () => {
+  const st = memStore(); st.get = async () => { throw new Error('blobs down'); };
+  G.setUsageStore(st); handClock();
+  assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
+  assert.equal(logs.filter(l => l.includes('"ban_store":"unavailable"')).length, 1);
+  // drive this instance to a suspension while the ban read keeps failing
+  for (let i = 0; i < 12; i++) { T += 100; await converse(req('/api/converse', TURN_BODY)); }
+  T += 60000;
+  assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 403, 'memory floor');
+});
+await check('a second instance that can\'t read the ban does not send the suspended notice again', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock(); KEY_ON();
+  for (let i = 0; i < 13; i++) { T += 100; await converse(req('/api/converse', TURN_BODY)); }
+  assert.equal(notices().filter(n => /suspended/.test(n.subject)).length, 1);
+  G.resetMemUsage(); // a fresh instance
+  st.get = async () => { throw new Error('blobs down'); };
+  for (let i = 0; i < 3; i++) { T += 100; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 403); }
+  assert.equal(notices().filter(n => /suspended/.test(n.subject)).length, 1);
+  assert.equal(anthropicCalls().length, 8);
+});
+await check('Blobs down entirely → rapid calls still refused from memory', async () => {
+  G.setUsageStore(brokenStore); handClock();
+  for (let i = 0; i < 8; i++) { T += 500; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200); }
+  T += 500;
+  assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 429);
+});
+await check('parallel: 70 takes at a human pace cap at 60 with one half and one cap notice', async () => {
+  const st = memStore(); G.setUsageStore(st); KEY_ON(); // step clock: 3.5 s per read
+  const rs = await Promise.all(Array.from({ length: 70 }, () => G.takeQuota(USER, 'converse', process.env)));
+  assert.equal(rs.filter(r => !r.res).length, 60);
+  assert.equal(notices().filter(n => /at half/.test(n.subject)).length, 1);
+  assert.equal(notices().filter(n => /hit today/.test(n.subject)).length, 1);
+});
+await check('another instance sends the notice first (lost race) → this one does not send it again', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock(); KEY_ON();
+  seed(st, { converse: 29, translate: 0 });
+  const realGet = st.getWithMetadata; let raced = 0;
+  st.getWithMetadata = async (k, o) => {
+    const r = await realGet(k, o);
+    if (k === todayKey() && raced++ === 0) await st.setJSON(k, { ...r.data, converse: 30, sent: { half: true } }); // other instance won
+    return r;
+  };
+  T += 5000;
+  assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
+  assert.equal(notices().length, 0);
+  assert.equal(dayRec(st).converse, 31);
+});
+await check('parallel spend writes: none lost, one half notice', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock(); KEY_ON();
+  const u = { input_tokens: 0, output_tokens: 6000 }; // $0.06 each
+  await Promise.all(Array.from({ length: 10 }, () => G.recordSpend(USER, 'claude-sonnet-5-5', u, process.env)));
+  assert.ok(Math.abs(dayRec(st).usd - 0.6) < 1e-9, 'usd ' + dayRec(st).usd);
+  assert.equal(notices().length, 1);
+});
+await check('a person at one call every 3 s for 2 minutes is never refused', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock();
+  anthropicReply = () => msg(TURN_OUT);
+  for (let i = 0; i < 40; i++) {
+    T = BASE + i * 3000;
+    const r = i % 2 ? await translate(req('/api/translate', { text: 'pain' })) : await converse(req('/api/converse', TURN_BODY));
+    assert.notEqual(r.status, 429, 'call ' + (i + 1) + ' refused');
+    assert.notEqual(r.status, 403);
+  }
+  assert.equal(dayRec(st).strikes, 0);
+});
+await check('missing CL_RESEND_API_KEY → no email, nothing breaks', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock();
+  seed(st, { converse: 59, translate: 0 });
+  T += 5000; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
+  assert.equal(notices().length, 0);
+  assert.equal(dayRec(st).sent.cap, true);
+});
+await check('Resend failing (500 or throw) → request still 200, one log line, no user text', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock(); KEY_ON();
+  seed(st, { converse: 29, translate: 0 });
+  resendReply = () => new Response('{"message":"bad"}', { status: 500 });
+  T += 5000; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
+  seed(st, { converse: 59, translate: 0, sent: { half: true } });
+  resendReply = () => { throw new Error('ECONNRESET'); };
+  T += 5000; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
+  assert.equal(logs.filter(l => l.includes('send_failed')).length, 2);
+  assert.ok(!logs.some(l => l.includes(MARK) || l.includes(USER.email)));
+});
+await check('Resend hanging → response within the 3 s notice timeout', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock(); KEY_ON();
+  seed(st, { converse: 29, translate: 0 });
+  resendReply = (init) => new Promise((_, rej) => init.signal && init.signal.addEventListener('abort', () => rej(new Error('aborted'))));
+  const t0 = Date.now();
+  T += 5000; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
+  const ms = Date.now() - t0;
+  assert.ok(ms < 3600, 'took ' + ms + ' ms');
+});
+await check('with a Netlify context the notice goes to waitUntil and does not hold the response', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock(); KEY_ON();
+  seed(st, { converse: 29, translate: 0 });
+  resendReply = (init) => new Promise((_, rej) => init.signal && init.signal.addEventListener('abort', () => rej(new Error('aborted'))));
+  const waited = [];
+  const ctx = { waitUntil: (p) => waited.push(p) };
+  const t0 = Date.now();
+  T += 5000; assert.equal((await converse(req('/api/converse', TURN_BODY), ctx)).status, 200);
+  assert.ok(Date.now() - t0 < 1000, 'held the response');
+  assert.ok(waited.length >= 1);
+  await Promise.all(waited); // the hung send is aborted at 3 s and swallowed
+  assert.equal(dayRec(st).sent.half, true);
+});
+await check('spend write failing → request still 200', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock();
+  const realSet = st.setJSON; let n = 0;
+  st.setJSON = async (k, v, o) => { if (n++ >= 1) throw new Error('write failed'); return realSet(k, v, o); };
+  T += 5000; assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
+  assert.ok(logs.some(l => l.includes('"spend_store":"unavailable"')));
+});
+await check('notice body: escaped email, short user id, counts and spend, never user text', async () => {
+  const m = G.noticeMail('suspended', { id: USER.id, email: 'a<b>"x"@example.test' }, { converse: 3, translate: 4, usd: 0.123, strikes: 5 });
+  assert.equal(m.subject, 'Cunning Linguist suspended: a<b>"x"@example.test');
+  assert.ok(m.html.includes('a&lt;b&gt;&quot;x&quot;@example.test'));
+  assert.ok(!m.html.includes('<b>'));
+  assert.ok(m.html.includes(USER.id.slice(0, 8)) && !m.html.includes(USER.id));
+  assert.match(m.html, /Converse today: 3 \/ 60/);
+  assert.match(m.html, /Translate today: 4 \/ 100/);
+  assert.match(m.html, /Estimated spend today: \$0\.12/);
+  assert.ok(m.html.includes('Say "unsuspend a&lt;b&gt;&quot;x&quot;@example.test on Cunning Linguist" to lift it.'));
+});
+await check('no email body ever carries what the user typed', async () => {
+  const st = memStore(); G.setUsageStore(st); handClock(); KEY_ON();
+  for (let i = 0; i < 13; i++) { T += 100; await converse(req('/api/converse', TURN_BODY)); }
+  assert.ok(notices().length >= 1);
+  for (const n of notices()) assert.ok(!JSON.stringify(n).includes(MARK));
+});
+
+// ── scripts/cl-suspend.mjs ───────────────────────────────────
+await check('cl-suspend: set, list, lift (by email and by id) against a mock store', async () => {
+  const { run } = await import('../scripts/cl-suspend.mjs');
+  const st = memStore();
+  st.list = async ({ prefix }) => ({ blobs: [...st.m.keys()].filter(k => k.startsWith(prefix)).map(key => ({ key })) });
+  st.delete = async (k) => { st.m.delete(k); };
+  const out = []; const p = (l) => out.push(l);
+  const OTHER = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
+  assert.equal(await run(['set', USER.id, USER.email], st, p, BASE), 0);
+  assert.equal(JSON.parse(st.m.get('ban:' + USER.id)).reason, 'manual');
+  assert.equal(await run(['set', OTHER], st, p, BASE), 0);
+  out.length = 0;
+  assert.equal(await run(['list'], st, p, BASE), 0);
+  assert.equal(out.length, 2);
+  assert.ok(out.some(l => l.includes(USER.email) && l.includes(USER.id) && l.includes('manual') && l.includes('2026-12-12')));
+  seed(st, { converse: 3, translate: 0, strikes: 5, sent: { suspended: true } }, USER.id + ':' + G.dayKey(BASE));
+  assert.equal(await run(['lift', USER.email.toUpperCase()], st, p, BASE), 0);
+  assert.equal(st.m.has('ban:' + USER.id), false);
+  assert.equal(dayRec(st, USER.id + ':' + G.dayKey(BASE)).strikes, 0, "today's strikes reset");
+  assert.equal(await run(['lift', OTHER], st, p, BASE), 0);
+  out.length = 0;
+  await run(['list'], st, p, BASE);
+  assert.deepEqual(out, ['No suspended accounts.']);
+  assert.equal(await run(['lift', 'nobody@example.test'], st, p, BASE), 1);
+  assert.equal(await run(['set', 'not a uuid!'], st, p, BASE), 2);
+  assert.equal(await run([], st, p, BASE), 2);
+  // a lifted account gets through the endpoint again
+  G.setUsageStore(st); handClock();
+  assert.equal((await converse(req('/api/converse', TURN_BODY))).status, 200);
 });
 
 console.log(`\n${passes} passed, ${failures} failed`);

@@ -5,8 +5,9 @@
 // debrief → { summary_en, goal_done, corrections: [...], left }
 // The scene (who the partner is, the goal, this run's changed fact, the words
 // to stay within) comes from js/scenes-fr.js on the server; the client only
-// picks a scene id. Session + daily cap + cost log: netlify/lib/ai-guard.js.
-import { guard, takeQuota, callClaude, logCost, costUsd, json, clip, AiError } from '../lib/ai-guard.js';
+// picks a scene id. Session, suspension, rapid-call guard, daily cap, spend + notices, cost
+// log: netlify/lib/ai-guard.js.
+import { guard, takeQuota, recordSpend, callClaude, logCost, costUsd, json, clip, AiError } from '../lib/ai-guard.js';
 import SCENES from '../../js/scenes-fr.js';
 
 export const MODEL = 'claude-sonnet-5-5';
@@ -89,7 +90,7 @@ function cleanCorrection(c) {
   return out.better_fr ? out : null;
 }
 
-export default async (req) => {
+export default async (req, context) => {
   const env = process.env;
   const g = await guard(req, env);
   if (g.res) return g.res;
@@ -109,7 +110,7 @@ export default async (req) => {
   if (!turns.some(t => t.who === 'you')) return json(400, { error: 'Nothing said yet' });
   if (mode === 'turn' && turns[turns.length - 1].who !== 'you') return json(400, { error: 'Waiting for the customer' });
 
-  const q = await takeQuota(g.user, 'converse', env);
+  const q = await takeQuota(g.user, 'converse', env, context);
   if (q.res) return q.res;
 
   const system = mode === 'debrief' ? debriefPrompt(brief) : turnPrompt(brief);
@@ -123,6 +124,7 @@ export default async (req) => {
       system, messages: [{ role: 'user', content: ask }]
     }, env);
     logCost('converse.' + mode, r.model, r.usage, g.user.id, { scene: brief.id, left: q.left });
+    await recordSpend(g.user, r.model, r.usage, env, context);
     const d = r.data || {};
     const usd = Number(costUsd(r.model, r.usage).toFixed(6));
     if (mode === 'debrief') {
@@ -145,8 +147,10 @@ export default async (req) => {
       usd
     });
   } catch (e) {
-    if (e && e.usage) logCost('converse.' + mode, e.model || MODEL, e.usage, g.user.id, { scene: brief.id, error: e.code });
-    else console.log('[cll-ai] ' + JSON.stringify({ fn: 'converse.' + mode, error: (e && e.code) || 'error', user: String(g.user.id).slice(0, 8) }));
+    if (e && e.usage) {
+      logCost('converse.' + mode, e.model || MODEL, e.usage, g.user.id, { scene: brief.id, error: e.code });
+      await recordSpend(g.user, e.model || MODEL, e.usage, env, context);
+    } else console.log('[cll-ai] ' + JSON.stringify({ fn: 'converse.' + mode, error: (e && e.code) || 'error', user: String(g.user.id).slice(0, 8) }));
     return json(e && e.status === 503 ? 503 : 502, { error: 'AI unavailable', code: (e && e.code) || 'error' });
   }
 };
